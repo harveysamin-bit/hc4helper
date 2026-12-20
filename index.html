@@ -439,6 +439,9 @@
       solaGuideVideoUrl: "https://youtube.com/shorts/ITV-Ath1Ic8?si=JOmlEe3H8btZTgEj",
       pickupMapImageUrl: "./images/pickup-map.png",
       scheduleImageUrl: "./images/schedule.png",
+      pickupImageUrl: "./images/pickup.png",
+      rainsafetyImageUrl: "./images/rainsafety.jpg",
+      hwaudioImageUrl: "./images/hwaudio.png",
     };
 
     /* 圖片預留區渲染函式 */
@@ -490,6 +493,7 @@
         catKey: "開課與接送",
         q: "孩子如何辨識夏恩老師？",
         a: "老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。"
+            ${renderImageSlot("pickupImageUrl", "接送老師辨識圖", "【主任請改這裡】接送老師辨識圖")}
       },
       {
         category: "🚌 開課與接送",
@@ -508,6 +512,7 @@
         catKey: "開課與接送",
         q: "下雨天的注意事項？",
         a: "<ul><li>請視天候狀況為孩子準備雨具，夏恩備用傘有限，也無法要求有雨具的孩子與沒有雨具的孩子共享。</li><li>新竹風大，低年級學生力氣小，撐傘容易開花且遮蔽視線造成行進間危險。<span class='hl-red'>光明及博愛走路隊的低年級學生請使用雨衣代替雨傘。</span></li></ul>"
+         ${renderImageSlot("rainsafetyImageUrl", "雨具攜帶提醒圖", "【主任請改這裡】雨具攜帶提醒圖")}
       },
       {
         category: "🚌 開課與接送",
@@ -565,7 +570,9 @@
         category: "📘 英語課相關",
         catKey: "英語課相關",
         q: "哪裡可以聽教材音檔？",
-        a: "<p style=\"margin:0 0 10px;\">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p><a class=\"btn btn-line\" style=\"padding:8px 14px; font-size:0.84rem;\" data-href=\"officialLineUrl\" href=\"#\">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>"
+        a:  ${renderImageSlot("hwaudioImageUrl", "作業音檔示意圖", "【主任請改這裡】作業音檔示意圖")}
+          
+          "<p style=\"margin:0 0 10px;\">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p><a class=\"btn btn-line\" style=\"padding:8px 14px; font-size:0.84rem;\" data-href=\"officialLineUrl\" href=\"#\">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>"
       },
       {
         category: "📘 英語課相關",
