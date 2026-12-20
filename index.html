@@ -17,6 +17,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2300247D'/%3E%3Crect x='0' y='46' width='120' height='28' fill='%23FFFFFF'/%3E%3Crect x='46' y='0' width='28' height='120' fill='%23FFFFFF'/%3E%3Crect x='0' y='52' width='120' height='16' fill='%23CF142B'/%3E%3Crect x='52' y='0' width='16' height='120' fill='%23CF142B'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2300247D'/%3E%3Crect x='0' y='70' width='180' height='40' fill='%23FFFFFF'/%3E%3Crect x='70' y='0' width='40' height='180' fill='%23FFFFFF'/%3E%3Crect x='0' y='78' width='180' height='24' fill='%23CF142B'/%3E%3Crect x='78' y='0' width='24' height='180' fill='%23CF142B'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    .view-stack { display: flex; flex-direction: column; gap: 16px; }
+  </style>
 </head>
 <body>
 
@@ -68,7 +71,7 @@
     <!-- ===================================================================== -->
     <!-- 檢視 1：首頁 (App 主畫面風格，6 張大圖示選單卡片)                       -->
     <!-- ===================================================================== -->
-    <section id="view-home" class="fade-in" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="view-home" class="view-stack fade-in">
       <div class="banner">
         <div class="banner-title" data-config="bannerTitle">📌 最新置頂提醒</div>
         <p class="banner-text" data-config="bannerText">2026 初級新班 8/31 開課；小一新生接送規定依各國小公告另行通知。</p>
@@ -240,7 +243,7 @@
     <!-- ===================================================================== -->
     <!-- 檢視 5：SOLA APP 使用說明                                               -->
     <!-- ===================================================================== -->
-    <section id="view-sola" class="hidden fade-in" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="view-sola" class="view-stack hidden fade-in">
       <div class="sola-hero">
         <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#fff;">📱 數位學習工具</span>
         <h2>SOLA－夏恩雲端學院 App</h2>
@@ -441,7 +444,7 @@
       scheduleImageUrl: "./images/schedule.png",
       pickupImageUrl: "./images/pickup.png",
       rainsafetyImageUrl: "./images/rainsafety.jpg",
-      hwaudioImageUrl: "./images/hwaudio.png",
+      hwaudioImageUrl: "./images/hwaudio.png"
     };
 
     /* 圖片預留區渲染函式 */
@@ -457,8 +460,8 @@
       return `
         <div class="image-slot-wrap">
           <div class="image-placeholder-box">
-            <strong>🖼️ ${titleText}</strong>
-            請於 <code>SITE_CONFIG.${configKey}</code> 填入圖片網址或檔名即可自動顯示
+            <strong>🖼️ ${escapeHtml(titleText)}</strong>
+            請於 <code>SITE_CONFIG.${escapeHtml(configKey)}</code> 填入圖片網址或檔名即可自動顯示
           </div>
         </div>
       `;
@@ -493,9 +496,9 @@
         catKey: "開課與接送",
         q: "孩子如何辨識夏恩老師？",
         a: () => `
-  老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。
-  ${renderImageSlot("pickupImageUrl", "接送老師辨識圖", "【主任請改這裡】接送老師辨識圖")}
-`
+          老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。
+          ${renderImageSlot("pickupImageUrl", "接送老師辨識圖", "【主任請改這裡】接送老師辨識圖")}
+        `
       },
       {
         category: "🚌 開課與接送",
@@ -510,17 +513,17 @@
         a: "<ul><li>接送時間老師忙著找學生、集合、整隊，無法逐一通知。</li><li>若名單上有登記卻沒接到孩子，我們一定會聯繫家長。</li></ul>"
       },
       {
-   category: "🚌 開課與接送",
-   catKey: "開課與接送",
-  q: "下雨天的注意事項？",
-  a: () => `
-    <ul>
-      <li>請視天候狀況為孩子準備雨具，夏恩備用傘有限，也無法要求有雨具的孩子與沒有雨具的孩子共享。</li>
-      <li>新竹風大，低年級學生力氣小，撐傘容易開花且遮蔽視線造成行進間危險。<span class='hl-red'>光明及博愛走路隊的低年級學生請使用雨衣代替雨傘。</span></li>
-    </ul>
-    ${renderImageSlot("rainsafetyImageUrl", "雨具攜帶提醒圖", "【主任請改這裡】雨具攜帶提醒圖")}
-  `
-},
+        category: "🚌 開課與接送",
+        catKey: "開課與接送",
+        q: "下雨天的注意事項？",
+        a: () => `
+          <ul>
+            <li>請視天候狀況為孩子準備雨具，夏恩備用傘有限，也無法要求有雨具的孩子與沒有雨具的孩子共享。</li>
+            <li>新竹風大，低年級學生力氣小，撐傘容易開花且遮蔽視線造成行進間危險。<span class='hl-red'>光明及博愛走路隊的低年級學生請使用雨衣代替雨傘。</span></li>
+          </ul>
+          ${renderImageSlot("rainsafetyImageUrl", "雨具攜帶提醒圖", "【主任請改這裡】雨具攜帶提醒圖")}
+        `
+      },
       {
         category: "🚌 開課與接送",
         catKey: "開課與接送",
@@ -578,10 +581,10 @@
         catKey: "英語課相關",
         q: "哪裡可以聽教材音檔？",
         a: () => `
-  ${renderImageSlot("hwaudioImageUrl", "作業音檔示意圖", "【主任請改這裡】作業音檔示意圖")}
-  <p style="margin:0 0 10px;">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p>
-  <a class="btn btn-line" style="padding:8px 14px; font-size:0.84rem;" data-href="officialLineUrl" href="#">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>
-`
+          ${renderImageSlot("hwaudioImageUrl", "作業音檔示意圖", "【主任請改這裡】作業音檔示意圖")}
+          <p style="margin:0 0 10px;">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p>
+          <a class="btn btn-line" style="padding:8px 14px; font-size:0.84rem;" data-href="officialLineUrl" href="#">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>
+        `
       },
       {
         category: "📘 英語課相關",
@@ -995,6 +998,19 @@
       if (!accountEl) return;
 
       const text = accountEl.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (feedbackEl) {
+            feedbackEl.textContent = `已複製學號：${text}`;
+            feedbackEl.classList.remove("hidden");
+          }
+        }).catch(() => fallbackCopyText(text, feedbackEl));
+      } else {
+        fallbackCopyText(text, feedbackEl);
+      }
+    }
+
+    function fallbackCopyText(text, feedbackEl) {
       const temp = document.createElement("textarea");
       temp.value = text;
       temp.setAttribute("readonly", "");
