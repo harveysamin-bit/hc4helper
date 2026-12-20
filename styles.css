@@ -405,8 +405,10 @@
 
     .image-slot-img {
       width: 100%;
+      max-width: 520px; /* 控制圖片最大寬度，覺得太大可改成 420px 或 480px */
       height: auto;
       display: block;
+      margin: 0 auto;   /* 讓圖片在卡片裡水平置中 */
       border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
