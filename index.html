@@ -492,8 +492,10 @@
         category: "🚌 開課與接送",
         catKey: "開課與接送",
         q: "孩子如何辨識夏恩老師？",
-        a:  () => ` "老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。"
-            ${renderImageSlot("pickupImageUrl", "接送老師辨識圖", "【主任請改這裡】接送老師辨識圖")}
+        a: () => `
+  老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。
+  ${renderImageSlot("pickupImageUrl", "接送老師辨識圖", "【主任請改這裡】接送老師辨識圖")}
+`
       },
       {
         category: "🚌 開課與接送",
@@ -575,9 +577,11 @@
         category: "📘 英語課相關",
         catKey: "英語課相關",
         q: "哪裡可以聽教材音檔？",
-        a:  () => ` ${renderImageSlot("hwaudioImageUrl", "作業音檔示意圖", "【主任請改這裡】作業音檔示意圖")}
-          
-          "<p style=\"margin:0 0 10px;\">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p><a class=\"btn btn-line\" style=\"padding:8px 14px; font-size:0.84rem;\" data-href=\"officialLineUrl\" href=\"#\">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>"
+        a: () => `
+  ${renderImageSlot("hwaudioImageUrl", "作業音檔示意圖", "【主任請改這裡】作業音檔示意圖")}
+  <p style="margin:0 0 10px;">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p>
+  <a class="btn btn-line" style="padding:8px 14px; font-size:0.84rem;" data-href="officialLineUrl" href="#">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>
+`
       },
       {
         category: "📘 英語課相關",
