@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2300247D'/%3E%3Crect x='0' y='46' width='120' height='28' fill='%23FFFFFF'/%3E%3Crect x='46' y='0' width='28' height='120' fill='%23FFFFFF'/%3E%3Crect x='0' y='52' width='120' height='16' fill='%23CF142B'/%3E%3Crect x='52' y='0' width='16' height='120' fill='%23CF142B'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2300247D'/%3E%3Crect x='0' y='70' width='180' height='40' fill='%23FFFFFF'/%3E%3Crect x='70' y='0' width='40' height='180' fill='%23FFFFFF'/%3E%3Crect x='0' y='78' width='180' height='24' fill='%23CF142B'/%3E%3Crect x='78' y='0' width='24' height='180' fill='%23CF142B'/%3E%3C/svg%3E">
 
-  <style>
+ <style>
     /* =====================================================================
        品牌色彩與基礎設計變數（純 CSS，零外部依賴）
        ===================================================================== */
@@ -59,6 +59,32 @@
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
     .hidden { display: none !important; }
+
+    /* =====================================================================
+       FAQ 畫重點專用樣式（試算表與內建 FAQ 皆可直接套用）
+       ===================================================================== */
+    .hl-yellow {
+      background: linear-gradient(transparent 55%, #FEF08A 55%);
+      padding: 0 3px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .hl-red {
+      background: var(--shane-red-light);
+      color: var(--shane-red);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .hl-navy {
+      background: #EFF6FF;
+      color: var(--shane-navy);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
 
     /* =====================================================================
        頂部固定頁首 + 橫向滑動快捷分頁選單列（共 7 個按鈕）
@@ -282,7 +308,7 @@
     }
 
     .banner-title { color: var(--shane-red); font-weight: 900; font-size: 0.92rem; margin-bottom: 4px; }
-    .banner-text { color: #334155; font-size: 0.9rem; margin: 0; }
+    .banner-text { color: #334155; font-size: 0.9rem; margin: 0; white-space: pre-line; }
 
     .holiday-notice-card {
       background: #EFF6FF;
