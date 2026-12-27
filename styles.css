@@ -70,13 +70,14 @@
        頂部固定頁首 + 橫向滑動快捷分頁選單列（共 7 個按鈕）
        ===================================================================== */
     .site-header {
-      background: var(--surface);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
 
     .header-top {
       max-width: 980px;
