@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>夏恩英語竹北縣府校｜後台管理</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .admin-wrap { max-width: 920px; margin: 20px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .admin-textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; }
+    .hl-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .faq-admin-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .preview-box { padding: 12px; border-radius: 10px; background: #F8FAFC; border: 1px dashed var(--border); }
+    .status-msg { font-size: 0.9rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand-btn">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">夏恩英語竹北縣府校｜後台管理</div>
+          <div class="brand-subtitle">公告與 FAQ 即時維護（不含學號帳密）</div>
+        </div>
+      </div>
+      <a class="btn btn-outline" href="./index.html">← 回前台</a>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <section class="card">
+      <h2 class="section-title" style="margin-bottom:10px;">🔐 驗證連線</h2>
+      <div class="admin-row">
+        <div>
+          <label class="form-label" for="apiUrl">Apps Script Web App 網址</label>
+          <input id="apiUrl" class="form-input" type="url"
+                 value="https://script.google.com/macros/s/AKfycbwxpGVi82EOkyOL6BrXVXftlVPwT7pGdOMm3vlb2Vq6XfYCkN7FTT_xHaWDTH7_BAjY/exec">
+        </div>
+        <div>
+          <label class="form-label" for="adminToken">管理密碼（Script Properties）</label>
+          <input id="adminToken" class="form-input" type="password" placeholder="輸入後台密碼">
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px;">
+        <button type="button" class="btn btn-navy" onclick="loadAdminData()">🔄 讀取目前公告與 FAQ</button>
+        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未讀取</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title" style="margin-bottom:10px;">📌 置頂公告設定</h2>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="form-label" for="bannerTitle">公告標題</label>
+          <input id="bannerTitle" class="form-input" type="text" value="📌 最新置頂提醒">
+        </div>
+        <div>
+          <label class="form-label" for="bannerText">公告內容</label>
+          <textarea id="bannerText" class="admin-textarea" placeholder="輸入最新公告..."></textarea>
+        </div>
+        <button type="button" class="btn btn-line" style="align-self:flex-start;" onclick="saveBanner()">💾 儲存置頂公告</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title" style="margin-bottom:10px;">❓ 新增／編輯 FAQ</h2>
+      <input id="faqRowIndex" type="hidden" value="">
+      <div class="admin-row" style="margin-bottom:10px;">
+        <div>
+          <label class="form-label" for="faqCat">分類</label>
+          <select id="faqCat" class="form-input">
+            <option value="開課與接送">開課與接送</option>
+            <option value="上課用品">上課用品</option>
+            <option value="英語課相關">英語課相關</option>
+            <option value="安親班相關">安親班相關</option>
+            <option value="收費相關">收費相關</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="faqVisible">是否顯示</label>
+          <select id="faqVisible" class="form-input">
+            <option value="是">是</option>
+            <option value="否">否</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="form-label" for="faqQ">問題</label>
+        <input id="faqQ" class="form-input" type="text" placeholder="例如：下雨天沒有帶雨衣怎麼辦？">
+      </div>
+
+      <div class="hl-toolbar">
+        <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
+        <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
+        <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="form-label" for="faqA">答案（支援 HTML 標籤）</label>
+        <textarea id="faqA" class="admin-textarea" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div class="form-label">即時預覽</div>
+        <div id="faqPreview" class="preview-box"></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
+        <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空表單（改為新增）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title" style="margin-bottom:10px;">📋 現有 FAQ 列表</h2>
+      <div id="adminFaqList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const faqAEl = document.getElementById("faqA");
+    const faqPreviewEl = document.getElementById("faqPreview");
+    let adminFaqs = [];
+
+    faqAEl.addEventListener("input", () => {
+      faqPreviewEl.innerHTML = faqAEl.value;
+    });
+
+    function setStatus(msg, isErr = false) {
+      const el = document.getElementById("statusText");
+      el.textContent = msg;
+      el.style.color = isErr ? "#CF142B" : "#0F766E";
+    }
+
+    function insertHighlight(cls) {
+      const start = faqAEl.selectionStart ?? faqAEl.value.length;
+      const end = faqAEl.selectionEnd ?? faqAEl.value.length;
+      const selected = faqAEl.value.slice(start, end) || "重點文字";
+      const snippet = `<span class='${cls}'>${selected}</span>`;
+      faqAEl.setRangeText(snippet, start, end, "select");
+      faqPreviewEl.innerHTML = faqAEl.value;
+      faqAEl.focus();
+    }
+
+    function resetFaqForm() {
+      document.getElementById("faqRowIndex").value = "";
+      document.getElementById("faqQ").value = "";
+      faqAEl.value = "";
+      document.getElementById("faqVisible").value = "是";
+      faqPreviewEl.innerHTML = "";
+    }
+
+    async function loadAdminData() {
+      const apiUrl = document.getElementById("apiUrl").value.trim();
+      if (!apiUrl) return setStatus("請先填寫 API 網址", true);
+      setStatus("讀取中…");
+      try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${apiUrl}${sep}action=getContent&_t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) return setStatus(data.message || "讀取失敗", true);
+
+        if (data.config) {
+          if (data.config.bannerTitle) document.getElementById("bannerTitle").value = data.config.bannerTitle;
+          if (data.config.bannerText) document.getElementById("bannerText").value = data.config.bannerText;
+        }
+        adminFaqs = Array.isArray(data.faqs) ? data.faqs : [];
+        renderAdminFaqList();
+        setStatus(`已載入 ${adminFaqs.length} 題 FAQ`);
+      } catch (e) {
+        setStatus("讀取連線失敗", true);
+      }
+    }
+
+    function renderAdminFaqList() {
+      const box = document.getElementById("adminFaqList");
+      if (!adminFaqs.length) {
+        box.innerHTML = `<div style="color:var(--text-muted);">目前沒有 FAQ 資料。</div>`;
+        return;
+      }
+      box.innerHTML = adminFaqs.map((item, idx) => {
+        const rowIndex = item.rowIndex || (idx + 2);
+        const visible = item.visible === "否" ? "否" : "是";
+        return `
+          <div class="faq-admin-item">
+            <div>
+              <span class="pill-badge">${item.catKey || item.category || "未分類"}</span>
+              <span class="pill-badge ${visible === "是" ? "" : "pill-red"}">顯示：${visible}</span>
+              <div style="font-weight:700; margin-top:4px;">${item.q || ""}</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="editFaq(${idx}, ${rowIndex})">編輯</button>
+              <button type="button" class="btn btn-navy" style="padding:6px 12px;" onclick="toggleFaq(${rowIndex}, '${visible === "是" ? "否" : "是"}')">
+                ${visible === "是" ? "隱藏" : "上架"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function editFaq(idx, rowIndex) {
+      const item = adminFaqs[idx];
+      if (!item) return;
+      document.getElementById("faqRowIndex").value = rowIndex;
+      document.getElementById("faqCat").value = item.catKey || "開課與接送";
+      document.getElementById("faqVisible").value = item.visible === "否" ? "否" : "是";
+      document.getElementById("faqQ").value = item.q || "";
+      const answerHtml = typeof item.a === "function" ? item.a() : (item.a || "");
+      faqAEl.value = answerHtml;
+      faqPreviewEl.innerHTML = answerHtml;
+      window.scrollTo({ top: 240, behavior: "smooth" });
+    }
+
+    async function postAdmin(payload) {
+      const apiUrl = document.getElementById("apiUrl").value.trim();
+      const token = document.getElementById("adminToken").value.trim();
+      if (!apiUrl || !token) {
+        setStatus("請先填寫 API 網址與管理密碼", true);
+        return null;
+      }
+      // 避免 Apps Script 跨網域預檢 (CORS preflight) 卡住，改用 text/plain 送 JSON
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token, ...payload })
+      });
+      return res.json();
+    }
+
+    async function saveBanner() {
+      setStatus("儲存公告中…");
+      try {
+        const res = await postAdmin({
+          action: "updateBanner",
+          bannerTitle: document.getElementById("bannerTitle").value.trim(),
+          bannerText: document.getElementById("bannerText").value.trim()
+        });
+        if (!res || !res.ok) return setStatus((res && res.message) || "儲存失敗", true);
+        setStatus("置頂公告已更新，前台重整即可看到");
+      } catch (e) {
+        setStatus("儲存連線失敗", true);
+      }
+    }
+
+    async function saveFaq() {
+      const q = document.getElementById("faqQ").value.trim();
+      const a = faqAEl.value.trim();
+      if (!q || !a) return setStatus("請填寫問題與答案", true);
+      setStatus("儲存 FAQ 中…");
+      try {
+        const res = await postAdmin({
+          action: "upsertFaq",
+          rowIndex: Number(document.getElementById("faqRowIndex").value || 0),
+          catKey: document.getElementById("faqCat").value,
+          q,
+          a,
+          visible: document.getElementById("faqVisible").value
+        });
+        if (!res || !res.ok) return setStatus((res && res.message) || "儲存失敗", true);
+        setStatus("FAQ 已儲存");
+        resetFaqForm();
+        await loadAdminData();
+      } catch (e) {
+        setStatus("儲存連線失敗", true);
+      }
+    }
+
+    async function toggleFaq(rowIndex, nextVisible) {
+      setStatus("更新顯示狀態中…");
+      try {
+        const res = await postAdmin({ action: "toggleFaq", rowIndex, visible: nextVisible });
+        if (!res || !res.ok) return setStatus((res && res.message) || "更新失敗", true);
+        setStatus(`已更新為「${nextVisible}」`);
+        await loadAdminData();
+      } catch (e) {
+        setStatus("更新連線失敗", true);
+      }
+    }
+  </script>
+</body>
+</html>
