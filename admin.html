@@ -166,6 +166,8 @@
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
+          <button type="button" class="cat-pill" onclick="triggerImageUpload()">📤 上傳圖片並插入</button>
+          <input id="faqImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
           <button type="button" class="cat-pill" onclick="insertImage('./images/schedule.png', '孩子在夏恩的作息示意圖', '780px')">🖼 插入作息圖</button>
           <button type="button" class="cat-pill" onclick="insertImage('./images/pickup-map.png', '集合點示意圖', '640px')">🖼 插入集合點圖</button>
           <button type="button" class="cat-pill" onclick="insertImage('./images/檔名.png', '圖片說明', '640px')">🖼 自訂圖片</button>
@@ -380,13 +382,37 @@
       faqAEl.focus();
     }
 
-    function resetFaqForm() {
-      document.getElementById("faqId").value = "";
-      document.getElementById("faqSort").value = String(adminFaqs.length + 1);
-      document.getElementById("faqVisible").value = "true";
-      document.getElementById("faqQ").value = "";
-      faqAEl.value = "";
-      faqPreviewEl.innerHTML = "";
+    function triggerImageUpload() {
+      if (!sb) return setStatus("請先登入後再上傳圖片", true);
+      const input = document.getElementById("faqImageInput");
+      if (input) input.click();
+    }
+
+    async function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !sb) return;
+
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const filePath = `faq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+      setStatus(`正在上傳圖片：${file.name}…`);
+      const { error } = await sb.storage.from("faq-images").upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false
+      });
+
+      if (error) {
+        event.target.value = "";
+        return setStatus(`圖片上傳失敗：${error.message}`, true);
+      }
+
+      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
+      const publicUrl = data?.publicUrl;
+      if (publicUrl) {
+        insertImage(publicUrl, file.name.replace(/\.[^.]+$/, ""), "640px");
+        setStatus("圖片已上傳並插入答案中（記得按「儲存此題 FAQ」才會生效）");
+      }
+      event.target.value = "";
     }
 
     function renderAdminFaqList() {
