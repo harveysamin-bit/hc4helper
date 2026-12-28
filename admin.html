@@ -19,6 +19,31 @@
     .status-msg { font-size: 0.9rem; font-weight: 700; }
     .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
     .hidden { display: none !important; }
+
+    /* 手機版響應式編輯優化 */
+    @media (max-width: 640px) {
+      .admin-wrap { margin: 12px auto 40px; padding: 0 10px; gap: 12px; }
+      .admin-wrap .card { padding: 14px; }
+      .admin-row { grid-template-columns: 1fr; gap: 10px; }
+      .admin-textarea { min-height: 120px; font-size: 16px; }
+      .form-input { font-size: 16px; } /* 避免 iOS 點擊輸入框時自動放大畫面 */
+      .btn { min-height: 44px; justify-content: center; }
+      .holiday-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #F8FAFC;
+      }
+      .holiday-row .h-date,
+      .holiday-row .h-label { grid-column: 1 / -1; }
+      .faq-admin-item { flex-direction: column; align-items: stretch; }
+      .faq-admin-item > div:last-child { width: 100%; }
+      .faq-admin-item > div:last-child .btn { flex: 1; }
+      .hl-toolbar { gap: 6px; }
+      .hl-toolbar .cat-pill { flex: 1 1 auto; text-align: center; padding: 8px 10px; }
+      .preview-box { overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -36,8 +61,7 @@
   </header>
 
   <main class="admin-wrap">
-    <!-- 1. Supabase 連線與 Auth 登入 -->
-   <!-- 1. 簡易管理員登入（只留 Email 與密碼） -->
+    <!-- 1. 簡易管理員登入（只留 Email 與密碼） -->
     <section class="card">
       <h2 class="section-title" style="margin-bottom:10px;">🔐 管理員登入</h2>
 
@@ -173,7 +197,7 @@
 
   <script>
    // 請將 SUPABASE_ANON_KEY 換成你的 Supabase Publishable / anon key
-    const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co/rest/v1/";
+    const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5DLXPA7ROMicL-s1U6oPpA_OqTr119C";
 
     let sb = null;
@@ -191,10 +215,22 @@
 
     const faqAEl = document.getElementById("faqA");
     const faqPreviewEl = document.getElementById("faqPreview");
+    if (faqAEl && faqPreviewEl) {
+      faqAEl.addEventListener("input", () => {
+        faqPreviewEl.innerHTML = faqAEl.value;
+      });
+    }
 
-    faqAEl.addEventListener("input", () => {
-      faqPreviewEl.innerHTML = faqAEl.value;
-    });
+    function setStatus(msg, isErr = false) {
+      const el = document.getElementById("statusText");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isErr ? "#CF142B" : "#0F766E";
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
     function setLoggedInUI(loggedIn, email = "") {
       document.getElementById("loginBox").classList.toggle("hidden", loggedIn);
@@ -215,7 +251,9 @@
     }
 
     async function signInAdmin() {
-      if (!sb) return setStatus("請先在程式碼中填入 SUPABASE_ANON_KEY", true);
+      if (!sb) {
+        return setStatus("請先在 admin.html 填入正確的 SUPABASE_ANON_KEY（並確認網路正常載入 SDK）", true);
+      }
       const email = document.getElementById("adminEmail").value.trim();
       const password = document.getElementById("adminPassword").value;
       if (!email || !password) return setStatus("請輸入管理員 Email 與密碼", true);
@@ -421,7 +459,6 @@
       await loadAllData();
     }
 
-  
     // 自動檢查是否還保留登入狀態
     (async () => {
       if (!sb) {
