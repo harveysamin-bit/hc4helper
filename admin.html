@@ -37,22 +37,11 @@
 
   <main class="admin-wrap">
     <!-- 1. Supabase 連線與 Auth 登入 -->
+   <!-- 1. 簡易管理員登入（只留 Email 與密碼） -->
     <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">🔐 Supabase 連線與管理員登入</h2>
+      <h2 class="section-title" style="margin-bottom:10px;">🔐 管理員登入</h2>
 
-      <div class="admin-row">
-        <div>
-          <label class="form-label" for="sbUrl">Project URL（只存本機瀏覽器）</label>
-          <input id="sbUrl" class="form-input" type="url" placeholder="https://zmaimrvefyxmmtowmmpx.supabase.co">
-        </div>
-        <div>
-          <label class="form-label" for="sbAnonKey">Publishable / anon key（只存本機瀏覽器）</label>
-          <input id="sbAnonKey" class="form-input" type="password" placeholder="貼上 Supabase API Keys 裡的公開金鑰">
-        </div>
-      </div>
-      <div class="hint-text">公開 repo 內不寫死金鑰；按下「連線／登入」後會暫存在你這台裝置的瀏覽器。</div>
-
-      <div id="loginBox" class="admin-row" style="margin-top:12px;">
+      <div id="loginBox" class="admin-row">
         <div>
           <label class="form-label" for="adminEmail">管理員 Email</label>
           <input id="adminEmail" class="form-input" type="email" placeholder="admin@example.com">
@@ -67,8 +56,7 @@
         <button id="btnLogin" type="button" class="btn btn-navy" onclick="signInAdmin()">🔑 登入並載入資料</button>
         <button id="btnReload" type="button" class="btn btn-navy hidden" onclick="loadAllData()">🔄 重新讀取最新資料</button>
         <button id="btnLogout" type="button" class="btn btn-outline hidden" onclick="signOutAdmin()">登出</button>
-        <button type="button" class="btn btn-outline" onclick="clearLocalConfig()">清除本機金鑰</button>
-        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未連線</span>
+        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未登入</span>
       </div>
     </section>
 
@@ -184,54 +172,29 @@
   </main>
 
   <script>
-    const STORAGE_URL = "shane_sb_url";
-    const STORAGE_KEY = "shane_sb_anon_key";
+   // 請將 SUPABASE_ANON_KEY 換成你的 Supabase Publishable / anon key
+    const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_5DLXPA7ROMicL-s1U6oPpA_OqTr119C";
 
     let sb = null;
+    if (
+      window.supabase &&
+      typeof window.supabase.createClient === "function" &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_ANON_KEY.includes("貼上你的")
+    ) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
     let currentUser = null;
     let adminFaqs = [];
 
-    const sbUrlEl = document.getElementById("sbUrl");
-    const sbKeyEl = document.getElementById("sbAnonKey");
     const faqAEl = document.getElementById("faqA");
     const faqPreviewEl = document.getElementById("faqPreview");
-
-    sbUrlEl.value = localStorage.getItem(STORAGE_URL) || "https://zmaimrvefyxmmtowmmpx.supabase.co";
-    sbKeyEl.value = localStorage.getItem(STORAGE_KEY) || "";
 
     faqAEl.addEventListener("input", () => {
       faqPreviewEl.innerHTML = faqAEl.value;
     });
-
-    function setStatus(msg, isErr = false) {
-      const el = document.getElementById("statusText");
-      el.textContent = msg;
-      el.style.color = isErr ? "#CF142B" : "#0F766E";
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function initClient() {
-      const url = sbUrlEl.value.trim();
-      const key = sbKeyEl.value.trim();
-      if (!url || !key) {
-        setStatus("請先填寫 Project URL 與 Publishable / anon key", true);
-        return null;
-      }
-      localStorage.setItem(STORAGE_URL, url);
-      localStorage.setItem(STORAGE_KEY, key);
-      sb = window.supabase.createClient(url, key);
-      return sb;
-    }
-
-    function clearLocalConfig() {
-      localStorage.removeItem(STORAGE_URL);
-      localStorage.removeItem(STORAGE_KEY);
-      sbKeyEl.value = "";
-      setStatus("已清除本機暫存的 Supabase 金鑰");
-    }
 
     function setLoggedInUI(loggedIn, email = "") {
       document.getElementById("loginBox").classList.toggle("hidden", loggedIn);
