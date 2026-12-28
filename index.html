@@ -1254,24 +1254,45 @@
 
     function renderHomeMenuCards(rawJson) {
       const grid = document.getElementById("homeMenuGrid");
+      const stickyNav = document.querySelector(".sticky-nav");
       if (!grid || !rawJson) return;
       let cards = [];
       try { cards = JSON.parse(rawJson); if (!Array.isArray(cards)) return; } catch (e) { return; }
       const visibleCards = cards.filter((c) => c && c.visible !== false && c.title);
-      if (!visibleCards.length) { grid.innerHTML = ""; return; }
 
       const internalViews = ["home", "faq", "lost", "calendar", "sola", "line", "install"];
-      grid.innerHTML = visibleCards.map((c) => {
-        const bg = escapeHtml(c.iconBg || "icon-indigo");
-        const icon = escapeHtml(c.icon || "⭐");
-        const title = escapeHtml(c.title || "");
-        const desc = escapeHtml(c.desc || "");
-        const target = (c.target || "").trim();
-        if (internalViews.includes(target)) {
-          return `<button type="button" class="menu-card" onclick="navigateTo('${escapeHtml(target)}')"><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></button>`;
-        }
-        return `<a class="menu-card" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></a>`;
-      }).join("");
+
+      // 1. 更新首頁大卡片區塊
+      if (!visibleCards.length) {
+        grid.innerHTML = "";
+      } else {
+        grid.innerHTML = visibleCards.map((c) => {
+          const bg = escapeHtml(c.iconBg || "icon-indigo");
+          const icon = escapeHtml(c.icon || "⭐");
+          const title = escapeHtml(c.title || "");
+          const desc = escapeHtml(c.desc || "");
+          const target = (c.target || "").trim();
+          if (internalViews.includes(target)) {
+            return `<button type="button" class="menu-card" onclick="navigateTo('${escapeHtml(target)}')"><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></button>`;
+          }
+          return `<a class="menu-card" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></a>`;
+        }).join("");
+      }
+
+      // 2. 同步連動更新上方快捷選單列（保留「首頁」按鈕）
+      if (stickyNav) {
+        const homeBtnHtml = `<button type="button" class="nav-pill" data-nav="home" onclick="navigateTo('home')">🏠 首頁</button>`;
+        const dynamicPillsHtml = visibleCards.map((c) => {
+          const icon = escapeHtml(c.icon || "⭐");
+          const title = escapeHtml(c.title || "");
+          const target = (c.target || "").trim();
+          if (internalViews.includes(target)) {
+            return `<button type="button" class="nav-pill" data-nav="${escapeHtml(target)}" onclick="navigateTo('${escapeHtml(target)}')">${icon} ${title}</button>`;
+          }
+          return `<a class="nav-pill" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}>${icon} ${title}</a>`;
+        }).join("");
+        stickyNav.innerHTML = homeBtnHtml + dynamicPillsHtml;
+      }
     }
 
     function initHomeCarousel(rawJson) {
