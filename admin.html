@@ -198,7 +198,7 @@
   </main>
 
   <script>
-   // 請將 SUPABASE_ANON_KEY 換成你的 Supabase Publishable / anon key
+    // 請確認 SUPABASE_URL 與 SUPABASE_ANON_KEY 正確（不要加 /rest/v1/）
     const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5DLXPA7ROMicL-s1U6oPpA_OqTr119C";
 
@@ -413,6 +413,15 @@
         setStatus("圖片已上傳並插入答案中（記得按「儲存此題 FAQ」才會生效）");
       }
       event.target.value = "";
+    }
+
+    function resetFaqForm() {
+      document.getElementById("faqId").value = "";
+      document.getElementById("faqSort").value = String(adminFaqs.length + 1);
+      document.getElementById("faqVisible").value = "true";
+      document.getElementById("faqQ").value = "";
+      faqAEl.value = "";
+      faqPreviewEl.innerHTML = "";
     }
 
     function renderAdminFaqList() {
