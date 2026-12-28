@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>夏恩英語竹北縣府校｜後台管理</title>
+  <title>夏恩英語竹北縣府校｜後台管理（Supabase）</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     .admin-wrap { max-width: 960px; margin: 20px auto 56px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
     .admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -17,6 +18,7 @@
     .preview-box { padding: 12px; border-radius: 10px; background: #F8FAFC; border: 1px dashed var(--border); }
     .status-msg { font-size: 0.9rem; font-weight: 700; }
     .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -26,7 +28,7 @@
         <div class="brand-logo" aria-hidden="true"></div>
         <div>
           <div class="brand-title">夏恩英語竹北縣府校｜後台管理</div>
-          <div class="brand-subtitle">公告、全站連結、行事曆與 FAQ 維護（不含學號帳密）</div>
+          <div class="brand-subtitle">Supabase 資料庫版（公告、全站連結、行事曆、FAQ）</div>
         </div>
       </div>
       <a class="btn btn-outline" href="./index.html">← 回前台</a>
@@ -34,154 +36,172 @@
   </header>
 
   <main class="admin-wrap">
-    <!-- 1. 驗證連線 -->
+    <!-- 1. Supabase 連線與 Auth 登入 -->
     <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">🔐 驗證連線</h2>
+      <h2 class="section-title" style="margin-bottom:10px;">🔐 Supabase 連線與管理員登入</h2>
+
       <div class="admin-row">
         <div>
-          <label class="form-label" for="apiUrl">Apps Script Web App 網址（只存本機瀏覽器）</label>
-          <input id="apiUrl" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+          <label class="form-label" for="sbUrl">Project URL（只存本機瀏覽器）</label>
+          <input id="sbUrl" class="form-input" type="url" placeholder="https://zmaimrvefyxmmtowmmpx.supabase.co">
         </div>
         <div>
-          <label class="form-label" for="adminToken">管理密碼（Script Properties）</label>
-          <input id="adminToken" class="form-input" type="password" placeholder="輸入後台密碼">
+          <label class="form-label" for="sbAnonKey">Publishable / anon key（只存本機瀏覽器）</label>
+          <input id="sbAnonKey" class="form-input" type="password" placeholder="貼上 Supabase API Keys 裡的公開金鑰">
         </div>
       </div>
-      <div class="hint-text">公開儲存庫內不寫死 API 網址；按讀取或儲存後，API 網址會暫存在你這台裝置的瀏覽器。</div>
+      <div class="hint-text">公開 repo 內不寫死金鑰；按下「連線／登入」後會暫存在你這台裝置的瀏覽器。</div>
+
+      <div id="loginBox" class="admin-row" style="margin-top:12px;">
+        <div>
+          <label class="form-label" for="adminEmail">管理員 Email</label>
+          <input id="adminEmail" class="form-input" type="email" placeholder="admin@example.com">
+        </div>
+        <div>
+          <label class="form-label" for="adminPassword">管理員密碼</label>
+          <input id="adminPassword" class="form-input" type="password" placeholder="輸入 Supabase Auth 密碼">
+        </div>
+      </div>
+
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px;">
-        <button type="button" class="btn btn-navy" onclick="loadAdminData()">🔄 讀取最新設定與 FAQ</button>
-        <button type="button" class="btn btn-outline" onclick="clearLocalApi()">清除本機網址</button>
-        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未讀取</span>
+        <button id="btnLogin" type="button" class="btn btn-navy" onclick="signInAdmin()">🔑 登入並載入資料</button>
+        <button id="btnReload" type="button" class="btn btn-navy hidden" onclick="loadAllData()">🔄 重新讀取最新資料</button>
+        <button id="btnLogout" type="button" class="btn btn-outline hidden" onclick="signOutAdmin()">登出</button>
+        <button type="button" class="btn btn-outline" onclick="clearLocalConfig()">清除本機金鑰</button>
+        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未連線</span>
       </div>
     </section>
 
-    <!-- 2. 置頂公告與全站連結 -->
-    <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">📌 置頂公告與全站設定</h2>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <div class="admin-row">
-          <div>
-            <label class="form-label" for="bannerTitle">公告標題</label>
-            <input id="bannerTitle" class="form-input" type="text" value="📌 最新置頂提醒">
+    <!-- 以下編輯區登入後才顯示 -->
+    <div id="adminWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <!-- 2. 置頂公告與全站連結 -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">📌 置頂公告與全站設定</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="admin-row">
+            <div>
+              <label class="form-label" for="bannerTitle">公告標題</label>
+              <input id="bannerTitle" class="form-input" type="text" placeholder="📌 最新置頂提醒">
+            </div>
+            <div>
+              <label class="form-label" for="officialLineUrl">官方 LINE 連結</label>
+              <input id="officialLineUrl" class="form-input" type="url" placeholder="https://lin.ee/...">
+            </div>
           </div>
           <div>
-            <label class="form-label" for="officialLineUrl">官方 LINE 連結</label>
-            <input id="officialLineUrl" class="form-input" type="url" placeholder="https://lin.ee/...">
+            <label class="form-label" for="bannerText">公告內容</label>
+            <textarea id="bannerText" class="admin-textarea" placeholder="輸入最新公告..."></textarea>
           </div>
+          <div class="admin-row">
+            <div>
+              <label class="form-label" for="calendarEmbedUrl">行事曆嵌入網址</label>
+              <input id="calendarEmbedUrl" class="form-input" type="url" placeholder="https://calendar.google.com/...">
+            </div>
+            <div>
+              <label class="form-label" for="lostFoundEmbedUrl">失物招領簡報嵌入網址</label>
+              <input id="lostFoundEmbedUrl" class="form-input" type="url" placeholder="https://docs.google.com/presentation/...">
+            </div>
+          </div>
+          <button type="button" class="btn btn-line" style="align-self:flex-start;" onclick="saveConfig()">💾 儲存公告與全站設定</button>
         </div>
-        <div>
-          <label class="form-label" for="bannerText">公告內容</label>
-          <textarea id="bannerText" class="admin-textarea" placeholder="輸入最新公告..."></textarea>
+      </section>
+
+      <!-- 3. 2027 停課行事曆 -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">📅 停課行事曆編輯</h2>
+        <div class="hint-text" style="margin-bottom:10px;">按下儲存後會依目前列表順序更新 Supabase 的 <code>holidays</code> 資料表。</div>
+        <div id="holidayList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="addHolidayRow()">＋ 新增一列日期</button>
+          <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存停課行事曆</button>
         </div>
-        <div class="admin-row">
+      </section>
+
+      <!-- 4. 新增 / 編輯 FAQ -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">❓ 新增／編輯 FAQ</h2>
+        <input id="faqId" type="hidden" value="">
+        <div class="admin-row" style="margin-bottom:10px;">
           <div>
-            <label class="form-label" for="calendarEmbedUrl">行事曆嵌入網址</label>
-            <input id="calendarEmbedUrl" class="form-input" type="url" placeholder="https://calendar.google.com/...">
+            <label class="form-label" for="faqCat">分類</label>
+            <select id="faqCat" class="form-input">
+              <option value="開課與接送">開課與接送</option>
+              <option value="上課用品">上課用品</option>
+              <option value="英語課相關">英語課相關</option>
+              <option value="安親班相關">安親班相關</option>
+              <option value="收費相關">收費相關</option>
+            </select>
           </div>
           <div>
-            <label class="form-label" for="lostFoundEmbedUrl">失物招領簡報嵌入網址</label>
-            <input id="lostFoundEmbedUrl" class="form-input" type="url" placeholder="https://docs.google.com/presentation/...">
+            <label class="form-label" for="faqSort">排序（數字小在前）</label>
+            <input id="faqSort" class="form-input" type="number" value="0">
+          </div>
+          <div>
+            <label class="form-label" for="faqVisible">是否顯示</label>
+            <select id="faqVisible" class="form-input">
+              <option value="true">顯示</option>
+              <option value="false">隱藏</option>
+            </select>
           </div>
         </div>
-        <button type="button" class="btn btn-line" style="align-self:flex-start;" onclick="saveConfig()">💾 儲存公告與全站設定</button>
-      </div>
-    </section>
 
-    <!-- 3. 2027 停課行事曆 -->
-    <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">📅 停課行事曆編輯</h2>
-      <div class="hint-text" style="margin-bottom:10px;">按下儲存後會整表寫回試算表的「停課行事曆」分頁。</div>
-      <div id="holidayList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="btn btn-outline" onclick="addHolidayRow()">＋ 新增一列日期</button>
-        <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存停課行事曆</button>
-      </div>
-    </section>
-
-    <!-- 4. 新增 / 編輯 FAQ -->
-    <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">❓ 新增／編輯 FAQ</h2>
-      <input id="faqRowIndex" type="hidden" value="">
-      <div class="admin-row" style="margin-bottom:10px;">
-        <div>
-          <label class="form-label" for="faqCat">分類</label>
-          <select id="faqCat" class="form-input">
-            <option value="開課與接送">開課與接送</option>
-            <option value="上課用品">上課用品</option>
-            <option value="英語課相關">英語課相關</option>
-            <option value="安親班相關">安親班相關</option>
-            <option value="收費相關">收費相關</option>
-          </select>
+        <div style="margin-bottom:10px;">
+          <label class="form-label" for="faqQ">問題</label>
+          <input id="faqQ" class="form-input" type="text" placeholder="例如：下雨天沒有帶雨衣怎麼辦？">
         </div>
-        <div>
-          <label class="form-label" for="faqVisible">是否顯示</label>
-          <select id="faqVisible" class="form-input">
-            <option value="是">是</option>
-            <option value="否">否</option>
-          </select>
+
+        <div class="hl-toolbar">
+          <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
+          <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
+          <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
+          <button type="button" class="cat-pill" onclick="insertImage('./images/schedule.png', '孩子在夏恩的作息示意圖', '780px')">🖼 插入作息圖</button>
+          <button type="button" class="cat-pill" onclick="insertImage('./images/pickup-map.png', '集合點示意圖', '640px')">🖼 插入集合點圖</button>
+          <button type="button" class="cat-pill" onclick="insertImage('./images/檔名.png', '圖片說明', '640px')">🖼 自訂圖片</button>
         </div>
-      </div>
 
-      <div style="margin-bottom:10px;">
-        <label class="form-label" for="faqQ">問題</label>
-        <input id="faqQ" class="form-input" type="text" placeholder="例如：下雨天沒有帶雨衣怎麼辦？">
-      </div>
+        <div style="margin-bottom:10px;">
+          <label class="form-label" for="faqA">答案（支援 HTML 標籤）</label>
+          <textarea id="faqA" class="admin-textarea" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
+        </div>
 
-      <div class="hl-toolbar">
-        <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
-        <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
-        <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
-        <button type="button" class="cat-pill" onclick="insertImage('./images/schedule.png', '孩子在夏恩的作息示意圖', '780px')">🖼 插入作息圖</button>
-        <button type="button" class="cat-pill" onclick="insertImage('./images/pickup-map.png', '集合點示意圖', '640px')">🖼 插入集合點圖</button>
-        <button type="button" class="cat-pill" onclick="insertImage('./images/檔名.png', '圖片說明', '640px')">🖼 自訂圖片</button>
-      </div>
+        <div style="margin-bottom:12px;">
+          <div class="form-label">即時預覽</div>
+          <div id="faqPreview" class="preview-box"></div>
+        </div>
 
-      <div style="margin-bottom:10px;">
-        <label class="form-label" for="faqA">答案（支援 HTML 標籤）</label>
-        <textarea id="faqA" class="admin-textarea" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
-      </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
+          <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空表單（改為新增）</button>
+        </div>
+      </section>
 
-      <div style="margin-bottom:12px;">
-        <div class="form-label">即時預覽</div>
-        <div id="faqPreview" class="preview-box"></div>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
-        <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空表單（改為新增）</button>
-      </div>
-    </section>
-
-    <!-- 5. 現有 FAQ 列表 -->
-    <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">📋 現有 FAQ 列表</h2>
-      <div id="adminFaqList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </section>
+      <!-- 5. 現有 FAQ 列表 -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">📋 現有 FAQ 列表</h2>
+        <div id="adminFaqList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const API_STORAGE_KEY = "shane_admin_api_url";
-    const apiUrlEl = document.getElementById("apiUrl");
-    const faqAEl = document.getElementById("faqA");
-    const faqPreviewEl = document.getElementById("faqPreview");
+    const STORAGE_URL = "shane_sb_url";
+    const STORAGE_KEY = "shane_sb_anon_key";
+
+    let sb = null;
+    let currentUser = null;
     let adminFaqs = [];
 
-    // 啟動時從本機瀏覽器還原 API 網址（不寫死在公開 repo）
-    apiUrlEl.value = localStorage.getItem(API_STORAGE_KEY) || "";
-    apiUrlEl.addEventListener("change", () => {
-      const val = apiUrlEl.value.trim();
-      if (val) localStorage.setItem(API_STORAGE_KEY, val);
-    });
+    const sbUrlEl = document.getElementById("sbUrl");
+    const sbKeyEl = document.getElementById("sbAnonKey");
+    const faqAEl = document.getElementById("faqA");
+    const faqPreviewEl = document.getElementById("faqPreview");
+
+    sbUrlEl.value = localStorage.getItem(STORAGE_URL) || "https://zmaimrvefyxmmtowmmpx.supabase.co";
+    sbKeyEl.value = localStorage.getItem(STORAGE_KEY) || "";
 
     faqAEl.addEventListener("input", () => {
       faqPreviewEl.innerHTML = faqAEl.value;
     });
-
-    function clearLocalApi() {
-      localStorage.removeItem(API_STORAGE_KEY);
-      apiUrlEl.value = "";
-      setStatus("已清除本機儲存的 API 網址");
-    }
 
     function setStatus(msg, isErr = false) {
       const el = document.getElementById("statusText");
@@ -189,12 +209,163 @@
       el.style.color = isErr ? "#CF142B" : "#0F766E";
     }
 
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function initClient() {
+      const url = sbUrlEl.value.trim();
+      const key = sbKeyEl.value.trim();
+      if (!url || !key) {
+        setStatus("請先填寫 Project URL 與 Publishable / anon key", true);
+        return null;
+      }
+      localStorage.setItem(STORAGE_URL, url);
+      localStorage.setItem(STORAGE_KEY, key);
+      sb = window.supabase.createClient(url, key);
+      return sb;
+    }
+
+    function clearLocalConfig() {
+      localStorage.removeItem(STORAGE_URL);
+      localStorage.removeItem(STORAGE_KEY);
+      sbKeyEl.value = "";
+      setStatus("已清除本機暫存的 Supabase 金鑰");
+    }
+
+    function setLoggedInUI(loggedIn, email = "") {
+      document.getElementById("loginBox").classList.toggle("hidden", loggedIn);
+      document.getElementById("btnLogin").classList.toggle("hidden", loggedIn);
+      document.getElementById("btnReload").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
+      document.getElementById("adminWorkspace").classList.toggle("hidden", !loggedIn);
+      if (loggedIn) setStatus(`已登入：${email}`);
+    }
+
+    async function writeAudit(action, detail = {}) {
+      if (!sb || !currentUser) return;
+      await sb.from("audit_logs").insert({
+        actor_email: currentUser.email,
+        action,
+        detail
+      });
+    }
+
+    async function signInAdmin() {
+      if (!initClient()) return;
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      if (!email || !password) return setStatus("請輸入管理員 Email 與密碼", true);
+
+      setStatus("登入中…");
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return setStatus(`登入失敗：${error.message}`, true);
+
+      currentUser = data.user;
+      setLoggedInUI(true, currentUser.email);
+      await loadAllData();
+    }
+
+    async function signOutAdmin() {
+      if (sb) await sb.auth.signOut();
+      currentUser = null;
+      setLoggedInUI(false);
+      setStatus("已登出");
+    }
+
+    async function loadAllData() {
+      if (!sb) return;
+      setStatus("讀取最新資料中…");
+
+      const [cfgRes, holRes, faqRes] = await Promise.all([
+        sb.from("site_config").select("key, value"),
+        sb.from("holidays").select("id, holiday_date, label, is_closed, sort_order").order("sort_order", { ascending: true }).order("id", { ascending: true }),
+        sb.from("faqs").select("id, sort_order, category, question, answer, is_visible").order("sort_order", { ascending: true }).order("id", { ascending: true })
+      ]);
+
+      if (cfgRes.error) return setStatus(`讀取設定失敗：${cfgRes.error.message}`, true);
+      if (holRes.error) return setStatus(`讀取行事曆失敗：${holRes.error.message}`, true);
+      if (faqRes.error) return setStatus(`讀取 FAQ 失敗：${faqRes.error.message}`, true);
+
+      const cfg = {};
+      (cfgRes.data || []).forEach((r) => { cfg[r.key] = r.value; });
+      document.getElementById("bannerTitle").value = cfg.bannerTitle || "📌 最新置頂提醒";
+      document.getElementById("bannerText").value = cfg.bannerText || "";
+      document.getElementById("officialLineUrl").value = cfg.officialLineUrl || "";
+      document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
+      document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
+
+      const hList = document.getElementById("holidayList");
+      hList.innerHTML = "";
+      const holidays = holRes.data || [];
+      if (holidays.length) holidays.forEach(addHolidayRow);
+      else addHolidayRow();
+
+      adminFaqs = faqRes.data || [];
+      renderAdminFaqList();
+      setStatus(`已同步：${adminFaqs.length} 題 FAQ、${holidays.length} 筆行事曆（${currentUser?.email || ""}）`);
+    }
+
+    async function saveConfig() {
+      if (!sb) return;
+      setStatus("儲存公告與全站設定中…");
+      const now = new Date().toISOString();
+      const rows = [
+        { key: "bannerTitle", value: document.getElementById("bannerTitle").value.trim(), updated_at: now },
+        { key: "bannerText", value: document.getElementById("bannerText").value.trim(), updated_at: now },
+        { key: "officialLineUrl", value: document.getElementById("officialLineUrl").value.trim(), updated_at: now },
+        { key: "calendarEmbedUrl", value: document.getElementById("calendarEmbedUrl").value.trim(), updated_at: now },
+        { key: "lostFoundEmbedUrl", value: document.getElementById("lostFoundEmbedUrl").value.trim(), updated_at: now }
+      ];
+      const { error } = await sb.from("site_config").upsert(rows, { onConflict: "key" });
+      if (error) return setStatus(`儲存失敗：${error.message}`, true);
+      await writeAudit("update_site_config", { keys: rows.map((r) => r.key) });
+      setStatus("公告與全站設定已儲存");
+    }
+
+    function addHolidayRow(row = { holiday_date: "", label: "", is_closed: true }) {
+      const wrap = document.getElementById("holidayList");
+      const div = document.createElement("div");
+      div.className = "holiday-row";
+      const isClosed = row.is_closed !== false;
+      div.innerHTML = `
+        <input class="form-input h-date" type="text" placeholder="例：2027/02/08" value="${escapeAttr(row.holiday_date || "")}">
+        <input class="form-input h-label" type="text" placeholder="例：農曆春節調整放假" value="${escapeAttr(row.label || "")}">
+        <select class="form-input h-closed">
+          <option value="true" ${isClosed ? "selected" : ""}>停課</option>
+          <option value="false" ${!isClosed ? "selected" : ""}>照常</option>
+        </select>
+        <button type="button" class="btn btn-outline" style="padding:8px 12px;" onclick="this.parentElement.remove()">刪除</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    async function saveHolidays() {
+      if (!sb) return;
+      const rows = Array.from(document.querySelectorAll("#holidayList .holiday-row")).map((el, idx) => ({
+        holiday_date: el.querySelector(".h-date").value.trim(),
+        label: el.querySelector(".h-label").value.trim(),
+        is_closed: el.querySelector(".h-closed").value === "true",
+        sort_order: idx
+      })).filter((r) => r.holiday_date || r.label);
+
+      setStatus("更新停課行事曆中…");
+      const { error: delErr } = await sb.from("holidays").delete().neq("id", 0);
+      if (delErr) return setStatus(`清除舊資料失敗：${delErr.message}`, true);
+
+      if (rows.length) {
+        const { error: insErr } = await sb.from("holidays").insert(rows);
+        if (insErr) return setStatus(`寫入失敗：${insErr.message}`, true);
+      }
+      await writeAudit("replace_holidays", { count: rows.length });
+      setStatus(`停課行事曆已更新（共 ${rows.length} 筆）`);
+    }
+
     function insertHighlight(cls) {
       const start = faqAEl.selectionStart ?? faqAEl.value.length;
       const end = faqAEl.selectionEnd ?? faqAEl.value.length;
       const selected = faqAEl.value.slice(start, end) || "重點文字";
-      const snippet = `<span class='${cls}'>${selected}</span>`;
-      faqAEl.setRangeText(snippet, start, end, "select");
+      faqAEl.setRangeText(`<span class='${cls}'>${selected}</span>`, start, end, "select");
       faqPreviewEl.innerHTML = faqAEl.value;
       faqAEl.focus();
     }
@@ -209,67 +380,12 @@
     }
 
     function resetFaqForm() {
-      document.getElementById("faqRowIndex").value = "";
+      document.getElementById("faqId").value = "";
+      document.getElementById("faqSort").value = String(adminFaqs.length + 1);
+      document.getElementById("faqVisible").value = "true";
       document.getElementById("faqQ").value = "";
       faqAEl.value = "";
-      document.getElementById("faqVisible").value = "是";
       faqPreviewEl.innerHTML = "";
-    }
-
-    function addHolidayRow(row = { date: "", label: "", closed: true }) {
-      const wrap = document.getElementById("holidayList");
-      const div = document.createElement("div");
-      div.className = "holiday-row";
-      const isClosed = row.closed !== false && row.closed !== "否";
-      div.innerHTML = `
-        <input class="form-input h-date" type="text" placeholder="例：2027/02/08" value="${escapeAttr(row.date || "")}">
-        <input class="form-input h-label" type="text" placeholder="例：農曆春節調整放假" value="${escapeAttr(row.label || "")}">
-        <select class="form-input h-closed">
-          <option value="是" ${isClosed ? "selected" : ""}>停課</option>
-          <option value="否" ${!isClosed ? "selected" : ""}>照常</option>
-        </select>
-        <button type="button" class="btn btn-outline" style="padding:8px 12px;" onclick="this.parentElement.remove()">刪除</button>
-      `;
-      wrap.appendChild(div);
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    async function loadAdminData() {
-      const apiUrl = apiUrlEl.value.trim();
-      if (!apiUrl) return setStatus("請先貼上 Apps Script Web App 網址", true);
-      localStorage.setItem(API_STORAGE_KEY, apiUrl);
-      setStatus("讀取中…");
-      try {
-        const sep = apiUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${apiUrl}${sep}action=getContent&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        if (!data.ok) return setStatus(data.message || "讀取失敗", true);
-
-        const cfg = data.config || {};
-        document.getElementById("bannerTitle").value = cfg.bannerTitle || "📌 最新置頂提醒";
-        document.getElementById("bannerText").value = cfg.bannerText || "";
-        document.getElementById("officialLineUrl").value = cfg.officialLineUrl || "";
-        document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
-        document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
-
-        const hList = document.getElementById("holidayList");
-        hList.innerHTML = "";
-        const holidays = Array.isArray(data.holidays) ? data.holidays : [];
-        if (holidays.length) {
-          holidays.forEach(addHolidayRow);
-        } else {
-          addHolidayRow();
-        }
-
-        adminFaqs = Array.isArray(data.faqs) ? data.faqs : [];
-        renderAdminFaqList();
-        setStatus(`已載入 ${adminFaqs.length} 題 FAQ 與 ${holidays.length} 筆行事曆`);
-      } catch (e) {
-        setStatus("讀取連線失敗，請檢查 API 網址或網路", true);
-      }
     }
 
     function renderAdminFaqList() {
@@ -278,125 +394,82 @@
         box.innerHTML = `<div style="color:var(--text-muted);">目前沒有 FAQ 資料。</div>`;
         return;
       }
-      box.innerHTML = adminFaqs.map((item, idx) => {
-        const rowIndex = item.rowIndex || (idx + 2);
-        const visible = item.visible === "否" ? "否" : "是";
-        return `
-          <div class="faq-admin-item">
-            <div>
-              <span class="pill-badge">${escapeAttr(item.catKey || item.category || "未分類")}</span>
-              <span class="pill-badge ${visible === "是" ? "" : "pill-red"}">顯示：${visible}</span>
-              <div style="font-weight:700; margin-top:4px;">${escapeAttr(item.q || "")}</div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="editFaq(${idx}, ${rowIndex})">編輯</button>
-              <button type="button" class="btn btn-navy" style="padding:6px 12px;" onclick="toggleFaq(${rowIndex}, '${visible === "是" ? "否" : "是"}')">
-                ${visible === "是" ? "隱藏" : "上架"}
-              </button>
-            </div>
+      box.innerHTML = adminFaqs.map((item) => `
+        <div class="faq-admin-item">
+          <div>
+            <span class="pill-badge">${escapeAttr(item.category)}</span>
+            <span class="pill-badge ${item.is_visible ? "" : "pill-red"}">${item.is_visible ? "顯示中" : "已隱藏"}</span>
+            <span class="pill-badge">順序 ${item.sort_order}</span>
+            <div style="font-weight:700; margin-top:4px;">${escapeAttr(item.question)}</div>
           </div>
-        `;
-      }).join("");
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="editFaq(${item.id})">編輯</button>
+            <button type="button" class="btn btn-navy" style="padding:6px 12px;" onclick="toggleFaq(${item.id}, ${!item.is_visible})">
+              ${item.is_visible ? "隱藏" : "上架"}
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function editFaq(idx, rowIndex) {
-      const item = adminFaqs[idx];
+    function editFaq(id) {
+      const item = adminFaqs.find((f) => f.id === id);
       if (!item) return;
-      document.getElementById("faqRowIndex").value = rowIndex;
-      document.getElementById("faqCat").value = item.catKey || "開課與接送";
-      document.getElementById("faqVisible").value = item.visible === "否" ? "否" : "是";
-      document.getElementById("faqQ").value = item.q || "";
-      const answerHtml = typeof item.a === "function" ? item.a() : (item.a || "");
-      faqAEl.value = answerHtml;
-      faqPreviewEl.innerHTML = answerHtml;
+      document.getElementById("faqId").value = String(item.id);
+      document.getElementById("faqCat").value = item.category;
+      document.getElementById("faqSort").value = String(item.sort_order ?? 0);
+      document.getElementById("faqVisible").value = item.is_visible ? "true" : "false";
+      document.getElementById("faqQ").value = item.question;
+      faqAEl.value = item.answer;
+      faqPreviewEl.innerHTML = item.answer;
       faqAEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    async function postAdmin(payload) {
-      const apiUrl = apiUrlEl.value.trim();
-      const token = document.getElementById("adminToken").value.trim();
-      if (!apiUrl || !token) {
-        setStatus("請先填寫 API 網址與管理密碼", true);
-        return null;
-      }
-      localStorage.setItem(API_STORAGE_KEY, apiUrl);
-      const res = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token, ...payload })
-      });
-      return res.json();
-    }
-
-    async function saveConfig() {
-      setStatus("儲存公告與全站設定中…");
-      try {
-        const res = await postAdmin({
-          action: "updateConfig",
-          bannerTitle: document.getElementById("bannerTitle").value.trim(),
-          bannerText: document.getElementById("bannerText").value.trim(),
-          officialLineUrl: document.getElementById("officialLineUrl").value.trim(),
-          calendarEmbedUrl: document.getElementById("calendarEmbedUrl").value.trim(),
-          lostFoundEmbedUrl: document.getElementById("lostFoundEmbedUrl").value.trim()
-        });
-        if (!res || !res.ok) return setStatus((res && res.message) || "儲存失敗", true);
-        setStatus("公告與全站設定已更新");
-      } catch (e) {
-        setStatus("儲存連線失敗", true);
-      }
-    }
-
-    async function saveHolidays() {
-      const rows = Array.from(document.querySelectorAll("#holidayList .holiday-row")).map((el) => ({
-        date: el.querySelector(".h-date").value.trim(),
-        label: el.querySelector(".h-label").value.trim(),
-        closed: el.querySelector(".h-closed").value
-      })).filter((r) => r.date || r.label);
-
-      setStatus("儲存停課行事曆中…");
-      try {
-        const res = await postAdmin({ action: "updateHolidays", rows });
-        if (!res || !res.ok) return setStatus((res && res.message) || "儲存失敗", true);
-        setStatus(`停課行事曆已更新（共 ${rows.length} 筆）`);
-      } catch (e) {
-        setStatus("儲存連線失敗", true);
-      }
-    }
-
     async function saveFaq() {
-      const q = document.getElementById("faqQ").value.trim();
-      const a = faqAEl.value.trim();
-      if (!q || !a) return setStatus("請填寫問題與答案", true);
+      if (!sb) return;
+      const idVal = document.getElementById("faqId").value;
+      const payload = {
+        category: document.getElementById("faqCat").value,
+        sort_order: Number(document.getElementById("faqSort").value || 0),
+        is_visible: document.getElementById("faqVisible").value === "true",
+        question: document.getElementById("faqQ").value.trim(),
+        answer: faqAEl.value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      if (!payload.question || !payload.answer) return setStatus("請填寫問題與答案", true);
+
       setStatus("儲存 FAQ 中…");
-      try {
-        const res = await postAdmin({
-          action: "upsertFaq",
-          rowIndex: Number(document.getElementById("faqRowIndex").value || 0),
-          catKey: document.getElementById("faqCat").value,
-          q,
-          a,
-          visible: document.getElementById("faqVisible").value
-        });
-        if (!res || !res.ok) return setStatus((res && res.message) || "儲存失敗", true);
-        setStatus("FAQ 已儲存");
-        resetFaqForm();
-        await loadAdminData();
-      } catch (e) {
-        setStatus("儲存連線失敗", true);
-      }
+      const { error } = idVal
+        ? await sb.from("faqs").update(payload).eq("id", Number(idVal))
+        : await sb.from("faqs").insert(payload);
+
+      if (error) return setStatus(`儲存失敗：${error.message}`, true);
+      await writeAudit(idVal ? "update_faq" : "create_faq", { id: idVal || "new", question: payload.question });
+      setStatus("FAQ 已儲存");
+      resetFaqForm();
+      await loadAllData();
     }
 
-    async function toggleFaq(rowIndex, nextVisible) {
-      setStatus("更新顯示狀態中…");
-      try {
-        const res = await postAdmin({ action: "toggleFaq", rowIndex, visible: nextVisible });
-        if (!res || !res.ok) return setStatus((res && res.message) || "更新失敗", true);
-        setStatus(`已更新為「${nextVisible}」`);
-        await loadAdminData();
-      } catch (e) {
-        setStatus("更新連線失敗", true);
-      }
+    async function toggleFaq(id, nextVisible) {
+      if (!sb) return;
+      const { error } = await sb.from("faqs").update({ is_visible: nextVisible, updated_at: new Date().toISOString() }).eq("id", id);
+      if (error) return setStatus(`更新失敗：${error.message}`, true);
+      await writeAudit("toggle_faq", { id, is_visible: nextVisible });
+      await loadAllData();
     }
+
+    // 若本機已有 URL + Key，自動檢查是否還保留登入狀態
+    (async () => {
+      if (sbUrlEl.value.trim() && sbKeyEl.value.trim()) {
+        initClient();
+        const { data } = await sb.auth.getSession();
+        if (data?.session?.user) {
+          currentUser = data.session.user;
+          setLoggedInUI(true, currentUser.email);
+          await loadAllData();
+        }
+      }
+    })();
   </script>
 </body>
 </html>
