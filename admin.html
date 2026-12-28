@@ -215,7 +215,7 @@
     }
 
     async function signInAdmin() {
-      if (!initClient()) return;
+      if (!sb) return setStatus("請先在程式碼中填入 SUPABASE_ANON_KEY", true);
       const email = document.getElementById("adminEmail").value.trim();
       const password = document.getElementById("adminPassword").value;
       if (!email || !password) return setStatus("請輸入管理員 Email 與密碼", true);
@@ -421,16 +421,18 @@
       await loadAllData();
     }
 
-    // 若本機已有 URL + Key，自動檢查是否還保留登入狀態
+  
+    // 自動檢查是否還保留登入狀態
     (async () => {
-      if (sbUrlEl.value.trim() && sbKeyEl.value.trim()) {
-        initClient();
-        const { data } = await sb.auth.getSession();
-        if (data?.session?.user) {
-          currentUser = data.session.user;
-          setLoggedInUI(true, currentUser.email);
-          await loadAllData();
-        }
+      if (!sb) {
+        setStatus("請先在程式碼中填入 SUPABASE_ANON_KEY", true);
+        return;
+      }
+      const { data } = await sb.auth.getSession();
+      if (data?.session?.user) {
+        currentUser = data.session.user;
+        setLoggedInUI(true, currentUser.email);
+        await loadAllData();
       }
     })();
   </script>
