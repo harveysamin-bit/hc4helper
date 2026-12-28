@@ -16,6 +16,31 @@
     .holiday-row { display: grid; grid-template-columns: 150px 1fr 110px auto; gap: 8px; align-items: center; }
     @media (max-width: 640px) { .holiday-row { grid-template-columns: 1fr 1fr; } }
     .preview-box { padding: 12px; border-radius: 10px; background: #F8FAFC; border: 1px dashed var(--border); }
+    .rich-editor {
+      min-height: 150px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      line-height: 1.7;
+      outline: none;
+    }
+    .rich-editor:focus { border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(0, 36, 125, 0.12); }
+    .rich-editor ul { margin: 6px 0; padding-left: 20px; }
+    .rich-editor img { max-width: 100%; height: auto; border-radius: 10px; }
+    .carousel-admin-item, .menu-admin-item {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .menu-admin-item { grid-template-columns: 1fr auto; }
+    .carousel-thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #F1F5F9; }
+    .menu-admin-fields { display: grid; grid-template-columns: 76px 1fr 1fr 130px 1fr; gap: 8px; align-items: center; }
     .status-msg { font-size: 0.9rem; font-weight: 700; }
     .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
     .hidden { display: none !important; }
@@ -43,6 +68,10 @@
       .hl-toolbar { gap: 6px; }
       .hl-toolbar .cat-pill { flex: 1 1 auto; text-align: center; padding: 8px 10px; }
       .preview-box { overflow-x: auto; }
+      .carousel-admin-item { grid-template-columns: 1fr; }
+      .carousel-thumb { width: 100%; height: 140px; }
+      .menu-admin-fields { grid-template-columns: 1fr 1fr; }
+      .menu-admin-item { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -118,6 +147,29 @@
         </div>
       </section>
 
+      <!-- 2.5 首頁輪播照片管理 -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">🖼️ 首頁輪播照片管理</h2>
+        <div class="hint-text" style="margin-bottom:10px;">上傳照片後會自動存到 <code>faq-images</code>，可調整上下順序與說明文字，按下儲存即同步到首頁。</div>
+        <div id="carouselAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="triggerCarouselUpload()">📤 上傳輪播照片</button>
+          <input id="carouselImageInput" type="file" accept="image/*" class="hidden" onchange="handleCarouselUpload(event)">
+          <button type="button" class="btn btn-navy" onclick="saveCarousel()">💾 儲存輪播照片</button>
+        </div>
+      </section>
+
+      <!-- 2.6 首頁選單卡片管理 -->
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:10px;">🧩 首頁選單卡片管理</h2>
+        <div class="hint-text" style="margin-bottom:10px;">可編輯首頁六大區塊的圖示、標題、副標題、底色與連結（站內如 <code>faq</code> / <code>lost</code> / <code>calendar</code> / <code>sola</code> / <code>line</code> / <code>install</code>，或外部網址 <code>https://...</code>）。</div>
+        <div id="menuCardsAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="addMenuCard()">＋ 新增自訂卡片</button>
+          <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單卡片</button>
+        </div>
+      </section>
+
       <!-- 3. 2027 停課行事曆 -->
       <section class="card">
         <h2 class="section-title" style="margin-bottom:10px;">📅 停課行事曆編輯</h2>
@@ -163,6 +215,8 @@
         </div>
 
         <div class="hl-toolbar">
+          <button type="button" class="cat-pill" onclick="execRichCmd('bold')"><strong>B</strong> 粗體</button>
+          <button type="button" class="cat-pill" onclick="execRichCmd('insertUnorderedList')">• 條列清單</button>
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
           <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
@@ -170,12 +224,13 @@
           <input id="faqImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
           <button type="button" class="cat-pill" onclick="insertImage('./images/schedule.png', '孩子在夏恩的作息示意圖', '780px')">🖼 插入作息圖</button>
           <button type="button" class="cat-pill" onclick="insertImage('./images/pickup-map.png', '集合點示意圖', '640px')">🖼 插入集合點圖</button>
-          <button type="button" class="cat-pill" onclick="insertImage('./images/檔名.png', '圖片說明', '640px')">🖼 自訂圖片</button>
+          <button type="button" class="cat-pill" id="btnToggleHtmlMode" onclick="toggleHtmlMode()">&lt;/&gt; 切換原始碼</button>
         </div>
 
         <div style="margin-bottom:10px;">
-          <label class="form-label" for="faqA">答案（支援 HTML 標籤）</label>
-          <textarea id="faqA" class="admin-textarea" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
+          <label class="form-label" for="faqA">答案（所見即所得編輯器，也可切換 HTML 原始碼）</label>
+          <div id="faqRichEditor" class="rich-editor" contenteditable="true" aria-label="FAQ 視覺化編輯器"></div>
+          <textarea id="faqA" class="admin-textarea hidden" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
         </div>
 
         <div style="margin-bottom:12px;">
@@ -214,13 +269,68 @@
 
     let currentUser = null;
     let adminFaqs = [];
+    let carouselItems = [];
+    let menuCards = [];
+    let isHtmlMode = false;
 
+    const DEFAULT_MENU_CARDS = [
+      { icon: "❓", iconBg: "icon-indigo", title: "常見 FAQ", desc: "含開課與接送（5大類・30題）", target: "faq", visible: true },
+      { icon: "🎒", iconBg: "icon-green", title: "失物招領", desc: "滑動簡報看圖認領", target: "lost", visible: true },
+      { icon: "📅", iconBg: "icon-red", title: "停課行事曆", desc: "放假順延說明與 2027 連假", target: "calendar", visible: true },
+      { icon: "📱", iconBg: "icon-sky", title: "SOLA APP 說明", desc: "開通教學與學號查詢", target: "sola", visible: true },
+      { icon: "💬", iconBg: "icon-line", title: "官方 LINE 客服", desc: "請假、音檔、聯絡老師", target: "line", visible: true },
+      { icon: "📲", iconBg: "icon-amber", title: "加入桌面教學", desc: "新增手機／電腦桌面捷徑", target: "install", visible: true }
+    ];
+
+    const faqRichEditorEl = document.getElementById("faqRichEditor");
     const faqAEl = document.getElementById("faqA");
     const faqPreviewEl = document.getElementById("faqPreview");
-    if (faqAEl && faqPreviewEl) {
-      faqAEl.addEventListener("input", () => {
-        faqPreviewEl.innerHTML = faqAEl.value;
-      });
+
+    function syncEditorToPreview() {
+      const html = isHtmlMode ? faqAEl.value : faqRichEditorEl.innerHTML;
+      if (!isHtmlMode) faqAEl.value = html;
+      else faqRichEditorEl.innerHTML = html;
+      faqPreviewEl.innerHTML = html;
+    }
+
+    if (faqRichEditorEl && faqAEl && faqPreviewEl) {
+      faqRichEditorEl.addEventListener("input", syncEditorToPreview);
+      faqAEl.addEventListener("input", syncEditorToPreview);
+    }
+
+    function setFaqEditorHtml(html) {
+      const val = html || "";
+      faqAEl.value = val;
+      faqRichEditorEl.innerHTML = val;
+      faqPreviewEl.innerHTML = val;
+    }
+
+    function getFaqEditorHtml() {
+      return (isHtmlMode ? faqAEl.value : faqRichEditorEl.innerHTML).trim();
+    }
+
+    function toggleHtmlMode() {
+      if (!isHtmlMode) {
+        faqAEl.value = faqRichEditorEl.innerHTML;
+        faqRichEditorEl.classList.add("hidden");
+        faqAEl.classList.remove("hidden");
+        isHtmlMode = true;
+        document.getElementById("btnToggleHtmlMode").textContent = "👁 返回視覺化";
+      } else {
+        faqRichEditorEl.innerHTML = faqAEl.value;
+        faqAEl.classList.add("hidden");
+        faqRichEditorEl.classList.remove("hidden");
+        isHtmlMode = false;
+        document.getElementById("btnToggleHtmlMode").textContent = "</> 切換原始碼";
+      }
+      faqPreviewEl.innerHTML = getFaqEditorHtml();
+    }
+
+    function execRichCmd(cmd) {
+      if (isHtmlMode) return setStatus("請先切回「視覺化」模式再使用格式按鈕", true);
+      faqRichEditorEl.focus();
+      document.execCommand(cmd, false, null);
+      syncEditorToPreview();
     }
 
     function setStatus(msg, isErr = false) {
@@ -298,6 +408,24 @@
       document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
       document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
 
+      // 載入首頁輪播照片
+      try {
+        carouselItems = cfg.homeCarousel ? JSON.parse(cfg.homeCarousel) : [];
+        if (!Array.isArray(carouselItems)) carouselItems = [];
+      } catch (e) {
+        carouselItems = [];
+      }
+      renderCarouselAdmin();
+
+      // 載入首頁選單卡片
+      try {
+        menuCards = cfg.homeMenuCards ? JSON.parse(cfg.homeMenuCards) : DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+        if (!Array.isArray(menuCards) || !menuCards.length) menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+      } catch (e) {
+        menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+      }
+      renderMenuCardsAdmin();
+
       const hList = document.getElementById("holidayList");
       hList.innerHTML = "";
       const holidays = holRes.data || [];
@@ -324,6 +452,150 @@
       if (error) return setStatus(`儲存失敗：${error.message}`, true);
       await writeAudit("update_site_config", { keys: rows.map((r) => r.key) });
       setStatus("公告與全站設定已儲存");
+    }
+
+    // ---- 首頁輪播照片管理 ----
+    function renderCarouselAdmin() {
+      const box = document.getElementById("carouselAdminList");
+      if (!box) return;
+      if (!carouselItems.length) {
+        box.innerHTML = `<div class="hint-text">目前尚無輪播照片（儲存空清單時，前台輪播區塊會自動隱藏）。</div>`;
+        return;
+      }
+      box.innerHTML = carouselItems.map((item, idx) => `
+        <div class="carousel-admin-item">
+          <img class="carousel-thumb" src="${escapeAttr(item.url || "")}" alt="輪播圖 ${idx + 1}">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <input class="form-input" type="text" placeholder="照片說明文字（選填）" value="${escapeAttr(item.caption || "")}" oninput="carouselItems[${idx}].caption = this.value">
+            <input class="form-input" type="url" placeholder="圖片網址" value="${escapeAttr(item.url || "")}" oninput="carouselItems[${idx}].url = this.value">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveCarouselItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveCarouselItem(${idx}, 1)" ${idx === carouselItems.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; color:#CF142B;" onclick="removeCarouselItem(${idx})">刪除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function moveCarouselItem(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= carouselItems.length) return;
+      const tmp = carouselItems[idx];
+      carouselItems[idx] = carouselItems[next];
+      carouselItems[next] = tmp;
+      renderCarouselAdmin();
+    }
+
+    function removeCarouselItem(idx) {
+      carouselItems.splice(idx, 1);
+      renderCarouselAdmin();
+    }
+
+    function triggerCarouselUpload() {
+      if (!sb) return setStatus("請先登入後再上傳照片", true);
+      document.getElementById("carouselImageInput")?.click();
+    }
+
+    async function handleCarouselUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !sb) return;
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const filePath = `carousel_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      setStatus(`正在上傳輪播照片：${file.name}…`);
+      const { error } = await sb.storage.from("faq-images").upload(filePath, file, { cacheControl: "3600", upsert: false });
+      if (error) {
+        event.target.value = "";
+        return setStatus(`輪播照片上傳失敗：${error.message}`, true);
+      }
+      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
+      if (data?.publicUrl) {
+        carouselItems.push({ url: data.publicUrl, caption: file.name.replace(/\.[^.]+$/, "") });
+        renderCarouselAdmin();
+        setStatus("輪播照片已加入清單（請按「儲存輪播照片」才會同步到前台）");
+      }
+      event.target.value = "";
+    }
+
+    async function saveCarousel() {
+      if (!sb) return;
+      setStatus("儲存輪播照片中…");
+      const cleaned = carouselItems.filter((c) => c && String(c.url || "").trim() !== "");
+      const { error } = await sb.from("site_config").upsert(
+        { key: "homeCarousel", value: JSON.stringify(cleaned), updated_at: new Date().toISOString() },
+        { onConflict: "key" }
+      );
+      if (error) return setStatus(`儲存輪播失敗：${error.message}`, true);
+      carouselItems = cleaned;
+      renderCarouselAdmin();
+      await writeAudit("update_home_carousel", { count: cleaned.length });
+      setStatus(`首頁輪播照片已儲存（共 ${cleaned.length} 張）`);
+    }
+
+    // ---- 首頁選單卡片管理 ----
+    function renderMenuCardsAdmin() {
+      const box = document.getElementById("menuCardsAdminList");
+      if (!box) return;
+      box.innerHTML = menuCards.map((c, idx) => `
+        <div class="menu-admin-item">
+          <div class="menu-admin-fields">
+            <input class="form-input" type="text" placeholder="圖示" value="${escapeAttr(c.icon || "")}" oninput="menuCards[${idx}].icon = this.value">
+            <input class="form-input" type="text" placeholder="標題" value="${escapeAttr(c.title || "")}" oninput="menuCards[${idx}].title = this.value">
+            <input class="form-input" type="text" placeholder="副標題" value="${escapeAttr(c.desc || "")}" oninput="menuCards[${idx}].desc = this.value">
+            <select class="form-input" onchange="menuCards[${idx}].iconBg = this.value">
+              <option value="icon-indigo" ${c.iconBg === "icon-indigo" ? "selected" : ""}>藍紫底</option>
+              <option value="icon-green" ${c.iconBg === "icon-green" ? "selected" : ""}>草綠底</option>
+              <option value="icon-red" ${c.iconBg === "icon-red" ? "selected" : ""}>夏恩紅底</option>
+              <option value="icon-sky" ${c.iconBg === "icon-sky" ? "selected" : ""}>天空藍底</option>
+              <option value="icon-line" ${c.iconBg === "icon-line" ? "selected" : ""}>LINE 綠底</option>
+              <option value="icon-amber" ${c.iconBg === "icon-amber" ? "selected" : ""}>琥珀黃底</option>
+            </select>
+            <input class="form-input" type="text" placeholder="目標（如 faq 或 https://...）" value="${escapeAttr(c.target || "")}" oninput="menuCards[${idx}].target = this.value">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="toggleMenuCardVisible(${idx})">${c.visible === false ? "已隱藏" : "顯示中"}</button>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveMenuCard(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveMenuCard(${idx}, 1)" ${idx === menuCards.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; color:#CF142B;" onclick="removeMenuCard(${idx})">刪除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addMenuCard() {
+      menuCards.push({ icon: "🔗", iconBg: "icon-indigo", title: "新連結", desc: "點擊前往", target: "https://", visible: true });
+      renderMenuCardsAdmin();
+    }
+
+    function toggleMenuCardVisible(idx) {
+      menuCards[idx].visible = menuCards[idx].visible === false ? true : false;
+      renderMenuCardsAdmin();
+    }
+
+    function moveMenuCard(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= menuCards.length) return;
+      const tmp = menuCards[idx];
+      menuCards[idx] = menuCards[next];
+      menuCards[next] = tmp;
+      renderMenuCardsAdmin();
+    }
+
+    function removeMenuCard(idx) {
+      menuCards.splice(idx, 1);
+      renderMenuCardsAdmin();
+    }
+
+    async function saveMenuCards() {
+      if (!sb) return;
+      setStatus("儲存首頁選單卡片中…");
+      const { error } = await sb.from("site_config").upsert(
+        { key: "homeMenuCards", value: JSON.stringify(menuCards), updated_at: new Date().toISOString() },
+        { onConflict: "key" }
+      );
+      if (error) return setStatus(`儲存選單卡片失敗：${error.message}`, true);
+      await writeAudit("update_home_menu_cards", { count: menuCards.length });
+      setStatus(`首頁選單卡片已儲存（共 ${menuCards.length} 張）`);
     }
 
     function addHolidayRow(row = { holiday_date: "", label: "", is_closed: true }) {
@@ -365,11 +637,34 @@
     }
 
     function insertHighlight(cls) {
+      if (!isHtmlMode) {
+        faqRichEditorEl.focus();
+        const sel = window.getSelection();
+        const text = (sel && sel.toString()) || "重點文字";
+        document.execCommand("insertHTML", false, `<span class='${cls}'>${text}</span>`);
+        syncEditorToPreview();
+        return;
+      }
       const start = faqAEl.selectionStart ?? faqAEl.value.length;
       const end = faqAEl.selectionEnd ?? faqAEl.value.length;
       const selected = faqAEl.value.slice(start, end) || "重點文字";
       faqAEl.setRangeText(`<span class='${cls}'>${selected}</span>`, start, end, "select");
-      faqPreviewEl.innerHTML = faqAEl.value;
+      syncEditorToPreview();
+      faqAEl.focus();
+    }
+
+    function insertImage(src, alt, maxWidth) {
+      const snippet = `<div class='image-slot-wrap'><img src='${src}' alt='${alt}' class='image-slot-img' style='max-width:${maxWidth};' loading='lazy'></div>`;
+      if (!isHtmlMode) {
+        faqRichEditorEl.focus();
+        document.execCommand("insertHTML", false, snippet);
+        syncEditorToPreview();
+        return;
+      }
+      const start = faqAEl.selectionStart ?? faqAEl.value.length;
+      const end = faqAEl.selectionEnd ?? faqAEl.value.length;
+      faqAEl.setRangeText(snippet, start, end, "end");
+      syncEditorToPreview();
       faqAEl.focus();
     }
 
@@ -420,8 +715,7 @@
       document.getElementById("faqSort").value = String(adminFaqs.length + 1);
       document.getElementById("faqVisible").value = "true";
       document.getElementById("faqQ").value = "";
-      faqAEl.value = "";
-      faqPreviewEl.innerHTML = "";
+      setFaqEditorHtml("");
     }
 
     function renderAdminFaqList() {
@@ -456,9 +750,8 @@
       document.getElementById("faqSort").value = String(item.sort_order ?? 0);
       document.getElementById("faqVisible").value = item.is_visible ? "true" : "false";
       document.getElementById("faqQ").value = item.question;
-      faqAEl.value = item.answer;
-      faqPreviewEl.innerHTML = item.answer;
-      faqAEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      setFaqEditorHtml(item.answer);
+      (isHtmlMode ? faqAEl : faqRichEditorEl).scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     async function saveFaq() {
@@ -469,7 +762,7 @@
         sort_order: Number(document.getElementById("faqSort").value || 0),
         is_visible: document.getElementById("faqVisible").value === "true",
         question: document.getElementById("faqQ").value.trim(),
-        answer: faqAEl.value.trim(),
+        answer: getFaqEditorHtml(),
         updated_at: new Date().toISOString()
       };
       if (!payload.question || !payload.answer) return setStatus("請填寫問題與答案", true);
