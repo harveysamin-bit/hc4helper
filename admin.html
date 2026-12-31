@@ -4,296 +4,1933 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>夏恩英語竹北縣府校｜後台管理（Supabase）</title>
-  <link rel="stylesheet" href="./styles.css">
+  <title>夏恩英語竹北縣府校｜網站內容維護後台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230D2B6B'/%3E%3Crect x='0' y='46' width='120' height='28' fill='%23FFFFFF'/%3E%3Crect x='46' y='0' width='28' height='120' fill='%23FFFFFF'/%3E%3Crect x='0' y='52' width='120' height='16' fill='%23B91C1C'/%3E%3Crect x='52' y='0' width='16' height='120' fill='%23B91C1C'/%3E%3C/svg%3E">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    .admin-wrap { max-width: 960px; margin: 20px auto 56px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
-    .admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .admin-textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; }
-    .hl-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .faq-admin-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .holiday-row { display: grid; grid-template-columns: 150px 1fr 110px auto; gap: 8px; align-items: center; }
-    @media (max-width: 640px) { .holiday-row { grid-template-columns: 1fr 1fr; } }
-    .preview-box { padding: 12px; border-radius: 10px; background: #F8FAFC; border: 1px dashed var(--border); }
-    .rich-editor {
-      min-height: 150px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      line-height: 1.7;
-      outline: none;
+    :root {
+      --shane-navy: #0D2B6B;
+      --shane-navy-dark: #081E4D;
+      --shane-navy-soft: #EEF2F9;
+      --shane-red: #B91C1C;
+      --shane-red-light: #FEF2F2;
+      --shane-bg: #F5F6F8;
+      --line-green: #06B84F;
+      --line-green-dark: #059B42;
+      --ok-green: #047857;
+      --ok-bg: #ECFDF5;
+      --warn-amber: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --text-main: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 24px rgba(13, 43, 107, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
     }
-    .rich-editor:focus { border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(0, 36, 125, 0.12); }
-    .rich-editor ul { margin: 6px 0; padding-left: 20px; }
-    .rich-editor img { max-width: 100%; height: auto; border-radius: 10px; }
-    .carousel-admin-item, .menu-admin-item {
-      display: grid;
-      grid-template-columns: 96px 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--shane-bg);
+      color: var(--text-main);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .menu-admin-item { grid-template-columns: 1fr auto; }
-    .carousel-thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #F1F5F9; }
-    .menu-admin-fields { display: grid; grid-template-columns: 76px 1fr 1fr 130px 1fr; gap: 8px; align-items: center; }
-    .status-msg { font-size: 0.9rem; font-weight: 700; }
-    .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
 
-    /* 手機版響應式編輯優化 */
+    /* SVG 圖示 */
+    .ico {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 21px; height: 21px; }
+
+    /* 與前台完全一致的高亮樣式 */
+    .hl-yellow { background: #FEF3C7; padding: 1px 6px; border-radius: 4px; font-weight: 600; color: #92400E; }
+    .hl-red { color: var(--shane-red); font-weight: 600; }
+    .hl-navy { background: var(--shane-navy-soft); color: var(--shane-navy); padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+
+    /* 頂部固定頁首 */
+    .site-header {
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--shane-navy);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .brand-logo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, transparent 40%, #fff 40%, #fff 60%, transparent 60%),
+        linear-gradient(to bottom, transparent 40%, #fff 40%, #fff 60%, transparent 60%);
+    }
+    .brand-logo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, transparent 44%, var(--shane-red) 44%, var(--shane-red) 56%, transparent 56%),
+        linear-gradient(to bottom, transparent 44%, var(--shane-red) 44%, var(--shane-red) 56%, transparent 56%);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+
+    /* 分頁導覽列 */
+    .admin-tabs-wrap {
+      background: var(--surface);
+      border-top: 1px solid #F3F4F6;
+    }
+    .admin-tabs {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .admin-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 11px 14px;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+    .tab-btn:hover { color: var(--shane-navy); background: #F8FAFC; }
+    .tab-btn.active {
+      color: var(--shane-navy);
+      border-bottom-color: var(--shane-navy);
+    }
+    .tab-count {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: #F3F4F6;
+      color: var(--text-secondary);
+    }
+    .tab-btn.active .tab-count {
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+    }
+    .dirty-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      display: inline-block;
+    }
+
+    /* 主容器 */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* 登入卡片 */
+    .login-shell {
+      max-width: 440px;
+      margin: 32px auto;
+    }
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .login-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .login-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .login-title { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    .login-desc { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+
+    .password-wrap { position: relative; }
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+    }
+    .password-toggle:hover { color: var(--shane-navy); background: #F3F4F6; }
+
+    .inline-alert {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .inline-alert.error { background: var(--shane-red-light); color: var(--shane-red); border: 1px solid #FECACA; }
+    .inline-alert.info { background: var(--shane-navy-soft); color: var(--shane-navy); border: 1px solid #DBE4F3; }
+
+    /* 基礎卡片與表單 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      scroll-margin-top: 124px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--shane-navy);
+      box-shadow: 0 0 0 3px rgba(13, 43, 107, 0.1);
+    }
+    .form-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+    .hint-text {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-icon { padding: 6px 8px; font-size: 0.82rem; }
+    .btn-navy { background: var(--shane-navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--shane-navy-dark); }
+    .btn-line { background: var(--line-green); color: #fff; }
+    .btn-line:hover:not(:disabled) { background: var(--line-green-dark); }
+    .btn-outline { background: var(--surface); color: var(--text-main); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--shane-navy); color: var(--shane-navy); }
+    .btn-soft { background: var(--shane-navy-soft); color: var(--shane-navy); border-color: #DBE4F3; }
+    .btn-soft:hover:not(:disabled) { background: #E0E7F5; }
+    .btn-danger-outline { background: var(--surface); color: var(--shane-red); border-color: #FECACA; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--shane-red-light); }
+    .btn-danger { background: var(--shane-red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #991B1B; }
+
+    /* 未儲存橫幅 */
+    .unsaved-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-amber);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* 雙欄「左編輯、右即時預覽」工作區 */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .preview-sticky {
+      position: sticky;
+      top: 120px;
+    }
+    .preview-shell {
+      background: var(--shane-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+    .preview-shell-head {
+      background: var(--surface);
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-shell-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--shane-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ok-bg);
+      color: var(--ok-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .preview-canvas {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .editor-pane-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 手機版「編輯 / 即時預覽」切換列（桌機隱藏） */
+    .mobile-mode-bar {
+      display: none;
+      margin-bottom: 14px;
+      background: #E5E7EB;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+    .mobile-mode-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .mobile-mode-btn.active {
+      background: var(--surface);
+      color: var(--shane-navy);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ---- 模擬前台真實視覺元件（與 index.html 一致） ---- */
+    .mock-mini-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mock-line-badge {
+      background: var(--line-green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .mock-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--shane-red);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mock-banner-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--shane-red);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .mock-banner-text {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .mock-section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .mock-nav-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 8px;
+    }
+    .mock-nav-pill {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .mock-nav-pill.active { color: var(--shane-navy); border-bottom-color: var(--shane-navy); }
+
+    .mock-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mock-menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .mock-menu-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mock-menu-icon.accent-line { background: #ECFDF5; color: #059669; }
+    .mock-menu-title { font-weight: 700; font-size: 0.88rem; color: var(--text-main); line-height: 1.3; }
+    .mock-menu-desc { font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; margin-top: 2px; word-break: break-word; }
+
+    .mock-carousel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #E5E7EB;
+    }
+    .mock-carousel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mock-carousel-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 14px 30px;
+      background: linear-gradient(transparent, rgba(17, 24, 39, 0.75));
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .mock-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.88);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mock-carousel-prev { left: 10px; }
+    .mock-carousel-next { right: 10px; }
+    .mock-carousel-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+    .mock-carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      border: 0;
+      padding: 0;
+      background: rgba(255,255,255,0.55);
+      cursor: pointer;
+    }
+    .mock-carousel-dot.active { width: 20px; background: #fff; }
+
+    .mock-accordion {
+      background: var(--surface);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .mock-accordion-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mock-accordion-q {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .mock-accordion-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid #F3F4F6;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      word-break: break-word;
+    }
+    .mock-accordion-body ul { margin: 6px 0 0; padding-left: 18px; }
+    .mock-accordion-body li { margin-bottom: 4px; }
+    .mock-accordion-body img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; margin: 10px auto; }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+    }
+    .pill-red { background: var(--shane-red-light); color: var(--shane-red); border: 1px solid #FECACA; }
+    .pill-gray { background: #F3F4F6; color: var(--text-muted); }
+    .pill-green { background: var(--ok-bg); color: var(--ok-green); }
+
+    .mock-holiday-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mock-holiday-table th, .mock-holiday-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #F3F4F6;
+      text-align: left;
+    }
+    .mock-holiday-table th { background: var(--surface-subtle); color: var(--text-secondary); font-weight: 700; }
+
+    .empty-preview-box {
+      padding: 24px 16px;
+      text-align: center;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .empty-preview-box strong { color: var(--text-main); display: block; margin-bottom: 4px; }
+
+    /* FAQ 編輯器與清單 */
+    .editing-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--shane-navy);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-bottom: 0;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btn:hover { border-color: var(--shane-navy); color: var(--shane-navy); background: var(--shane-navy-soft); }
+    .tool-btn.active { background: var(--shane-navy); color: #fff; border-color: var(--shane-navy); }
+    .tool-spacer { flex: 1; }
+
+    .rich-editor {
+      min-height: 155px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      background: var(--surface);
+      line-height: 1.7;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .rich-editor:focus { border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(13, 43, 107, 0.1); }
+    .rich-editor ul { margin: 6px 0; padding-left: 20px; }
+    .rich-editor img { max-width: 100%; height: auto; border-radius: 8px; margin: 8px 0; display: block; }
+    .rich-editor-code {
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.84rem;
+      min-height: 155px;
+    }
+
+    /* FAQ 列表篩選與項目 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill:hover { border-color: var(--shane-navy); color: var(--shane-navy); }
+    .cat-pill.active { background: var(--shane-navy); color: #fff; border-color: var(--shane-navy); }
+
+    .search-inline {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+    .search-inline input { padding-left: 34px; }
+    .search-inline .search-ico {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      pointer-events: none;
+    }
+
+    .faq-item-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .faq-item-card.is-editing {
+      border-color: var(--shane-navy);
+      background: #F8FAFF;
+      box-shadow: 0 0 0 2px rgba(13, 43, 107, 0.08);
+    }
+    .faq-item-main { flex: 1; min-width: 200px; }
+    .faq-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .faq-item-q { font-weight: 600; color: var(--text-main); font-size: 0.92rem; }
+    .faq-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* 行事曆、輪播、選單編輯列 */
+    .item-box {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-box-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--shane-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .holiday-edit-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 100px;
+      gap: 8px;
+    }
+
+    .carousel-edit-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .carousel-thumb {
+      width: 112px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #E5E7EB;
+    }
+
+    /* 外部嵌入預覽框 */
+    .embed-mini-16x9 {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .embed-mini-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* 修改紀錄列表 */
+    .audit-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .audit-action { font-weight: 700; color: var(--text-main); font-size: 0.9rem; }
+    .audit-detail { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+    .audit-meta { font-size: 0.78rem; color: var(--text-muted); text-align: right; }
+
+    /* 浮動通知 Toast */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #111827;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      animation: toastIn 0.2s ease-out;
+    }
+    .toast.success { background: #065F46; }
+    .toast.error { background: #991B1B; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 確認視窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(17, 24, 39, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-title { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+    .modal-desc { margin: 0 0 18px; font-size: 0.89rem; color: var(--text-secondary); line-height: 1.6; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* 響應式斷點 */
+    @media (max-width: 960px) {
+      .split-workspace { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+      .mobile-mode-bar { display: flex; }
+      .split-workspace[data-mobile-mode="edit"] .preview-pane { display: none !important; }
+      .split-workspace[data-mobile-mode="preview"] .editor-pane { display: none !important; }
+    }
+
     @media (max-width: 640px) {
-      .admin-wrap { margin: 12px auto 40px; padding: 0 10px; gap: 12px; }
-      .admin-wrap .card { padding: 14px; }
-      .admin-row { grid-template-columns: 1fr; gap: 10px; }
-      .admin-textarea { min-height: 120px; font-size: 16px; }
-      .form-input { font-size: 16px; } /* 避免 iOS 點擊輸入框時自動放大畫面 */
-      .btn { min-height: 44px; justify-content: center; }
-      .holiday-row {
-        grid-template-columns: 1fr 1fr;
-        padding: 10px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: #F8FAFC;
-      }
-      .holiday-row .h-date,
-      .holiday-row .h-label { grid-column: 1 / -1; }
-      .faq-admin-item { flex-direction: column; align-items: stretch; }
-      .faq-admin-item > div:last-child { width: 100%; }
-      .faq-admin-item > div:last-child .btn { flex: 1; }
-      .hl-toolbar { gap: 6px; }
-      .hl-toolbar .cat-pill { flex: 1 1 auto; text-align: center; padding: 8px 10px; }
-      .preview-box { overflow-x: auto; }
-      .carousel-admin-item { grid-template-columns: 1fr; }
-      .carousel-thumb { width: 100%; height: 140px; }
-      .menu-admin-fields { grid-template-columns: 1fr 1fr; }
-      .menu-admin-item { grid-template-columns: 1fr; }
+      .header-top { padding: 8px 12px; gap: 8px; }
+      .user-chip { display: none; }
+      .btn-label-hide-sm { display: none; }
+      .main-wrap { padding: 14px 10px 48px; }
+      .card { padding: 16px 14px; }
+      .grid-2, .grid-3, .holiday-edit-grid { grid-template-columns: 1fr; }
+      .carousel-edit-row { grid-template-columns: 1fr; }
+      .carousel-thumb { width: 100%; height: 150px; }
+      .mock-menu-grid { grid-template-columns: 1fr; }
+      .form-input, .form-select, .form-textarea { font-size: 16px; }
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 36px; }
+      .search-inline { flex: 1 1 100%; }
+      .audit-meta { text-align: left; }
+      .toast-stack { right: 12px; left: 12px; bottom: 14px; max-width: none; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-top">
-      <div class="brand-btn">
+      <div class="brand-wrap">
         <div class="brand-logo" aria-hidden="true"></div>
-        <div>
-          <div class="brand-title">夏恩英語竹北縣府校｜後台管理</div>
-          <div class="brand-subtitle">Supabase 資料庫版（公告、全站連結、行事曆、FAQ）</div>
+        <div class="brand-text">
+          <div class="brand-title">夏恩英語竹北縣府校</div>
+          <div class="brand-subtitle">網站內容維護後台</div>
         </div>
       </div>
-      <a class="btn btn-outline" href="./index.html">← 回前台</a>
+
+      <div class="header-actions">
+        <div id="userChip" class="user-chip hidden" title="目前登入帳號">
+          <span class="user-dot"></span>
+          <span id="userEmailText"></span>
+        </div>
+        <button id="btnReload" type="button" class="btn btn-outline btn-sm hidden" onclick="loadAllData(true)" title="重新同步最新資料">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span class="btn-label-hide-sm">重新同步</span>
+        </button>
+        <a class="btn btn-soft btn-sm" href="./index.html" target="_blank" rel="noopener noreferrer">
+          <span>查看前台</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button id="btnLogout" type="button" class="btn btn-outline btn-sm hidden" onclick="signOutAdmin()">登出</button>
+      </div>
+    </div>
+
+    <!-- 登入後顯示的分頁導覽 -->
+    <div id="adminTabsWrap" class="admin-tabs-wrap hidden">
+      <nav class="admin-tabs" aria-label="後台管理功能分頁">
+        <button type="button" class="tab-btn active" data-tab="banner" onclick="switchTab('banner')">
+          <span>置頂公告</span>
+          <span id="dirty-banner" class="dirty-dot hidden" title="有未儲存變更"></span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="faq" onclick="switchTab('faq')">
+          <span>常見 FAQ</span>
+          <span id="count-faq" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="holidays" onclick="switchTab('holidays')">
+          <span>停課行事曆</span>
+          <span id="count-holidays" class="tab-count">0</span>
+          <span id="dirty-holidays" class="dirty-dot hidden" title="有未儲存變更"></span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="carousel" onclick="switchTab('carousel')">
+          <span>首頁輪播</span>
+          <span id="count-carousel" class="tab-count">0</span>
+          <span id="dirty-carousel" class="dirty-dot hidden" title="有未儲存變更"></span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+          <span>選單與外部連結</span>
+          <span id="dirty-settings" class="dirty-dot hidden" title="有未儲存變更"></span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="history" onclick="switchTab('history')">
+          <span>最近修改紀錄</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="admin-wrap">
-    <!-- 1. 簡易管理員登入（只留 Email 與密碼） -->
-    <section class="card">
-      <h2 class="section-title" style="margin-bottom:10px;">🔐 管理員登入</h2>
-
-      <div id="loginBox" class="admin-row">
-        <div>
-          <label class="form-label" for="adminEmail">管理員 Email</label>
-          <input id="adminEmail" class="form-input" type="email" placeholder="admin@example.com">
+  <main class="main-wrap">
+    <!-- 未登入：管理員登入表單 -->
+    <section id="loginSection" class="login-shell">
+      <div class="login-card">
+        <div class="login-head">
+          <div class="login-icon-box">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h1 class="login-title">行政老師登入</h1>
+            <p class="login-desc">登入後即可更新公告、FAQ、行事曆與首頁照片</p>
+          </div>
         </div>
-        <div>
-          <label class="form-label" for="adminPassword">管理員密碼</label>
-          <input id="adminPassword" class="form-input" type="password" placeholder="輸入 Supabase Auth 密碼">
-        </div>
-      </div>
 
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px;">
-        <button id="btnLogin" type="button" class="btn btn-navy" onclick="signInAdmin()">🔑 登入並載入資料</button>
-        <button id="btnReload" type="button" class="btn btn-navy hidden" onclick="loadAllData()">🔄 重新讀取最新資料</button>
-        <button id="btnLogout" type="button" class="btn btn-outline hidden" onclick="signOutAdmin()">登出</button>
-        <span id="statusText" class="status-msg" style="color:var(--text-muted);">尚未登入</span>
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="adminEmail">管理員信箱</label>
+            <input id="adminEmail" class="form-input" type="email" autocomplete="email" placeholder="請輸入管理員 Email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">管理員密碼</label>
+            <div class="password-wrap">
+              <input id="adminPassword" class="form-input" type="password" autocomplete="current-password" placeholder="請輸入密碼" style="padding-right:42px;" required>
+              <button type="button" class="password-toggle" onclick="togglePasswordVisibility()" aria-label="顯示或隱藏密碼" title="顯示或隱藏密碼">
+                <svg id="eyeIcon" class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="btnLogin" type="submit" class="btn btn-navy" style="width:100%; margin-top:6px;">登入並載入資料</button>
+          <div id="loginAlert" class="inline-alert hidden"></div>
+        </form>
       </div>
     </section>
 
-    <!-- 以下編輯區登入後才顯示 -->
-    <div id="adminWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-      <!-- 2. 置頂公告與全站連結 -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">📌 置頂公告與全站設定</h2>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div class="admin-row">
-            <div>
-              <label class="form-label" for="bannerTitle">公告標題</label>
-              <input id="bannerTitle" class="form-input" type="text" placeholder="📌 最新置頂提醒">
+    <!-- 已登入：主工作區 -->
+    <div id="adminWorkspace" class="hidden">
+
+      <!-- 手機版 編輯 / 即時預覽 切換條 -->
+      <div id="mobileModeBar" class="mobile-mode-bar">
+        <button type="button" class="mobile-mode-btn active" data-mode="edit" onclick="setMobileMode('edit')">✏️ 編輯內容</button>
+        <button type="button" class="mobile-mode-btn" data-mode="preview" onclick="setMobileMode('preview')">👁️ 即時預覽</button>
+      </div>
+
+      <!-- ================= 分頁 1：置頂公告 ================= -->
+      <section id="panel-banner" class="tab-panel">
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">置頂公告編輯</h2>
+                  <p class="card-subtitle">顯示在家長打開首頁最上方的重要提醒，輸入文字時右側會即時預覽。</p>
+                </div>
+                <button type="button" class="btn btn-navy" onclick="saveBanner()">💾 儲存並發布公告</button>
+              </div>
+
+              <div id="unsaved-banner" class="unsaved-bar hidden">
+                <span>⚠️ 公告內容已修改，尚未發布到前台</span>
+                <button type="button" class="btn btn-navy btn-sm" onclick="saveBanner()">立即儲存</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bannerTitle">公告標題</label>
+                <input id="bannerTitle" class="form-input" type="text" placeholder="例如：最新置頂提醒" oninput="onBannerInput()">
+                <div class="hint-text">為保持前台介面簡潔，若開頭輸入 Emoji，前台會自動以純文字呈現。</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bannerText">公告內容</label>
+                <textarea id="bannerText" class="form-textarea" placeholder="例如：2026 初級新班 8/31 開課；小一新生接送規定依各國小公告另行通知。" oninput="onBannerInput()"></textarea>
+                <div class="hint-text">建議精簡在 2～4 行內，讓家長打開手機一眼就能看完重點。</div>
+              </div>
             </div>
-            <div>
-              <label class="form-label" for="officialLineUrl">官方 LINE 連結</label>
-              <input id="officialLineUrl" class="form-input" type="url" placeholder="https://lin.ee/...">
+          </div>
+
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台首頁實際效果預覽</span>
+                <span class="live-pill">即時同步預覽</span>
+              </div>
+              <div class="preview-canvas">
+                <div class="mock-mini-header">
+                  <div class="brand-wrap">
+                    <div class="brand-logo" style="width:28px; height:28px;"></div>
+                    <div>
+                      <div style="font-weight:700; font-size:0.84rem; line-height:1.2;">夏恩英語竹北縣府校</div>
+                      <div style="font-size:0.7rem; color:var(--text-muted);">新生與家長小幫手</div>
+                    </div>
+                  </div>
+                  <span class="mock-line-badge">官方 LINE</span>
+                </div>
+
+                <div class="mock-banner">
+                  <div class="mock-banner-head">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span id="previewBannerTitle">最新置頂提醒</span>
+                  </div>
+                  <p id="previewBannerText" class="mock-banner-text"></p>
+                </div>
+
+                <div class="hint-text" style="margin:0;">家長在手機與電腦進入首頁時，最上方就會看到這張提醒卡片。</div>
+              </div>
             </div>
           </div>
-          <div>
-            <label class="form-label" for="bannerText">公告內容</label>
-            <textarea id="bannerText" class="admin-textarea" placeholder="輸入最新公告..."></textarea>
-          </div>
-          <div class="admin-row">
-            <div>
-              <label class="form-label" for="calendarEmbedUrl">行事曆嵌入網址</label>
-              <input id="calendarEmbedUrl" class="form-input" type="url" placeholder="https://calendar.google.com/...">
+        </div>
+      </section>
+
+      <!-- ================= 分頁 2：常見 FAQ ================= -->
+      <section id="panel-faq" class="tab-panel hidden">
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane editor-pane-stack">
+            <div id="faqEditorCard" class="card">
+              <div class="card-header">
+                <div>
+                  <h2 id="faqFormHeading" class="card-title">新增一題常見問題</h2>
+                  <p class="card-subtitle">填寫問題與答案後按儲存，右側會即時呈現家長展開看到的畫面。</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetFaqForm()">清空表單</button>
+              </div>
+
+              <div id="faqEditingBanner" class="editing-banner hidden">
+                <span id="faqEditingLabel">正在編輯既有題目</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetFaqForm()">取消編輯（改回新增）</button>
+              </div>
+
+              <input id="faqId" type="hidden" value="">
+
+              <div class="grid-3" style="margin-bottom:14px;">
+                <div>
+                  <label class="form-label" for="faqCat">問題分類</label>
+                  <select id="faqCat" class="form-select" onchange="updateFaqLivePreview()">
+                    <option value="開課與接送">開課與接送</option>
+                    <option value="上課用品">上課用品</option>
+                    <option value="英語課相關">英語課相關</option>
+                    <option value="安親班相關">安親班相關</option>
+                    <option value="收費相關">收費相關</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="faqVisible">前台顯示狀態</label>
+                  <select id="faqVisible" class="form-select" onchange="updateFaqLivePreview()">
+                    <option value="true">立即顯示</option>
+                    <option value="false">暫時隱藏（草稿）</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="faqSort">排序編號（小在前）</label>
+                  <input id="faqSort" class="form-input" type="number" value="1">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="faqQ">家長常問的問題</label>
+                <input id="faqQ" class="form-input" type="text" placeholder="例如：下雨天沒有帶雨衣怎麼辦？" oninput="updateFaqLivePreview()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="faqRichEditor">解答內容</label>
+                <div class="editor-toolbar">
+                  <button type="button" class="tool-btn" onclick="execRichCmd('bold')"><strong>B</strong> 粗體</button>
+                  <button type="button" class="tool-btn" onclick="execRichCmd('insertUnorderedList')">• 條列項目</button>
+                  <button type="button" class="tool-btn" onclick="insertHighlight('hl-yellow')"><span class="hl-yellow">黃底重點</span></button>
+                  <button type="button" class="tool-btn" onclick="insertHighlight('hl-red')"><span class="hl-red">紅字重點</span></button>
+                  <button type="button" class="tool-btn" onclick="insertHighlight('hl-navy')"><span class="hl-navy">藍底重點</span></button>
+                  <button type="button" class="tool-btn" onclick="triggerFaqImageUpload()">📤 上傳圖片並插入</button>
+                  <input id="faqImageInput" type="file" accept="image/*" class="hidden" onchange="handleFaqImageUpload(event)">
+                  <span class="tool-spacer"></span>
+                  <button type="button" id="btnToggleHtmlMode" class="tool-btn" onclick="toggleHtmlMode()" title="進階：檢視或編輯原始格式">進階原始碼</button>
+                </div>
+                <div id="faqRichEditor" class="rich-editor" contenteditable="true" aria-label="FAQ 解答編輯區"></div>
+                <textarea id="faqA" class="form-textarea rich-editor-code hidden" placeholder="進階 HTML 內容"></textarea>
+                <div class="hint-text">小技巧：先用滑鼠反白想強調的文字，再點上方「黃底／紅字／藍底重點」即可一鍵套用。</div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+                <button id="btnSaveFaq" type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
+                <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空重填</button>
+              </div>
             </div>
-            <div>
-              <label class="form-label" for="lostFoundEmbedUrl">失物招領簡報嵌入網址</label>
-              <input id="lostFoundEmbedUrl" class="form-input" type="url" placeholder="https://docs.google.com/presentation/...">
+
+            <!-- 現有 FAQ 清單 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">現有 FAQ 列表</h2>
+                  <p class="card-subtitle">點選分類或搜尋關鍵字即可快速找到題目，並可直接調整上下順序、隱藏或刪除。</p>
+                </div>
+                <span id="faqListSummary" class="pill-badge">共 0 題</span>
+              </div>
+
+              <div class="filter-bar">
+                <div id="faqFilterTabs" class="cat-tabs"></div>
+                <div class="search-inline">
+                  <svg class="ico ico-sm search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="faqSearchInput" class="form-input" type="text" placeholder="搜尋問題或答案關鍵字…" oninput="renderAdminFaqList()">
+                </div>
+              </div>
+
+              <div id="adminFaqList" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
           </div>
-          <button type="button" class="btn btn-line" style="align-self:flex-start;" onclick="saveConfig()">💾 儲存公告與全站設定</button>
-        </div>
-      </section>
 
-      <!-- 2.5 首頁輪播照片管理 -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">🖼️ 首頁輪播照片管理</h2>
-        <div class="hint-text" style="margin-bottom:10px;">上傳照片後會自動存到 <code>faq-images</code>，可調整上下順序與說明文字，按下儲存即同步到首頁。</div>
-        <div id="carouselAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="triggerCarouselUpload()">📤 上傳輪播照片</button>
-          <input id="carouselImageInput" type="file" accept="image/*" class="hidden" onchange="handleCarouselUpload(event)">
-          <button type="button" class="btn btn-navy" onclick="saveCarousel()">💾 儲存輪播照片</button>
-        </div>
-      </section>
-
-      <!-- 2.6 首頁選單卡片管理 -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">🧩 首頁選單卡片管理</h2>
-        <div class="hint-text" style="margin-bottom:10px;">可編輯首頁六大區塊的圖示、標題、副標題、底色與連結（站內如 <code>faq</code> / <code>lost</code> / <code>calendar</code> / <code>sola</code> / <code>line</code> / <code>install</code>，或外部網址 <code>https://...</code>）。</div>
-        <div id="menuCardsAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="addMenuCard()">＋ 新增自訂卡片</button>
-          <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單卡片</button>
-        </div>
-      </section>
-
-      <!-- 3. 2027 停課行事曆 -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">📅 停課行事曆編輯</h2>
-        <div class="hint-text" style="margin-bottom:10px;">按下儲存後會依目前列表順序更新 Supabase 的 <code>holidays</code> 資料表。</div>
-        <div id="holidayList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="addHolidayRow()">＋ 新增一列日期</button>
-          <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存停課行事曆</button>
-        </div>
-      </section>
-
-      <!-- 4. 新增 / 編輯 FAQ -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">❓ 新增／編輯 FAQ</h2>
-        <input id="faqId" type="hidden" value="">
-        <div class="admin-row" style="margin-bottom:10px;">
-          <div>
-            <label class="form-label" for="faqCat">分類</label>
-            <select id="faqCat" class="form-input">
-              <option value="開課與接送">開課與接送</option>
-              <option value="上課用品">上課用品</option>
-              <option value="英語課相關">英語課相關</option>
-              <option value="安親班相關">安親班相關</option>
-              <option value="收費相關">收費相關</option>
-            </select>
-          </div>
-          <div>
-            <label class="form-label" for="faqSort">排序（數字小在前）</label>
-            <input id="faqSort" class="form-input" type="number" value="0">
-          </div>
-          <div>
-            <label class="form-label" for="faqVisible">是否顯示</label>
-            <select id="faqVisible" class="form-input">
-              <option value="true">顯示</option>
-              <option value="false">隱藏</option>
-            </select>
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台 FAQ 展開效果預覽</span>
+                <span id="previewFaqStatusBadge" class="live-pill">顯示中</span>
+              </div>
+              <div class="preview-canvas">
+                <div class="mock-accordion">
+                  <div class="mock-accordion-head">
+                    <div>
+                      <span id="previewFaqCat" class="pill-badge">開課與接送</span>
+                      <div id="previewFaqQ" class="mock-accordion-q">尚未輸入問題標題</div>
+                    </div>
+                    <svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg); color:var(--shane-navy); margin-top:4px;" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <div id="previewFaqA" class="mock-accordion-body">
+                    <span style="color:var(--text-muted);">在左側輸入解答內容，這裡會即時呈現家長看到的排版與圖片效果。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div style="margin-bottom:10px;">
-          <label class="form-label" for="faqQ">問題</label>
-          <input id="faqQ" class="form-input" type="text" placeholder="例如：下雨天沒有帶雨衣怎麼辦？">
-        </div>
+      <!-- ================= 分頁 3：停課行事曆 ================= -->
+      <section id="panel-holidays" class="tab-panel hidden">
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">停課行事曆管理</h2>
+                  <p class="card-subtitle">管理前台「停課行事曆」中的連假與停課清單。右側會即時呈現家長看到的表格。</p>
+                </div>
+                <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存停課行事曆</button>
+              </div>
 
-        <div class="hl-toolbar">
-          <button type="button" class="cat-pill" onclick="execRichCmd('bold')"><strong>B</strong> 粗體</button>
-          <button type="button" class="cat-pill" onclick="execRichCmd('insertUnorderedList')">• 條列清單</button>
-          <button type="button" class="cat-pill" onclick="insertHighlight('hl-yellow')">＋ 黃底重點</button>
-          <button type="button" class="cat-pill" onclick="insertHighlight('hl-red')">＋ 紅字重點</button>
-          <button type="button" class="cat-pill" onclick="insertHighlight('hl-navy')">＋ 藍底重點</button>
-          <button type="button" class="cat-pill" onclick="triggerImageUpload()">📤 上傳圖片並插入</button>
-          <input id="faqImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-          <button type="button" class="cat-pill" onclick="insertImage('./images/schedule.png', '孩子在夏恩的作息示意圖', '780px')">🖼 插入作息圖</button>
-          <button type="button" class="cat-pill" onclick="insertImage('./images/pickup-map.png', '集合點示意圖', '640px')">🖼 插入集合點圖</button>
-          <button type="button" class="cat-pill" id="btnToggleHtmlMode" onclick="toggleHtmlMode()">&lt;/&gt; 切換原始碼</button>
-        </div>
+              <div id="unsaved-holidays" class="unsaved-bar hidden">
+                <span>⚠️ 行事曆已修改，尚未同步到前台</span>
+                <button type="button" class="btn btn-navy btn-sm" onclick="saveHolidays()">立即儲存</button>
+              </div>
 
-        <div style="margin-bottom:10px;">
-          <label class="form-label" for="faqA">答案（所見即所得編輯器，也可切換 HTML 原始碼）</label>
-          <div id="faqRichEditor" class="rich-editor" contenteditable="true" aria-label="FAQ 視覺化編輯器"></div>
-          <textarea id="faqA" class="admin-textarea hidden" placeholder="輸入答案或 <ul><li>...</li></ul>"></textarea>
-        </div>
+              <div id="holidayEmptyGuide" class="empty-preview-box hidden" style="margin-bottom:14px;">
+                <strong>目前尚未建立自訂停課資料</strong>
+                前台目前會自動顯示內建的「2027 年國定假日與連假總覽表」。<br>
+                你可以直接「一鍵載入 2027 預設表」來微調，或手動新增單筆停課日期。
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px;">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="importDefault2027Holidays()">📥 一鍵載入 2027 預設連假表</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="addHolidayItem()">＋ 手動新增一筆</button>
+                </div>
+              </div>
 
-        <div style="margin-bottom:12px;">
-          <div class="form-label">即時預覽</div>
-          <div id="faqPreview" class="preview-box"></div>
-        </div>
+              <div id="holidayList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
-          <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空表單（改為新增）</button>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-outline" onclick="addHolidayItem()">＋ 新增停課日期</button>
+                <button type="button" class="btn btn-soft" onclick="importDefault2027Holidays()">📥 帶入 2027 預設連假表</button>
+                <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存並發布行事曆</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台停課總覽表預覽</span>
+                <span class="live-pill">即時同步預覽</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="previewHolidayModeNote" class="hint-text" style="margin:0;"></div>
+                <div id="previewHolidayTableWrap"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 5. 現有 FAQ 列表 -->
-      <section class="card">
-        <h2 class="section-title" style="margin-bottom:10px;">📋 現有 FAQ 列表</h2>
-        <div id="adminFaqList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <!-- ================= 分頁 4：首頁輪播照片 ================= -->
+      <section id="panel-carousel" class="tab-panel hidden">
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">首頁校園花絮輪播</h2>
+                  <p class="card-subtitle">上傳活動照片、填寫說明文字與調整順序，右側可即時試滑輪播效果。</p>
+                </div>
+                <button type="button" class="btn btn-navy" onclick="saveCarousel()">💾 儲存輪播設定</button>
+              </div>
+
+              <div id="unsaved-carousel" class="unsaved-bar hidden">
+                <span>⚠️ 輪播照片已變動，請按「儲存輪播設定」才會發布到前台</span>
+                <button type="button" class="btn btn-navy btn-sm" onclick="saveCarousel()">立即儲存</button>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <button type="button" class="btn btn-soft" onclick="triggerCarouselUpload()">📤 上傳新照片（建議橫式 16:9）</button>
+                <input id="carouselImageInput" type="file" accept="image/*" class="hidden" onchange="handleCarouselUpload(event)">
+              </div>
+
+              <div id="carouselAdminList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台 16:9 輪播效果預覽</span>
+                <span class="live-pill">可點擊試滑</span>
+              </div>
+              <div class="preview-canvas">
+                <div class="mock-section-label">校園花絮</div>
+                <div id="previewCarouselBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 分頁 5：選單與外部連結 ================= -->
+      <section id="panel-settings" class="tab-panel hidden">
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane editor-pane-stack">
+            <!-- 首頁選單卡片 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">首頁功能卡片與導覽列</h2>
+                  <p class="card-subtitle">控制首頁顯示哪些服務按鈕與排列順序；圖示會由系統依功能自動搭配，維持全站一致風格。</p>
+                </div>
+                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單</button>
+              </div>
+
+              <div id="unsaved-menu" class="unsaved-bar hidden">
+                <span>⚠️ 首頁選單已修改，尚未同步到前台</span>
+                <button type="button" class="btn btn-navy btn-sm" onclick="saveMenuCards()">立即儲存</button>
+              </div>
+
+              <div id="menuCardsAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-outline" onclick="addMenuCard()">＋ 新增自訂連結卡片</button>
+                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單</button>
+              </div>
+            </div>
+
+            <!-- 全站外部連結與嵌入網址 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">全站連結與外部嵌入設定</h2>
+                  <p class="card-subtitle">設定官方 LINE 連結、Google 行事曆與失物招領簡報的嵌入網址（平常設定好後較少變動）。</p>
+                </div>
+                <button type="button" class="btn btn-line" onclick="saveLinksConfig()">💾 儲存連結設定</button>
+              </div>
+
+              <div id="unsaved-links" class="unsaved-bar hidden">
+                <span>⚠️ 連結設定已修改，尚未儲存</span>
+                <button type="button" class="btn btn-line btn-sm" onclick="saveLinksConfig()">立即儲存</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="officialLineUrl">官方 LINE 連結</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="officialLineUrl" class="form-input" type="url" placeholder="例如：https://lin.ee/xxxxxxx" oninput="onLinksInput()">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="testOpenUrl('officialLineUrl')">測試開啟</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calendarEmbedUrl">Google 行事曆嵌入網址</label>
+                <input id="calendarEmbedUrl" class="form-input" type="url" placeholder="https://calendar.google.com/calendar/embed?..." oninput="onLinksInput()">
+                <div class="hint-text">留空時，前台行事曆頁會隱藏互動月曆，僅呈現「放假順延說明」與「年度連假總覽表」。</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="lostFoundEmbedUrl">失物招領簡報嵌入網址</label>
+                <input id="lostFoundEmbedUrl" class="form-input" type="url" placeholder="https://docs.google.com/presentation/d/.../embed" oninput="onLinksInput()">
+                <div class="hint-text">請貼上 Google 簡報「發布到網路 → 嵌入」所取得的網址。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台導覽列與首頁卡片預覽</span>
+                <span class="live-pill">即時同步預覽</span>
+              </div>
+              <div class="preview-canvas">
+                <div class="mock-section-label">頂部快捷分頁列</div>
+                <div id="previewStickyNav" class="mock-nav-strip"></div>
+
+                <div class="mock-section-label" style="margin-top:4px;">常用服務導覽</div>
+                <div id="previewMenuGrid" class="mock-menu-grid"></div>
+
+                <div class="mock-section-label" style="margin-top:6px;">外部嵌入與連結狀態</div>
+                <div id="previewLinksStatus" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 分頁 6：最近修改紀錄 ================= -->
+      <section id="panel-history" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">最近修改紀錄</h2>
+              <p class="card-subtitle">記錄最近 20 筆後台異動，方便校內多位老師協作時確認更新時間與內容。</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadAuditLogs(true)">🔄 重新整理紀錄</button>
+          </div>
+          <div id="auditLogList" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="empty-preview-box">載入紀錄中…</div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
+  <!-- 浮動提示通知區 -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- 防呆二次確認視窗 -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" onclick="if(event.target===this) closeConfirmModal(false)">
+    <div class="modal-card">
+      <h3 id="confirmTitle" class="modal-title">請確認操作</h3>
+      <p id="confirmDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeConfirmModal(false)">取消</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-danger" onclick="closeConfirmModal(true)">確定</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 請確認 SUPABASE_URL 與 SUPABASE_ANON_KEY 正確（不要加 /rest/v1/）
     const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5DLXPA7ROMicL-s1U6oPpA_OqTr119C";
 
-    let sb = null;
-    if (
-      window.supabase &&
-      typeof window.supabase.createClient === "function" &&
-      SUPABASE_ANON_KEY &&
-      !SUPABASE_ANON_KEY.includes("貼上你的")
-    ) {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
+    const sb =
+      window.supabase && typeof window.supabase.createClient === "function" && SUPABASE_ANON_KEY
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
-    let currentUser = null;
-    let adminFaqs = [];
-    let carouselItems = [];
-    let menuCards = [];
-    let isHtmlMode = false;
+    const FAQ_CATEGORIES = ["開課與接送", "上課用品", "英語課相關", "安親班相關", "收費相關"];
+
+    const INTERNAL_TARGET_OPTIONS = [
+      { value: "faq", label: "常見 FAQ（站內頁面）" },
+      { value: "lost", label: "失物招領（站內頁面）" },
+      { value: "calendar", label: "停課行事曆（站內頁面）" },
+      { value: "sola", label: "SOLA APP 說明（站內頁面）" },
+      { value: "line", label: "官方 LINE 客服（站內頁面）" },
+      { value: "install", label: "加入桌面教學（站內頁面）" },
+      { value: "__external__", label: "自訂外部網址（https://...）" }
+    ];
 
     const DEFAULT_MENU_CARDS = [
-      { icon: "❓", iconBg: "icon-indigo", title: "常見 FAQ", desc: "含開課與接送（5大類・30題）", target: "faq", visible: true },
-      { icon: "🎒", iconBg: "icon-green", title: "失物招領", desc: "滑動簡報看圖認領", target: "lost", visible: true },
-      { icon: "📅", iconBg: "icon-red", title: "停課行事曆", desc: "放假順延說明與 2027 連假", target: "calendar", visible: true },
-      { icon: "📱", iconBg: "icon-sky", title: "SOLA APP 說明", desc: "開通教學與學號查詢", target: "sola", visible: true },
-      { icon: "💬", iconBg: "icon-line", title: "官方 LINE 客服", desc: "請假、音檔、聯絡老師", target: "line", visible: true },
-      { icon: "📲", iconBg: "icon-amber", title: "加入桌面教學", desc: "新增手機／電腦桌面捷徑", target: "install", visible: true }
+      { icon: "❓", iconBg: "icon-indigo", title: "常見 FAQ", desc: "開課、接送、英語課與安親班", target: "faq", visible: true },
+      { icon: "🎒", iconBg: "icon-green", title: "失物招領", desc: "瀏覽遺失物照片與櫃台認領", target: "lost", visible: true },
+      { icon: "📅", iconBg: "icon-red", title: "停課行事曆", desc: "放假順延原則與 2027 連假總覽", target: "calendar", visible: true },
+      { icon: "📱", iconBg: "icon-sky", title: "SOLA APP 說明", desc: "下載開通步驟與學生學號查詢", target: "sola", visible: true },
+      { icon: "💬", iconBg: "icon-line", title: "官方 LINE 客服", desc: "請假、接送異動與聯絡行政老師", target: "line", visible: true },
+      { icon: "📲", iconBg: "icon-amber", title: "加入桌面教學", desc: "新增手機或電腦捷徑，隨時一鍵開啟", target: "install", visible: true }
     ];
+
+    const DEFAULT_HOLIDAYS_2027 = [
+      { holiday_date: "1/1-1/3", label: "元旦（3天）", is_closed: true },
+      { holiday_date: "2/4-2/10", label: "除夕及春節（7天）", is_closed: true },
+      { holiday_date: "2/27-3/1", label: "和平紀念日（3天）", is_closed: true },
+      { holiday_date: "4/3-4/6", label: "兒童節及清明節（4天）", is_closed: true },
+      { holiday_date: "4/30-5/2", label: "勞動節（3天）", is_closed: true },
+      { holiday_date: "6/9", label: "端午節（1天）", is_closed: true },
+      { holiday_date: "9/15", label: "中秋節（1天）", is_closed: true },
+      { holiday_date: "9/28", label: "教師節（1天）", is_closed: true },
+      { holiday_date: "10/9-10/11", label: "國慶日（3天）", is_closed: true },
+      { holiday_date: "10/23-10/25", label: "臺灣光復暨金門古寧頭大捷紀念日（3天）", is_closed: true },
+      { holiday_date: "12/24-12/26", label: "行憲紀念日（3天）", is_closed: true },
+      { holiday_date: "12/31-2028/1/2", label: "2028元旦補假（3天）", is_closed: true }
+    ];
+
+    let currentUser = null;
+    let activeTab = "banner";
+    let mobileMode = "edit";
+
+    let adminFaqs = [];
+    let faqFilterCat = "全部";
+    let isHtmlMode = false;
+
+    let holidayItems = [];
+    let carouselItems = [];
+    let previewCarouselIdx = 0;
+    let menuCards = [];
+
+    const dirtyFlags = {
+      banner: false,
+      holidays: false,
+      carousel: false,
+      menu: false,
+      links: false
+    };
+
+    let confirmResolver = null;
 
     const faqRichEditorEl = document.getElementById("faqRichEditor");
     const faqAEl = document.getElementById("faqA");
-    const faqPreviewEl = document.getElementById("faqPreview");
+
+    /* ---------------- 基礎工具函式 ---------------- */
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function stripLeadingEmoji(text) {
+      return String(text || "")
+        .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\s]+/gu, "")
+        .trim();
+    }
+
+    function getSectionIconSvg(target) {
+      const icons = {
+        faq: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        lost: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        calendar: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        sola: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+        line: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        install: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        external: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+      };
+      return icons[target] || icons.external;
+    }
+
+    function showToast(message, type = "info") {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      const prefix = type === "success" ? "✅" : type === "error" ? "⚠️" : "ℹ️";
+      el.innerHTML = `<span>${prefix}</span><span>${escapeHtml(message)}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function askConfirm(title, desc, confirmText = "確定", isDanger = true) {
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmDesc").textContent = desc;
+        const okBtn = document.getElementById("confirmOkBtn");
+        okBtn.textContent = confirmText;
+        okBtn.className = isDanger ? "btn btn-danger" : "btn btn-navy";
+        document.getElementById("confirmModal").classList.remove("hidden");
+      });
+    }
+
+    function closeConfirmModal(result) {
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (confirmResolver) {
+        const fn = confirmResolver;
+        confirmResolver = null;
+        fn(result);
+      }
+    }
+
+    function setDirty(key, isDirty) {
+      dirtyFlags[key] = isDirty;
+      const barMap = {
+        banner: "unsaved-banner",
+        holidays: "unsaved-holidays",
+        carousel: "unsaved-carousel",
+        menu: "unsaved-menu",
+        links: "unsaved-links"
+      };
+      const barEl = document.getElementById(barMap[key]);
+      if (barEl) barEl.classList.toggle("hidden", !isDirty);
+
+      document.getElementById("dirty-banner")?.classList.toggle("hidden", !dirtyFlags.banner);
+      document.getElementById("dirty-holidays")?.classList.toggle("hidden", !dirtyFlags.holidays);
+      document.getElementById("dirty-carousel")?.classList.toggle("hidden", !dirtyFlags.carousel);
+      document.getElementById("dirty-settings")?.classList.toggle("hidden", !(dirtyFlags.menu || dirtyFlags.links));
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (Object.values(dirtyFlags).some(Boolean)) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    /* ---------------- 導覽與模式切換 ---------------- */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `panel-${tab}`);
+      });
+      const modeBar = document.getElementById("mobileModeBar");
+      if (modeBar) modeBar.classList.toggle("hidden", tab === "history");
+      if (tab === "history") loadAuditLogs(false);
+    }
+
+    function setMobileMode(mode) {
+      mobileMode = mode;
+      document.querySelectorAll(".mobile-mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+      });
+      document.querySelectorAll(".split-workspace").forEach((el) => {
+        el.setAttribute("data-mobile-mode", mode);
+      });
+    }
+
+    /* ---------------- 登入與登出 ---------------- */
+    function togglePasswordVisibility() {
+      const input = document.getElementById("adminPassword");
+      if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function showLoginAlert(msg, type = "error") {
+      const el = document.getElementById("loginAlert");
+      if (!el) return;
+      if (!msg) {
+        el.classList.add("hidden");
+        return;
+      }
+      el.className = `inline-alert ${type}`;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function setLoggedInUI(loggedIn, email = "") {
+      document.getElementById("loginSection").classList.toggle("hidden", loggedIn);
+      document.getElementById("adminWorkspace").classList.toggle("hidden", !loggedIn);
+      document.getElementById("adminTabsWrap").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btnReload").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
+      document.getElementById("userChip").classList.toggle("hidden", !loggedIn);
+      if (loggedIn) {
+        document.getElementById("userEmailText").textContent = email;
+        showLoginAlert("");
+      }
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      if (!sb) return showLoginAlert("系統連線元件載入失敗，請重新整理頁面。");
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      if (!email || !password) return showLoginAlert("請輸入管理員信箱與密碼。");
+
+      const btn = document.getElementById("btnLogin");
+      btn.disabled = true;
+      btn.textContent = "登入中…";
+      showLoginAlert("");
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "登入並載入資料";
+
+      if (error) {
+        return showLoginAlert("帳號或密碼不正確，請再確認一次。");
+      }
+      currentUser = data.user;
+      setLoggedInUI(true, currentUser.email);
+      showToast(`歡迎回來，${currentUser.email}`, "success");
+      await loadAllData(false);
+    }
+
+    async function signOutAdmin() {
+      if (Object.values(dirtyFlags).some(Boolean)) {
+        const ok = await askConfirm("尚有未儲存的修改", "目前有編輯中的內容尚未儲存，確定要登出嗎？", "確定登出", true);
+        if (!ok) return;
+      }
+      if (sb) await sb.auth.signOut();
+      currentUser = null;
+      Object.keys(dirtyFlags).forEach((k) => setDirty(k, false));
+      setLoggedInUI(false);
+      showToast("已安全登出後台", "info");
+    }
+
+    async function writeAudit(action, detail = {}) {
+      if (!sb || !currentUser) return;
+      try {
+        await sb.from("audit_logs").insert({
+          actor_email: currentUser.email,
+          action,
+          detail
+        });
+      } catch (e) {
+        console.warn("寫入操作紀錄略過", e);
+      }
+    }
+
+    /* ---------------- 載入所有資料 ---------------- */
+    async function loadAllData(showNotify = false) {
+      if (!sb) return;
+      const reloadBtn = document.getElementById("btnReload");
+      if (reloadBtn) reloadBtn.disabled = true;
+
+      try {
+        const [cfgRes, holRes, faqRes] = await Promise.all([
+          sb.from("site_config").select("key, value"),
+          sb.from("holidays").select("id, holiday_date, label, is_closed, sort_order").order("sort_order", { ascending: true }).order("id", { ascending: true }),
+          sb.from("faqs").select("id, sort_order, category, question, answer, is_visible").order("sort_order", { ascending: true }).order("id", { ascending: true })
+        ]);
+
+        if (cfgRes.error) throw new Error(`讀取網站設定失敗：${cfgRes.error.message}`);
+        if (holRes.error) throw new Error(`讀取停課行事曆失敗：${holRes.error.message}`);
+        if (faqRes.error) throw new Error(`讀取 FAQ 失敗：${faqRes.error.message}`);
+
+        const cfg = {};
+        (cfgRes.data || []).forEach((r) => { cfg[r.key] = r.value; });
+
+        // 1. 置頂公告
+        document.getElementById("bannerTitle").value = cfg.bannerTitle || "最新置頂提醒";
+        document.getElementById("bannerText").value = cfg.bannerText || "";
+        updateBannerPreview();
+        setDirty("banner", false);
+
+        // 2. 外部連結
+        document.getElementById("officialLineUrl").value = cfg.officialLineUrl || "";
+        document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
+        document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
+        updateLinksPreview();
+        setDirty("links", false);
+
+        // 3. 首頁輪播
+        try {
+          carouselItems = cfg.homeCarousel ? JSON.parse(cfg.homeCarousel) : [];
+          if (!Array.isArray(carouselItems)) carouselItems = [];
+        } catch {
+          carouselItems = [];
+        }
+        previewCarouselIdx = 0;
+        renderCarouselAdmin();
+        setDirty("carousel", false);
+
+        // 4. 首頁選單卡片
+        try {
+          menuCards = cfg.homeMenuCards ? JSON.parse(cfg.homeMenuCards) : DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+          if (!Array.isArray(menuCards) || !menuCards.length) menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+        } catch {
+          menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
+        }
+        renderMenuCardsAdmin();
+        setDirty("menu", false);
+
+        // 5. 停課行事曆
+        holidayItems = (holRes.data || []).map((h) => ({
+          holiday_date: h.holiday_date || "",
+          label: h.label || "",
+          is_closed: h.is_closed !== false
+        }));
+        renderHolidayEditor();
+        setDirty("holidays", false);
+
+        // 6. FAQ
+        adminFaqs = faqRes.data || [];
+        document.getElementById("count-faq").textContent = String(adminFaqs.length);
+        if (!document.getElementById("faqId").value) {
+          document.getElementById("faqSort").value = String(getNextFaqSort());
+        }
+        renderFaqFilterTabs();
+        renderAdminFaqList();
+        updateFaqLivePreview();
+
+        if (showNotify) {
+          showToast(`已同步最新資料（${adminFaqs.length} 題 FAQ、${holidayItems.length} 筆行事曆）`, "success");
+        }
+      } catch (err) {
+        showToast(err.message || "讀取資料發生問題", "error");
+      } finally {
+        if (reloadBtn) reloadBtn.disabled = false;
+      }
+    }
+
+    /* ---------------- 1. 置頂公告 ---------------- */
+    function onBannerInput() {
+      setDirty("banner", true);
+      updateBannerPreview();
+    }
+
+    function updateBannerPreview() {
+      const rawTitle = document.getElementById("bannerTitle").value.trim();
+      const cleanTitle = stripLeadingEmoji(rawTitle) || "最新置頂提醒";
+      const text = document.getElementById("bannerText").value.trim();
+      document.getElementById("previewBannerTitle").textContent = cleanTitle;
+      document.getElementById("previewBannerText").textContent = text || "（目前未填寫公告內容）";
+    }
+
+    async function saveBanner() {
+      if (!sb) return;
+      const now = new Date().toISOString();
+      const bannerTitle = document.getElementById("bannerTitle").value.trim();
+      const bannerText = document.getElementById("bannerText").value.trim();
+      const rows = [
+        { key: "bannerTitle", value: bannerTitle, updated_at: now },
+        { key: "bannerText", value: bannerText, updated_at: now }
+      ];
+      const { error } = await sb.from("site_config").upsert(rows, { onConflict: "key" });
+      if (error) return showToast(`公告儲存失敗：${error.message}`, "error");
+      setDirty("banner", false);
+      await writeAudit("update_banner", { title: bannerTitle, preview: bannerText.slice(0, 40) });
+      showToast("置頂公告已儲存並同步到前台！", "success");
+    }
+
+    /* ---------------- 2. 常見 FAQ ---------------- */
+    function getNextFaqSort() {
+      if (!adminFaqs.length) return 1;
+      return Math.max(...adminFaqs.map((f) => Number(f.sort_order) || 0)) + 1;
+    }
 
     function syncEditorToPreview() {
       const html = isHtmlMode ? faqAEl.value : faqRichEditorEl.innerHTML;
       if (!isHtmlMode) faqAEl.value = html;
       else faqRichEditorEl.innerHTML = html;
-      faqPreviewEl.innerHTML = html;
+      updateFaqLivePreview();
     }
 
-    if (faqRichEditorEl && faqAEl && faqPreviewEl) {
+    if (faqRichEditorEl && faqAEl) {
       faqRichEditorEl.addEventListener("input", syncEditorToPreview);
       faqAEl.addEventListener("input", syncEditorToPreview);
     }
@@ -302,359 +1939,78 @@
       const val = html || "";
       faqAEl.value = val;
       faqRichEditorEl.innerHTML = val;
-      faqPreviewEl.innerHTML = val;
+      updateFaqLivePreview();
     }
 
     function getFaqEditorHtml() {
       return (isHtmlMode ? faqAEl.value : faqRichEditorEl.innerHTML).trim();
     }
 
+    function updateFaqLivePreview() {
+      const cat = document.getElementById("faqCat").value;
+      const q = document.getElementById("faqQ").value.trim();
+      const vis = document.getElementById("faqVisible").value === "true";
+      const html = getFaqEditorHtml();
+
+      document.getElementById("previewFaqCat").textContent = stripLeadingEmoji(cat) || "未分類";
+      document.getElementById("previewFaqQ").textContent = q || "尚未輸入問題標題";
+      const statusBadge = document.getElementById("previewFaqStatusBadge");
+      statusBadge.textContent = vis ? "前台顯示中" : "草稿隱藏中";
+      statusBadge.style.background = vis ? "var(--ok-bg)" : "#F3F4F6";
+      statusBadge.style.color = vis ? "var(--ok-green)" : "var(--text-muted)";
+
+      const body = document.getElementById("previewFaqA");
+      body.innerHTML = html || '<span style="color:var(--text-muted);">在左側輸入解答內容，這裡會即時呈現家長看到的排版與圖片效果。</span>';
+    }
+
     function toggleHtmlMode() {
+      const btn = document.getElementById("btnToggleHtmlMode");
       if (!isHtmlMode) {
         faqAEl.value = faqRichEditorEl.innerHTML;
         faqRichEditorEl.classList.add("hidden");
         faqAEl.classList.remove("hidden");
         isHtmlMode = true;
-        document.getElementById("btnToggleHtmlMode").textContent = "👁 返回視覺化";
+        btn.classList.add("active");
+        btn.textContent = "返回一般編輯";
       } else {
         faqRichEditorEl.innerHTML = faqAEl.value;
         faqAEl.classList.add("hidden");
         faqRichEditorEl.classList.remove("hidden");
         isHtmlMode = false;
-        document.getElementById("btnToggleHtmlMode").textContent = "</> 切換原始碼";
+        btn.classList.remove("active");
+        btn.textContent = "進階原始碼";
       }
-      faqPreviewEl.innerHTML = getFaqEditorHtml();
+      updateFaqLivePreview();
     }
 
     function execRichCmd(cmd) {
-      if (isHtmlMode) return setStatus("請先切回「視覺化」模式再使用格式按鈕", true);
+      if (isHtmlMode) return showToast("請先點「返回一般編輯」再使用排版按鈕", "info");
       faqRichEditorEl.focus();
       document.execCommand(cmd, false, null);
       syncEditorToPreview();
-    }
-
-    function setStatus(msg, isErr = false) {
-      const el = document.getElementById("statusText");
-      if (!el) return;
-      el.textContent = msg;
-      el.style.color = isErr ? "#CF142B" : "#0F766E";
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function setLoggedInUI(loggedIn, email = "") {
-      document.getElementById("loginBox").classList.toggle("hidden", loggedIn);
-      document.getElementById("btnLogin").classList.toggle("hidden", loggedIn);
-      document.getElementById("btnReload").classList.toggle("hidden", !loggedIn);
-      document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
-      document.getElementById("adminWorkspace").classList.toggle("hidden", !loggedIn);
-      if (loggedIn) setStatus(`已登入：${email}`);
-    }
-
-    async function writeAudit(action, detail = {}) {
-      if (!sb || !currentUser) return;
-      await sb.from("audit_logs").insert({
-        actor_email: currentUser.email,
-        action,
-        detail
-      });
-    }
-
-    async function signInAdmin() {
-      if (!sb) {
-        return setStatus("請先在 admin.html 填入正確的 SUPABASE_ANON_KEY（並確認網路正常載入 SDK）", true);
-      }
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      if (!email || !password) return setStatus("請輸入管理員 Email 與密碼", true);
-
-      setStatus("登入中…");
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return setStatus(`登入失敗：${error.message}`, true);
-
-      currentUser = data.user;
-      setLoggedInUI(true, currentUser.email);
-      await loadAllData();
-    }
-
-    async function signOutAdmin() {
-      if (sb) await sb.auth.signOut();
-      currentUser = null;
-      setLoggedInUI(false);
-      setStatus("已登出");
-    }
-
-    async function loadAllData() {
-      if (!sb) return;
-      setStatus("讀取最新資料中…");
-
-      const [cfgRes, holRes, faqRes] = await Promise.all([
-        sb.from("site_config").select("key, value"),
-        sb.from("holidays").select("id, holiday_date, label, is_closed, sort_order").order("sort_order", { ascending: true }).order("id", { ascending: true }),
-        sb.from("faqs").select("id, sort_order, category, question, answer, is_visible").order("sort_order", { ascending: true }).order("id", { ascending: true })
-      ]);
-
-      if (cfgRes.error) return setStatus(`讀取設定失敗：${cfgRes.error.message}`, true);
-      if (holRes.error) return setStatus(`讀取行事曆失敗：${holRes.error.message}`, true);
-      if (faqRes.error) return setStatus(`讀取 FAQ 失敗：${faqRes.error.message}`, true);
-
-      const cfg = {};
-      (cfgRes.data || []).forEach((r) => { cfg[r.key] = r.value; });
-      document.getElementById("bannerTitle").value = cfg.bannerTitle || "📌 最新置頂提醒";
-      document.getElementById("bannerText").value = cfg.bannerText || "";
-      document.getElementById("officialLineUrl").value = cfg.officialLineUrl || "";
-      document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
-      document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
-
-      // 載入首頁輪播照片
-      try {
-        carouselItems = cfg.homeCarousel ? JSON.parse(cfg.homeCarousel) : [];
-        if (!Array.isArray(carouselItems)) carouselItems = [];
-      } catch (e) {
-        carouselItems = [];
-      }
-      renderCarouselAdmin();
-
-      // 載入首頁選單卡片
-      try {
-        menuCards = cfg.homeMenuCards ? JSON.parse(cfg.homeMenuCards) : DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
-        if (!Array.isArray(menuCards) || !menuCards.length) menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
-      } catch (e) {
-        menuCards = DEFAULT_MENU_CARDS.map((c) => ({ ...c }));
-      }
-      renderMenuCardsAdmin();
-
-      const hList = document.getElementById("holidayList");
-      hList.innerHTML = "";
-      const holidays = holRes.data || [];
-      if (holidays.length) holidays.forEach(addHolidayRow);
-      else addHolidayRow();
-
-      adminFaqs = faqRes.data || [];
-      renderAdminFaqList();
-      setStatus(`已同步：${adminFaqs.length} 題 FAQ、${holidays.length} 筆行事曆（${currentUser?.email || ""}）`);
-    }
-
-    async function saveConfig() {
-      if (!sb) return;
-      setStatus("儲存公告與全站設定中…");
-      const now = new Date().toISOString();
-      const rows = [
-        { key: "bannerTitle", value: document.getElementById("bannerTitle").value.trim(), updated_at: now },
-        { key: "bannerText", value: document.getElementById("bannerText").value.trim(), updated_at: now },
-        { key: "officialLineUrl", value: document.getElementById("officialLineUrl").value.trim(), updated_at: now },
-        { key: "calendarEmbedUrl", value: document.getElementById("calendarEmbedUrl").value.trim(), updated_at: now },
-        { key: "lostFoundEmbedUrl", value: document.getElementById("lostFoundEmbedUrl").value.trim(), updated_at: now }
-      ];
-      const { error } = await sb.from("site_config").upsert(rows, { onConflict: "key" });
-      if (error) return setStatus(`儲存失敗：${error.message}`, true);
-      await writeAudit("update_site_config", { keys: rows.map((r) => r.key) });
-      setStatus("公告與全站設定已儲存");
-    }
-
-    // ---- 首頁輪播照片管理 ----
-    function renderCarouselAdmin() {
-      const box = document.getElementById("carouselAdminList");
-      if (!box) return;
-      if (!carouselItems.length) {
-        box.innerHTML = `<div class="hint-text">目前尚無輪播照片（儲存空清單時，前台輪播區塊會自動隱藏）。</div>`;
-        return;
-      }
-      box.innerHTML = carouselItems.map((item, idx) => `
-        <div class="carousel-admin-item">
-          <img class="carousel-thumb" src="${escapeAttr(item.url || "")}" alt="輪播圖 ${idx + 1}">
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <input class="form-input" type="text" placeholder="照片說明文字（選填）" value="${escapeAttr(item.caption || "")}" oninput="carouselItems[${idx}].caption = this.value">
-            <input class="form-input" type="url" placeholder="圖片網址" value="${escapeAttr(item.url || "")}" oninput="carouselItems[${idx}].url = this.value">
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveCarouselItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveCarouselItem(${idx}, 1)" ${idx === carouselItems.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px; color:#CF142B;" onclick="removeCarouselItem(${idx})">刪除</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function moveCarouselItem(idx, dir) {
-      const next = idx + dir;
-      if (next < 0 || next >= carouselItems.length) return;
-      const tmp = carouselItems[idx];
-      carouselItems[idx] = carouselItems[next];
-      carouselItems[next] = tmp;
-      renderCarouselAdmin();
-    }
-
-    function removeCarouselItem(idx) {
-      carouselItems.splice(idx, 1);
-      renderCarouselAdmin();
-    }
-
-    function triggerCarouselUpload() {
-      if (!sb) return setStatus("請先登入後再上傳照片", true);
-      document.getElementById("carouselImageInput")?.click();
-    }
-
-    async function handleCarouselUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file || !sb) return;
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-      const filePath = `carousel_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
-      setStatus(`正在上傳輪播照片：${file.name}…`);
-      const { error } = await sb.storage.from("faq-images").upload(filePath, file, { cacheControl: "3600", upsert: false });
-      if (error) {
-        event.target.value = "";
-        return setStatus(`輪播照片上傳失敗：${error.message}`, true);
-      }
-      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
-      if (data?.publicUrl) {
-        carouselItems.push({ url: data.publicUrl, caption: file.name.replace(/\.[^.]+$/, "") });
-        renderCarouselAdmin();
-        setStatus("輪播照片已加入清單（請按「儲存輪播照片」才會同步到前台）");
-      }
-      event.target.value = "";
-    }
-
-    async function saveCarousel() {
-      if (!sb) return;
-      setStatus("儲存輪播照片中…");
-      const cleaned = carouselItems.filter((c) => c && String(c.url || "").trim() !== "");
-      const { error } = await sb.from("site_config").upsert(
-        { key: "homeCarousel", value: JSON.stringify(cleaned), updated_at: new Date().toISOString() },
-        { onConflict: "key" }
-      );
-      if (error) return setStatus(`儲存輪播失敗：${error.message}`, true);
-      carouselItems = cleaned;
-      renderCarouselAdmin();
-      await writeAudit("update_home_carousel", { count: cleaned.length });
-      setStatus(`首頁輪播照片已儲存（共 ${cleaned.length} 張）`);
-    }
-
-    // ---- 首頁選單卡片管理 ----
-    function renderMenuCardsAdmin() {
-      const box = document.getElementById("menuCardsAdminList");
-      if (!box) return;
-      box.innerHTML = menuCards.map((c, idx) => `
-        <div class="menu-admin-item">
-          <div class="menu-admin-fields">
-            <input class="form-input" type="text" placeholder="圖示" value="${escapeAttr(c.icon || "")}" oninput="menuCards[${idx}].icon = this.value">
-            <input class="form-input" type="text" placeholder="標題" value="${escapeAttr(c.title || "")}" oninput="menuCards[${idx}].title = this.value">
-            <input class="form-input" type="text" placeholder="副標題" value="${escapeAttr(c.desc || "")}" oninput="menuCards[${idx}].desc = this.value">
-            <select class="form-input" onchange="menuCards[${idx}].iconBg = this.value">
-              <option value="icon-indigo" ${c.iconBg === "icon-indigo" ? "selected" : ""}>藍紫底</option>
-              <option value="icon-green" ${c.iconBg === "icon-green" ? "selected" : ""}>草綠底</option>
-              <option value="icon-red" ${c.iconBg === "icon-red" ? "selected" : ""}>夏恩紅底</option>
-              <option value="icon-sky" ${c.iconBg === "icon-sky" ? "selected" : ""}>天空藍底</option>
-              <option value="icon-line" ${c.iconBg === "icon-line" ? "selected" : ""}>LINE 綠底</option>
-              <option value="icon-amber" ${c.iconBg === "icon-amber" ? "selected" : ""}>琥珀黃底</option>
-            </select>
-            <input class="form-input" type="text" placeholder="目標（如 faq 或 https://...）" value="${escapeAttr(c.target || "")}" oninput="menuCards[${idx}].target = this.value">
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="toggleMenuCardVisible(${idx})">${c.visible === false ? "已隱藏" : "顯示中"}</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveMenuCard(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveMenuCard(${idx}, 1)" ${idx === menuCards.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" class="btn btn-outline" style="padding:6px 10px; color:#CF142B;" onclick="removeMenuCard(${idx})">刪除</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addMenuCard() {
-      menuCards.push({ icon: "🔗", iconBg: "icon-indigo", title: "新連結", desc: "點擊前往", target: "https://", visible: true });
-      renderMenuCardsAdmin();
-    }
-
-    function toggleMenuCardVisible(idx) {
-      menuCards[idx].visible = menuCards[idx].visible === false ? true : false;
-      renderMenuCardsAdmin();
-    }
-
-    function moveMenuCard(idx, dir) {
-      const next = idx + dir;
-      if (next < 0 || next >= menuCards.length) return;
-      const tmp = menuCards[idx];
-      menuCards[idx] = menuCards[next];
-      menuCards[next] = tmp;
-      renderMenuCardsAdmin();
-    }
-
-    function removeMenuCard(idx) {
-      menuCards.splice(idx, 1);
-      renderMenuCardsAdmin();
-    }
-
-    async function saveMenuCards() {
-      if (!sb) return;
-      setStatus("儲存首頁選單卡片中…");
-      const { error } = await sb.from("site_config").upsert(
-        { key: "homeMenuCards", value: JSON.stringify(menuCards), updated_at: new Date().toISOString() },
-        { onConflict: "key" }
-      );
-      if (error) return setStatus(`儲存選單卡片失敗：${error.message}`, true);
-      await writeAudit("update_home_menu_cards", { count: menuCards.length });
-      setStatus(`首頁選單卡片已儲存（共 ${menuCards.length} 張）`);
-    }
-
-    function addHolidayRow(row = { holiday_date: "", label: "", is_closed: true }) {
-      const wrap = document.getElementById("holidayList");
-      const div = document.createElement("div");
-      div.className = "holiday-row";
-      const isClosed = row.is_closed !== false;
-      div.innerHTML = `
-        <input class="form-input h-date" type="text" placeholder="例：2027/02/08" value="${escapeAttr(row.holiday_date || "")}">
-        <input class="form-input h-label" type="text" placeholder="例：農曆春節調整放假" value="${escapeAttr(row.label || "")}">
-        <select class="form-input h-closed">
-          <option value="true" ${isClosed ? "selected" : ""}>停課</option>
-          <option value="false" ${!isClosed ? "selected" : ""}>照常</option>
-        </select>
-        <button type="button" class="btn btn-outline" style="padding:8px 12px;" onclick="this.parentElement.remove()">刪除</button>
-      `;
-      wrap.appendChild(div);
-    }
-
-    async function saveHolidays() {
-      if (!sb) return;
-      const rows = Array.from(document.querySelectorAll("#holidayList .holiday-row")).map((el, idx) => ({
-        holiday_date: el.querySelector(".h-date").value.trim(),
-        label: el.querySelector(".h-label").value.trim(),
-        is_closed: el.querySelector(".h-closed").value === "true",
-        sort_order: idx
-      })).filter((r) => r.holiday_date || r.label);
-
-      setStatus("更新停課行事曆中…");
-      const { error: delErr } = await sb.from("holidays").delete().neq("id", 0);
-      if (delErr) return setStatus(`清除舊資料失敗：${delErr.message}`, true);
-
-      if (rows.length) {
-        const { error: insErr } = await sb.from("holidays").insert(rows);
-        if (insErr) return setStatus(`寫入失敗：${insErr.message}`, true);
-      }
-      await writeAudit("replace_holidays", { count: rows.length });
-      setStatus(`停課行事曆已更新（共 ${rows.length} 筆）`);
     }
 
     function insertHighlight(cls) {
       if (!isHtmlMode) {
         faqRichEditorEl.focus();
         const sel = window.getSelection();
-        const text = (sel && sel.toString()) || "重點文字";
-        document.execCommand("insertHTML", false, `<span class='${cls}'>${text}</span>`);
+        const text = escapeHtml((sel && sel.toString()) || "重點文字");
+        document.execCommand("insertHTML", false, `<span class="${cls}">${text}</span>`);
         syncEditorToPreview();
         return;
       }
       const start = faqAEl.selectionStart ?? faqAEl.value.length;
       const end = faqAEl.selectionEnd ?? faqAEl.value.length;
       const selected = faqAEl.value.slice(start, end) || "重點文字";
-      faqAEl.setRangeText(`<span class='${cls}'>${selected}</span>`, start, end, "select");
+      faqAEl.setRangeText(`<span class="${cls}">${selected}</span>`, start, end, "select");
       syncEditorToPreview();
       faqAEl.focus();
     }
 
-    function insertImage(src, alt, maxWidth) {
-      const snippet = `<div class='image-slot-wrap'><img src='${src}' alt='${alt}' class='image-slot-img' style='max-width:${maxWidth};' loading='lazy'></div>`;
+    function insertUploadedImage(src, alt) {
+      const safeSrc = escapeHtml(src);
+      const safeAlt = escapeHtml(alt || "說明圖片");
+      const snippet = `<div class="image-slot-wrap"><img src="${safeSrc}" alt="${safeAlt}" class="image-slot-img" style="max-width:640px;" loading="lazy"></div>`;
       if (!isHtmlMode) {
         faqRichEditorEl.focus();
         document.execCommand("insertHTML", false, snippet);
@@ -668,81 +2024,61 @@
       faqAEl.focus();
     }
 
-    function triggerImageUpload() {
-      if (!sb) return setStatus("請先登入後再上傳圖片", true);
-      const input = document.getElementById("faqImageInput");
-      if (input) input.click();
+    function triggerFaqImageUpload() {
+      if (!sb) return showToast("請先登入後再上傳圖片", "error");
+      document.getElementById("faqImageInput")?.click();
     }
 
-    async function handleImageUpload(event) {
+    async function handleFaqImageUpload(event) {
       const file = event.target.files?.[0];
       if (!file || !sb) return;
 
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const filePath = `faq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      showToast(`正在上傳圖片：${file.name}…`, "info");
 
-      setStatus(`正在上傳圖片：${file.name}…`);
       const { error } = await sb.storage.from("faq-images").upload(filePath, file, {
         cacheControl: "3600",
         upsert: false
       });
-
-      if (error) {
-        event.target.value = "";
-        return setStatus(`圖片上傳失敗：${error.message}`, true);
-      }
-
-      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
-      const publicUrl = data?.publicUrl;
-      if (publicUrl) {
-        insertImage(publicUrl, file.name.replace(/\.[^.]+$/, ""), "640px");
-        setStatus("圖片已上傳並插入答案中（記得按「儲存此題 FAQ」才會生效）");
-      }
       event.target.value = "";
+
+      if (error) return showToast(`圖片上傳失敗：${error.message}`, "error");
+      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
+      if (data?.publicUrl) {
+        insertUploadedImage(data.publicUrl, file.name.replace(/\.[^.]+$/, ""));
+        showToast("圖片已插入答案中！記得按「儲存此題 FAQ」才會發布。", "success");
+      }
     }
 
     function resetFaqForm() {
       document.getElementById("faqId").value = "";
-      document.getElementById("faqSort").value = String(adminFaqs.length + 1);
+      document.getElementById("faqSort").value = String(getNextFaqSort());
       document.getElementById("faqVisible").value = "true";
       document.getElementById("faqQ").value = "";
+      document.getElementById("faqFormHeading").textContent = "新增一題常見問題";
+      document.getElementById("btnSaveFaq").textContent = "💾 儲存新增此題";
+      document.getElementById("faqEditingBanner").classList.add("hidden");
       setFaqEditorHtml("");
-    }
-
-    function renderAdminFaqList() {
-      const box = document.getElementById("adminFaqList");
-      if (!adminFaqs.length) {
-        box.innerHTML = `<div style="color:var(--text-muted);">目前沒有 FAQ 資料。</div>`;
-        return;
-      }
-      box.innerHTML = adminFaqs.map((item) => `
-        <div class="faq-admin-item">
-          <div>
-            <span class="pill-badge">${escapeAttr(item.category)}</span>
-            <span class="pill-badge ${item.is_visible ? "" : "pill-red"}">${item.is_visible ? "顯示中" : "已隱藏"}</span>
-            <span class="pill-badge">順序 ${item.sort_order}</span>
-            <div style="font-weight:700; margin-top:4px;">${escapeAttr(item.question)}</div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="editFaq(${item.id})">編輯</button>
-            <button type="button" class="btn btn-navy" style="padding:6px 12px;" onclick="toggleFaq(${item.id}, ${!item.is_visible})">
-              ${item.is_visible ? "隱藏" : "上架"}
-            </button>
-          </div>
-        </div>
-      `).join("");
+      renderAdminFaqList();
     }
 
     function editFaq(id) {
       const item = adminFaqs.find((f) => f.id === id);
       if (!item) return;
       document.getElementById("faqId").value = String(item.id);
-      document.getElementById("faqCat").value = item.category;
+      document.getElementById("faqCat").value = FAQ_CATEGORIES.includes(item.category) ? item.category : FAQ_CATEGORIES[0];
       document.getElementById("faqSort").value = String(item.sort_order ?? 0);
       document.getElementById("faqVisible").value = item.is_visible ? "true" : "false";
       document.getElementById("faqQ").value = item.question;
+      document.getElementById("faqFormHeading").textContent = "編輯常見問題";
+      document.getElementById("btnSaveFaq").textContent = "💾 儲存這題的修改";
+      document.getElementById("faqEditingLabel").textContent = `✏️ 正在編輯：「${item.question}」`;
+      document.getElementById("faqEditingBanner").classList.remove("hidden");
       setFaqEditorHtml(item.answer);
-      (isHtmlMode ? faqAEl : faqRichEditorEl).scrollIntoView({ behavior: "smooth", block: "center" });
+      renderAdminFaqList();
+      setMobileMode("edit");
+      document.getElementById("faqEditorCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     async function saveFaq() {
@@ -756,39 +2092,800 @@
         answer: getFaqEditorHtml(),
         updated_at: new Date().toISOString()
       };
-      if (!payload.question || !payload.answer) return setStatus("請填寫問題與答案", true);
+      if (!payload.question || !payload.answer) {
+        return showToast("請把「問題」和「解答內容」都填寫完整喔！", "error");
+      }
 
-      setStatus("儲存 FAQ 中…");
+      const btn = document.getElementById("btnSaveFaq");
+      btn.disabled = true;
       const { error } = idVal
         ? await sb.from("faqs").update(payload).eq("id", Number(idVal))
         : await sb.from("faqs").insert(payload);
+      btn.disabled = false;
 
-      if (error) return setStatus(`儲存失敗：${error.message}`, true);
+      if (error) return showToast(`儲存失敗：${error.message}`, "error");
       await writeAudit(idVal ? "update_faq" : "create_faq", { id: idVal || "new", question: payload.question });
-      setStatus("FAQ 已儲存");
+      showToast(idVal ? "FAQ 修改已儲存！" : "已新增這題 FAQ！", "success");
       resetFaqForm();
-      await loadAllData();
+      await loadAllData(false);
     }
 
     async function toggleFaq(id, nextVisible) {
       if (!sb) return;
-      const { error } = await sb.from("faqs").update({ is_visible: nextVisible, updated_at: new Date().toISOString() }).eq("id", id);
-      if (error) return setStatus(`更新失敗：${error.message}`, true);
-      await writeAudit("toggle_faq", { id, is_visible: nextVisible });
-      await loadAllData();
+      const item = adminFaqs.find((f) => f.id === id);
+      const { error } = await sb.from("faqs").update({
+        is_visible: nextVisible,
+        updated_at: new Date().toISOString()
+      }).eq("id", id);
+      if (error) return showToast(`切換狀態失敗：${error.message}`, "error");
+      await writeAudit("toggle_faq", { id, question: item?.question || "", is_visible: nextVisible });
+      showToast(nextVisible ? "已重新上架顯示" : "已隱藏此題 FAQ", "success");
+      await loadAllData(false);
     }
 
-    // 自動檢查是否還保留登入狀態
+    async function deleteFaq(id) {
+      if (!sb) return;
+      const item = adminFaqs.find((f) => f.id === id);
+      const ok = await askConfirm(
+        "確定要永久刪除這題 FAQ 嗎？",
+        `「${item?.question || ""}」刪除後無法復原。如果只是暫時不顯示，建議改按「隱藏」。`,
+        "確定刪除",
+        true
+      );
+      if (!ok) return;
+
+      const { error } = await sb.from("faqs").delete().eq("id", id);
+      if (error) {
+        return showToast(`刪除失敗：${error.message}（若未開啟刪除權限，可先改用「隱藏」）`, "error");
+      }
+      if (String(document.getElementById("faqId").value) === String(id)) {
+        resetFaqForm();
+      }
+      await writeAudit("delete_faq", { id, question: item?.question || "" });
+      showToast("已刪除該題 FAQ", "success");
+      await loadAllData(false);
+    }
+
+    async function moveFaqOrder(id, dir) {
+      if (!sb) return;
+      const list = getFilteredFaqs();
+      const idx = list.findIndex((f) => f.id === id);
+      const swapIdx = idx + dir;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= list.length) return;
+
+      // 先確保兩者有明確可互換的順序值（避免原本排序重複導致換不動）
+      const a = list[idx];
+      const b = list[swapIdx];
+      let orderA = Number(a.sort_order ?? idx);
+      let orderB = Number(b.sort_order ?? swapIdx);
+      if (orderA === orderB) {
+        orderA = dir < 0 ? orderB + 1 : orderB - 1;
+      }
+
+      const now = new Date().toISOString();
+      const [res1, res2] = await Promise.all([
+        sb.from("faqs").update({ sort_order: orderB, updated_at: now }).eq("id", a.id),
+        sb.from("faqs").update({ sort_order: orderA, updated_at: now }).eq("id", b.id)
+      ]);
+      if (res1.error || res2.error) {
+        return showToast("調整順序失敗，請稍後再試", "error");
+      }
+      await writeAudit("reorder_faq", { question: a.question, direction: dir < 0 ? "上移" : "下移" });
+      showToast("已調整題目順序", "success");
+      await loadAllData(false);
+    }
+
+    function renderFaqFilterTabs() {
+      const wrap = document.getElementById("faqFilterTabs");
+      if (!wrap) return;
+      const counts = adminFaqs.reduce((acc, item) => {
+        const key = stripLeadingEmoji(item.category);
+        acc[key] = (acc[key] || 0) + 1;
+        return acc;
+      }, {});
+      const tabs = ["全部", ...FAQ_CATEGORIES];
+      wrap.innerHTML = tabs.map((cat) => {
+        const cnt = cat === "全部" ? adminFaqs.length : (counts[cat] || 0);
+        return `<button type="button" class="cat-pill ${faqFilterCat === cat ? "active" : ""}" onclick="setFaqFilter('${cat}')">${cat}（${cnt}）</button>`;
+      }).join("");
+    }
+
+    function setFaqFilter(cat) {
+      faqFilterCat = cat;
+      renderFaqFilterTabs();
+      renderAdminFaqList();
+    }
+
+    function getFilteredFaqs() {
+      const kw = (document.getElementById("faqSearchInput")?.value || "").trim().toLowerCase();
+      return adminFaqs.filter((item) => {
+        const catMatch = faqFilterCat === "全部" || stripLeadingEmoji(item.category) === faqFilterCat;
+        if (!catMatch) return false;
+        if (!kw) return true;
+        return (
+          String(item.question || "").toLowerCase().includes(kw) ||
+          String(item.answer || "").toLowerCase().includes(kw)
+        );
+      });
+    }
+
+    function renderAdminFaqList() {
+      const box = document.getElementById("adminFaqList");
+      const summary = document.getElementById("faqListSummary");
+      if (!box) return;
+      const filtered = getFilteredFaqs();
+      const kw = (document.getElementById("faqSearchInput")?.value || "").trim();
+      const editingId = document.getElementById("faqId").value;
+
+      summary.textContent = kw || faqFilterCat !== "全部"
+        ? `篩選結果 ${filtered.length} / 共 ${adminFaqs.length} 題`
+        : `共 ${adminFaqs.length} 題`;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-preview-box">找不到符合條件的 FAQ 題目。</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map((item, idx) => `
+        <div class="faq-item-card ${String(item.id) === editingId ? "is-editing" : ""}">
+          <div class="faq-item-main">
+            <div class="faq-item-meta">
+              <span class="pill-badge">${escapeHtml(stripLeadingEmoji(item.category))}</span>
+              <span class="pill-badge ${item.is_visible ? "pill-green" : "pill-gray"}">${item.is_visible ? "顯示中" : "已隱藏"}</span>
+              <span class="pill-badge pill-gray">順序 ${item.sort_order}</span>
+            </div>
+            <div class="faq-item-q">${escapeHtml(item.question)}</div>
+          </div>
+          <div class="faq-item-actions">
+            ${!kw ? `
+              <button type="button" class="btn btn-outline btn-icon" title="往上移" onclick="moveFaqOrder(${item.id}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="btn btn-outline btn-icon" title="往下移" onclick="moveFaqOrder(${item.id}, 1)" ${idx === filtered.length - 1 ? "disabled" : ""}>↓</button>
+            ` : ""}
+            <button type="button" class="btn btn-soft btn-sm" onclick="editFaq(${item.id})">編輯</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleFaq(${item.id}, ${!item.is_visible})">${item.is_visible ? "隱藏" : "上架"}</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteFaq(${item.id})">刪除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ---------------- 3. 停課行事曆 ---------------- */
+    function renderHolidayEditor() {
+      const wrap = document.getElementById("holidayList");
+      const emptyGuide = document.getElementById("holidayEmptyGuide");
+      document.getElementById("count-holidays").textContent = String(holidayItems.length);
+      emptyGuide.classList.toggle("hidden", holidayItems.length > 0);
+
+      if (!holidayItems.length) {
+        wrap.innerHTML = "";
+        renderHolidayPreview();
+        return;
+      }
+
+      wrap.innerHTML = holidayItems.map((h, idx) => `
+        <div class="item-box">
+          <div class="item-box-head">
+            <span class="item-box-label">第 ${idx + 1} 筆</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-icon" onclick="moveHolidayItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="往上移">↑</button>
+              <button type="button" class="btn btn-outline btn-icon" onclick="moveHolidayItem(${idx}, 1)" ${idx === holidayItems.length - 1 ? "disabled" : ""} title="往下移">↓</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="removeHolidayItem(${idx})">刪除</button>
+            </div>
+          </div>
+          <div class="holiday-edit-grid">
+            <div>
+              <label class="form-label">假期／停課名稱</label>
+              <input class="form-input" type="text" placeholder="例：除夕及春節" value="${escapeHtml(h.label)}" oninput="updateHolidayField(${idx}, 'label', this.value)">
+            </div>
+            <div>
+              <label class="form-label">放假日期（可填區間）</label>
+              <input class="form-input" type="text" placeholder="例：2/4-2/10" value="${escapeHtml(h.holiday_date)}" oninput="updateHolidayField(${idx}, 'holiday_date', this.value)">
+            </div>
+            <div>
+              <label class="form-label">上課狀態</label>
+              <select class="form-select" onchange="updateHolidayField(${idx}, 'is_closed', this.value === 'true')">
+                <option value="true" ${h.is_closed !== false ? "selected" : ""}>停課</option>
+                <option value="false" ${h.is_closed === false ? "selected" : ""}>照常</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      renderHolidayPreview();
+    }
+
+    function updateHolidayField(idx, field, val) {
+      if (!holidayItems[idx]) return;
+      holidayItems[idx][field] = val;
+      setDirty("holidays", true);
+      renderHolidayPreview();
+    }
+
+    function addHolidayItem() {
+      holidayItems.push({ holiday_date: "", label: "", is_closed: true });
+      setDirty("holidays", true);
+      renderHolidayEditor();
+    }
+
+    async function importDefault2027Holidays() {
+      if (holidayItems.length > 0) {
+        const ok = await askConfirm(
+          "覆蓋目前的編輯清單？",
+          "將載入內建的 2027 年 12 筆國定假日連假表，原本尚未儲存的編輯列會被取代（按儲存後才會同步到前台）。",
+          "載入預設表",
+          false
+        );
+        if (!ok) return;
+      }
+      holidayItems = DEFAULT_HOLIDAYS_2027.map((h) => ({ ...h }));
+      setDirty("holidays", true);
+      renderHolidayEditor();
+      showToast("已載入 2027 預設連假表，調整完成後請按儲存！", "success");
+    }
+
+    function moveHolidayItem(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= holidayItems.length) return;
+      const tmp = holidayItems[idx];
+      holidayItems[idx] = holidayItems[next];
+      holidayItems[next] = tmp;
+      setDirty("holidays", true);
+      renderHolidayEditor();
+    }
+
+    async function removeHolidayItem(idx) {
+      const item = holidayItems[idx];
+      const ok = await askConfirm(
+        "移除這筆停課日期？",
+        `確定要移除「${item?.label || item?.holiday_date || "這筆空白項目"}」嗎？（按儲存後才會同步到前台）`,
+        "移除",
+        true
+      );
+      if (!ok) return;
+      holidayItems.splice(idx, 1);
+      setDirty("holidays", true);
+      renderHolidayEditor();
+    }
+
+    function renderHolidayPreview() {
+      const noteEl = document.getElementById("previewHolidayModeNote");
+      const box = document.getElementById("previewHolidayTableWrap");
+      const validRows = holidayItems.filter((h) => h.holiday_date.trim() || h.label.trim());
+
+      if (!validRows.length) {
+        noteEl.textContent = "目前自訂清單為空，前台將自動顯示以下「內建 2027 預設連假表」：";
+        box.innerHTML = `
+          <table class="mock-holiday-table">
+            <thead><tr><th>假期名稱</th><th>放假日期</th><th>狀態</th></tr></thead>
+            <tbody>
+              ${DEFAULT_HOLIDAYS_2027.slice(0, 6).map((h) => `
+                <tr>
+                  <td style="font-weight:600;">${escapeHtml(h.label)}</td>
+                  <td>${escapeHtml(h.holiday_date)}</td>
+                  <td><span class="pill-badge pill-red">停課</span></td>
+                </tr>
+              `).join("")}
+              <tr><td colspan="3" style="text-align:center; color:var(--text-muted);">…其餘 6 筆預設連假（共 12 筆）</td></tr>
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      noteEl.textContent = `目前預覽自訂停課表（共 ${validRows.length} 筆）：`;
+      box.innerHTML = `
+        <table class="mock-holiday-table">
+          <thead><tr><th>假期名稱</th><th>放假日期</th><th>狀態</th></tr></thead>
+          <tbody>
+            ${validRows.map((h) => `
+              <tr>
+                <td style="font-weight:600;">${escapeHtml(stripLeadingEmoji(h.label) || "未命名假期")}</td>
+                <td>${escapeHtml(h.holiday_date || "未填日期")}</td>
+                <td><span class="pill-badge ${h.is_closed !== false ? "pill-red" : ""}">${h.is_closed !== false ? "停課" : "照常"}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function saveHolidays() {
+      if (!sb) return;
+      const rows = holidayItems
+        .map((h, idx) => ({
+          holiday_date: String(h.holiday_date || "").trim(),
+          label: String(h.label || "").trim(),
+          is_closed: h.is_closed !== false,
+          sort_order: idx
+        }))
+        .filter((r) => r.holiday_date || r.label);
+
+      if (!rows.length) {
+        const ok = await askConfirm(
+          "清空自訂行事曆？",
+          "儲存空白清單後，前台會自動恢復顯示內建的 2027 預設連假表。確定要這樣設定嗎？",
+          "確定恢復預設",
+          false
+        );
+        if (!ok) return;
+      }
+
+      // 安全寫入策略：先讀取舊 ID，先新增新資料成功後再刪除舊資料，避免斷線清空
+      const { data: existing, error: fetchErr } = await sb.from("holidays").select("id");
+      if (fetchErr) return showToast(`讀取舊資料失敗：${fetchErr.message}`, "error");
+      const oldIds = (existing || []).map((r) => r.id);
+
+      if (rows.length) {
+        const { error: insErr } = await sb.from("holidays").insert(rows);
+        if (insErr) return showToast(`寫入新行事曆失敗（舊資料已保留）：${insErr.message}`, "error");
+      }
+
+      if (oldIds.length) {
+        const { error: delErr } = await sb.from("holidays").delete().in("id", oldIds);
+        if (delErr) return showToast(`清理舊行事曆時發生問題：${delErr.message}`, "error");
+      }
+
+      holidayItems = rows.map(({ holiday_date, label, is_closed }) => ({ holiday_date, label, is_closed }));
+      setDirty("holidays", false);
+      renderHolidayEditor();
+      await writeAudit("replace_holidays", { count: rows.length });
+      showToast(rows.length ? `停課行事曆已更新（共 ${rows.length} 筆）！` : "已恢復使用內建 2027 預設行事曆", "success");
+    }
+
+    /* ---------------- 4. 首頁輪播照片 ---------------- */
+    function renderCarouselAdmin() {
+      const box = document.getElementById("carouselAdminList");
+      document.getElementById("count-carousel").textContent = String(carouselItems.length);
+
+      if (!carouselItems.length) {
+        box.innerHTML = `
+          <div class="empty-preview-box">
+            <strong>目前尚未上傳輪播照片</strong>
+            點擊上方「上傳新照片」即可新增校園花絮（空白時前台會自動隱藏輪播區）。
+          </div>
+        `;
+        renderCarouselPreview();
+        return;
+      }
+
+      box.innerHTML = carouselItems.map((item, idx) => `
+        <div class="item-box">
+          <div class="item-box-head">
+            <span class="item-box-label">第 ${idx + 1} 張照片</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-icon" onclick="moveCarouselItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="往前移">↑</button>
+              <button type="button" class="btn btn-outline btn-icon" onclick="moveCarouselItem(${idx}, 1)" ${idx === carouselItems.length - 1 ? "disabled" : ""} title="往後移">↓</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="removeCarouselItem(${idx})">刪除</button>
+            </div>
+          </div>
+          <div class="carousel-edit-row">
+            <img class="carousel-thumb" src="${escapeHtml(item.url || "")}" alt="輪播預覽 ${idx + 1}">
+            <div>
+              <label class="form-label">照片說明文字（會顯示於圖片左下角，選填）</label>
+              <input class="form-input" type="text" placeholder="例如：2026 外師互動英語課花絮" value="${escapeHtml(item.caption || "")}" oninput="updateCarouselCaption(${idx}, this.value)">
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      renderCarouselPreview();
+    }
+
+    function updateCarouselCaption(idx, val) {
+      if (!carouselItems[idx]) return;
+      carouselItems[idx].caption = val;
+      setDirty("carousel", true);
+      previewCarouselIdx = idx;
+      renderCarouselPreview();
+    }
+
+    function moveCarouselItem(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= carouselItems.length) return;
+      const tmp = carouselItems[idx];
+      carouselItems[idx] = carouselItems[next];
+      carouselItems[next] = tmp;
+      previewCarouselIdx = next;
+      setDirty("carousel", true);
+      renderCarouselAdmin();
+    }
+
+    async function removeCarouselItem(idx) {
+      const ok = await askConfirm("刪除這張輪播照片？", "移除後請記得按「儲存輪播設定」才會同步更新前台。", "刪除", true);
+      if (!ok) return;
+      carouselItems.splice(idx, 1);
+      if (previewCarouselIdx >= carouselItems.length) previewCarouselIdx = Math.max(0, carouselItems.length - 1);
+      setDirty("carousel", true);
+      renderCarouselAdmin();
+    }
+
+    function triggerCarouselUpload() {
+      if (!sb) return showToast("請先登入後再上傳照片", "error");
+      document.getElementById("carouselImageInput")?.click();
+    }
+
+    async function handleCarouselUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !sb) return;
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const filePath = `carousel_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      showToast(`正在上傳照片：${file.name}…`, "info");
+
+      const { error } = await sb.storage.from("faq-images").upload(filePath, file, { cacheControl: "3600", upsert: false });
+      event.target.value = "";
+      if (error) return showToast(`照片上傳失敗：${error.message}`, "error");
+
+      const { data } = sb.storage.from("faq-images").getPublicUrl(filePath);
+      if (data?.publicUrl) {
+        carouselItems.push({ url: data.publicUrl, caption: file.name.replace(/\.[^.]+$/, "") });
+        previewCarouselIdx = carouselItems.length - 1;
+        setDirty("carousel", true);
+        renderCarouselAdmin();
+        showToast("照片已加入預覽！確認說明文字後請按「儲存輪播設定」。", "success");
+      }
+    }
+
+    function stepPreviewCarousel(dir) {
+      if (!carouselItems.length) return;
+      previewCarouselIdx = (previewCarouselIdx + dir + carouselItems.length) % carouselItems.length;
+      renderCarouselPreview();
+    }
+
+    function goPreviewCarousel(idx) {
+      previewCarouselIdx = idx;
+      renderCarouselPreview();
+    }
+
+    function renderCarouselPreview() {
+      const box = document.getElementById("previewCarouselBox");
+      if (!box) return;
+      if (!carouselItems.length) {
+        box.innerHTML = `
+          <div class="empty-preview-box">
+            <strong>前台輪播區塊目前為隱藏狀態</strong>
+            當您上傳至少 1 張照片並儲存後，首頁下方就會出現漂亮的 16:9 校園花絮輪播。
+          </div>
+        `;
+        return;
+      }
+      if (previewCarouselIdx >= carouselItems.length) previewCarouselIdx = 0;
+      const cur = carouselItems[previewCarouselIdx];
+      box.innerHTML = `
+        <div class="mock-carousel">
+          <img src="${escapeHtml(cur.url || "")}" alt="${escapeHtml(cur.caption || "校園活動照片")}">
+          ${cur.caption ? `<div class="mock-carousel-caption">${escapeHtml(cur.caption)}</div>` : ""}
+          ${carouselItems.length > 1 ? `
+            <button type="button" class="mock-carousel-btn mock-carousel-prev" onclick="stepPreviewCarousel(-1)" aria-label="上一張">‹</button>
+            <button type="button" class="mock-carousel-btn mock-carousel-next" onclick="stepPreviewCarousel(1)" aria-label="下一張">›</button>
+            <div class="mock-carousel-dots">
+              ${carouselItems.map((_, i) => `<button type="button" class="mock-carousel-dot ${i === previewCarouselIdx ? "active" : ""}" onclick="goPreviewCarousel(${i})" aria-label="第 ${i + 1} 張"></button>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+        <div class="hint-text" style="margin-top:6px;">目前預覽第 ${previewCarouselIdx + 1} / ${carouselItems.length} 張</div>
+      `;
+    }
+
+    async function saveCarousel() {
+      if (!sb) return;
+      const cleaned = carouselItems.filter((c) => c && String(c.url || "").trim() !== "");
+      const { error } = await sb.from("site_config").upsert(
+        { key: "homeCarousel", value: JSON.stringify(cleaned), updated_at: new Date().toISOString() },
+        { onConflict: "key" }
+      );
+      if (error) return showToast(`輪播儲存失敗：${error.message}`, "error");
+      carouselItems = cleaned;
+      setDirty("carousel", false);
+      renderCarouselAdmin();
+      await writeAudit("update_home_carousel", { count: cleaned.length });
+      showToast(`首頁輪播已儲存（共 ${cleaned.length} 張）！`, "success");
+    }
+
+    /* ---------------- 5. 首頁選單卡片與外部連結 ---------------- */
+    function isInternalTarget(target) {
+      return ["faq", "lost", "calendar", "sola", "line", "install"].includes(String(target || "").trim());
+    }
+
+    function renderMenuCardsAdmin() {
+      const box = document.getElementById("menuCardsAdminList");
+      if (!box) return;
+
+      box.innerHTML = menuCards.map((c, idx) => {
+        const target = String(c.target || "").trim();
+        const isInternal = isInternalTarget(target);
+        const selectVal = isInternal ? target : "__external__";
+        const isVisible = c.visible !== false;
+
+        return `
+          <div class="item-box" style="${!isVisible ? "opacity:0.72;" : ""}">
+            <div class="item-box-head">
+              <span class="item-box-label">
+                卡片 ${idx + 1}
+                <span class="pill-badge ${isVisible ? "pill-green" : "pill-gray"}">${isVisible ? "前台顯示中" : "已隱藏"}</span>
+              </span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleMenuCardVisible(${idx})">${isVisible ? "設為隱藏" : "恢復顯示"}</button>
+                <button type="button" class="btn btn-outline btn-icon" onclick="moveMenuCard(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="往前移">↑</button>
+                <button type="button" class="btn btn-outline btn-icon" onclick="moveMenuCard(${idx}, 1)" ${idx === menuCards.length - 1 ? "disabled" : ""} title="往後移">↓</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="removeMenuCard(${idx})">刪除</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="form-label">卡片標題</label>
+                <input class="form-input" type="text" placeholder="例：常見 FAQ" value="${escapeHtml(stripLeadingEmoji(c.title || ""))}" oninput="updateMenuCardField(${idx}, 'title', this.value)">
+              </div>
+              <div>
+                <label class="form-label">簡短說明（副標題）</label>
+                <input class="form-input" type="text" placeholder="例：開課、接送、英語課與安親班" value="${escapeHtml(c.desc || "")}" oninput="updateMenuCardField(${idx}, 'desc', this.value)">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="form-label">點擊後前往</label>
+                <select class="form-select" onchange="onMenuTargetSelect(${idx}, this.value)">
+                  ${INTERNAL_TARGET_OPTIONS.map((opt) => `<option value="${opt.value}" ${selectVal === opt.value ? "selected" : ""}>${opt.label}</option>`).join("")}
+                </select>
+              </div>
+              <div class="${isInternal ? "hidden" : ""}">
+                <label class="form-label">外部連結網址</label>
+                <input class="form-input" type="url" placeholder="https://..." value="${escapeHtml(isInternal ? "" : target)}" oninput="updateMenuCardField(${idx}, 'target', this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderMenuCardsPreview();
+    }
+
+    function updateMenuCardField(idx, field, val) {
+      if (!menuCards[idx]) return;
+      menuCards[idx][field] = val;
+      setDirty("menu", true);
+      renderMenuCardsPreview();
+    }
+
+    function onMenuTargetSelect(idx, val) {
+      if (!menuCards[idx]) return;
+      menuCards[idx].target = val === "__external__" ? "https://" : val;
+      setDirty("menu", true);
+      renderMenuCardsAdmin();
+    }
+
+    function addMenuCard() {
+      menuCards.push({
+        icon: "🔗",
+        iconBg: "icon-indigo",
+        title: "新外部連結",
+        desc: "點擊開啟相關資訊",
+        target: "https://",
+        visible: true
+      });
+      setDirty("menu", true);
+      renderMenuCardsAdmin();
+    }
+
+    function toggleMenuCardVisible(idx) {
+      menuCards[idx].visible = menuCards[idx].visible === false ? true : false;
+      setDirty("menu", true);
+      renderMenuCardsAdmin();
+    }
+
+    function moveMenuCard(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= menuCards.length) return;
+      const tmp = menuCards[idx];
+      menuCards[idx] = menuCards[next];
+      menuCards[next] = tmp;
+      setDirty("menu", true);
+      renderMenuCardsAdmin();
+    }
+
+    async function removeMenuCard(idx) {
+      const item = menuCards[idx];
+      const ok = await askConfirm(
+        "刪除這張首頁卡片？",
+        `確定要移除「${stripLeadingEmoji(item?.title) || "此卡片"}」嗎？若只是暫時不顯示，建議改按「設為隱藏」。`,
+        "確定刪除",
+        true
+      );
+      if (!ok) return;
+      menuCards.splice(idx, 1);
+      setDirty("menu", true);
+      renderMenuCardsAdmin();
+    }
+
+    function renderMenuCardsPreview() {
+      const navBox = document.getElementById("previewStickyNav");
+      const gridBox = document.getElementById("previewMenuGrid");
+      if (!navBox || !gridBox) return;
+
+      const visibleCards = menuCards.filter((c) => c && c.visible !== false && stripLeadingEmoji(c.title));
+      navBox.innerHTML = `<span class="mock-nav-pill active">首頁</span>` +
+        visibleCards.map((c) => `<span class="mock-nav-pill">${escapeHtml(stripLeadingEmoji(c.title))}</span>`).join("");
+
+      if (!visibleCards.length) {
+        gridBox.innerHTML = `<div class="empty-preview-box" style="grid-column:1 / -1;">目前沒有任何顯示中的首頁卡片。</div>`;
+        return;
+      }
+
+      gridBox.innerHTML = visibleCards.map((c) => {
+        const target = String(c.target || "").trim();
+        return `
+          <div class="mock-menu-card">
+            <div class="mock-menu-icon ${target === "line" ? "accent-line" : ""}">${getSectionIconSvg(target)}</div>
+            <div style="min-width:0; flex:1;">
+              <div class="mock-menu-title">${escapeHtml(stripLeadingEmoji(c.title))}</div>
+              <div class="mock-menu-desc">${escapeHtml(c.desc || "")}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function saveMenuCards() {
+      if (!sb) return;
+      const { error } = await sb.from("site_config").upsert(
+        { key: "homeMenuCards", value: JSON.stringify(menuCards), updated_at: new Date().toISOString() },
+        { onConflict: "key" }
+      );
+      if (error) return showToast(`儲存選單卡片失敗：${error.message}`, "error");
+      setDirty("menu", false);
+      await writeAudit("update_home_menu_cards", { count: menuCards.length });
+      showToast("首頁選單卡片已儲存並同步到前台！", "success");
+    }
+
+    function onLinksInput() {
+      setDirty("links", true);
+      updateLinksPreview();
+    }
+
+    function testOpenUrl(inputId) {
+      const val = document.getElementById(inputId)?.value.trim();
+      if (!val || !/^https?:\/\//i.test(val)) {
+        return showToast("請先輸入以 https:// 開頭的完整網址", "info");
+      }
+      window.open(val, "_blank", "noopener,noreferrer");
+    }
+
+    function updateLinksPreview() {
+      const box = document.getElementById("previewLinksStatus");
+      if (!box) return;
+      const lineUrl = document.getElementById("officialLineUrl").value.trim();
+      const calUrl = document.getElementById("calendarEmbedUrl").value.trim();
+      const lostUrl = document.getElementById("lostFoundEmbedUrl").value.trim();
+
+      const pill = (ok) => `<span class="pill-badge ${ok ? "pill-green" : "pill-gray"}">${ok ? "已設定" : "未設定"}</span>`;
+      box.innerHTML = `
+        <div class="item-box" style="background:var(--surface);">
+          <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">官方 LINE 連結</span>${pill(!!lineUrl)}</div>
+          <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">Google 行事曆嵌入</span>${pill(!!calUrl)}</div>
+          <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">失物招領簡報嵌入</span>${pill(!!lostUrl)}</div>
+        </div>
+        ${lostUrl && /^https?:\/\//i.test(lostUrl) ? `
+          <div class="mock-section-label">失物招領簡報即時預覽</div>
+          <div class="embed-mini-16x9"><iframe src="${escapeHtml(lostUrl)}" title="失物招領預覽" loading="lazy"></iframe></div>
+        ` : ""}
+      `;
+    }
+
+    async function saveLinksConfig() {
+      if (!sb) return;
+      const now = new Date().toISOString();
+      const rows = [
+        { key: "officialLineUrl", value: document.getElementById("officialLineUrl").value.trim(), updated_at: now },
+        { key: "calendarEmbedUrl", value: document.getElementById("calendarEmbedUrl").value.trim(), updated_at: now },
+        { key: "lostFoundEmbedUrl", value: document.getElementById("lostFoundEmbedUrl").value.trim(), updated_at: now }
+      ];
+      const { error } = await sb.from("site_config").upsert(rows, { onConflict: "key" });
+      if (error) return showToast(`連結儲存失敗：${error.message}`, "error");
+      setDirty("links", false);
+      await writeAudit("update_site_links", { keys: rows.map((r) => r.key) });
+      showToast("全站連結設定已儲存！", "success");
+    }
+
+    /* ---------------- 6. 最近修改紀錄 ---------------- */
+    function formatAuditAction(action) {
+      const map = {
+        update_banner: "更新置頂公告",
+        update_site_config: "更新全站設定",
+        update_site_links: "更新外部連結設定",
+        update_home_carousel: "更新首頁輪播照片",
+        update_home_menu_cards: "更新首頁選單卡片",
+        replace_holidays: "更新停課行事曆",
+        create_faq: "新增常見 FAQ",
+        update_faq: "修改常見 FAQ",
+        delete_faq: "刪除常見 FAQ",
+        toggle_faq: "切換 FAQ 顯示狀態",
+        reorder_faq: "調整 FAQ 順序"
+      };
+      return map[action] || action || "系統操作";
+    }
+
+    function formatAuditDetail(action, detail) {
+      if (!detail || typeof detail !== "object") return "";
+      if (detail.question) {
+        if (action === "toggle_faq") return `題目「${detail.question}」→ ${detail.is_visible ? "上架顯示" : "設為隱藏"}`;
+        if (action === "reorder_faq") return `題目「${detail.question}」${detail.direction || ""}`;
+        return `題目「${detail.question}」`;
+      }
+      if (detail.title || detail.preview) {
+        return `${detail.title || ""}${detail.preview ? `：${detail.preview}` : ""}`;
+      }
+      if (typeof detail.count === "number") {
+        return `目前共 ${detail.count} 筆`;
+      }
+      return "";
+    }
+
+    function formatLocalTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    async function loadAuditLogs(showNotify = false) {
+      if (!sb) return;
+      const box = document.getElementById("auditLogList");
+      if (!box) return;
+      box.innerHTML = `<div class="empty-preview-box">讀取修改紀錄中…</div>`;
+
+      let res = await sb.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(20);
+      if (res.error) {
+        res = await sb.from("audit_logs").select("*").order("id", { ascending: false }).limit(20);
+      }
+
+      if (res.error) {
+        box.innerHTML = `
+          <div class="empty-preview-box">
+            <strong>目前無法讀取修改紀錄</strong>
+            可能是資料庫尚未開放讀取紀錄權限，不影響其他編輯功能正常使用。
+          </div>
+        `;
+        return;
+      }
+
+      const logs = res.data || [];
+      if (!logs.length) {
+        box.innerHTML = `<div class="empty-preview-box">目前尚無任何後台修改紀錄。</div>`;
+        return;
+      }
+
+      box.innerHTML = logs.map((row) => {
+        const summary = formatAuditDetail(row.action, row.detail);
+        return `
+          <div class="audit-item">
+            <div>
+              <div class="audit-action">${escapeHtml(formatAuditAction(row.action))}</div>
+              ${summary ? `<div class="audit-detail">${escapeHtml(summary)}</div>` : ""}
+            </div>
+            <div class="audit-meta">
+              <div>${escapeHtml(row.actor_email || "管理員")}</div>
+              <div>${escapeHtml(formatLocalTime(row.created_at))}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (showNotify) showToast("已更新最新修改紀錄", "success");
+    }
+
+    /* ---------------- 初始化檢查登入狀態 ---------------- */
     (async () => {
       if (!sb) {
-        setStatus("請先在程式碼中填入 SUPABASE_ANON_KEY", true);
+        showLoginAlert("無法連接伺服器，請確認網路狀態後重新整理頁面。");
         return;
       }
       const { data } = await sb.auth.getSession();
       if (data?.session?.user) {
         currentUser = data.session.user;
         setLoggedInUI(true, currentUser.email);
-        await loadAllData();
+        await loadAllData(false);
       }
     })();
   </script>
