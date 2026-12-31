@@ -6,36 +6,45 @@
   <title>夏恩英語竹北縣府校｜新生與家長小幫手</title>
 
   <!-- PWA / 新增到手機與電腦桌面設定 -->
-  <meta name="theme-color" content="#00247D">
+  <meta name="theme-color" content="#0D2B6B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="夏恩小幫手">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="description" content="夏恩英語竹北縣府校新生與家長小幫手：常見 FAQ（含開課與接送 30 題）、失物招領、停課行事曆、SOLA APP 使用說明與官方 LINE 客服。">
+  <meta name="description" content="夏恩英語竹北縣府校新生與家長小幫手：常見 FAQ（含開課與接送 30 題）、停課行事曆、SOLA APP 使用說明與學號查詢、官方 LINE 客服。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="夏恩英語竹北縣府校｜新生與家長小幫手">
+  <meta property="og:description" content="新生開課與接送常見 FAQ、SOLA 學號線上查詢與開通教學、年度停課行事曆與官方 LINE 客服。">
 
   <!-- Inline SVG App 圖示（零外部網址） -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2300247D'/%3E%3Crect x='0' y='46' width='120' height='28' fill='%23FFFFFF'/%3E%3Crect x='46' y='0' width='28' height='120' fill='%23FFFFFF'/%3E%3Crect x='0' y='52' width='120' height='16' fill='%23CF142B'/%3E%3Crect x='52' y='0' width='16' height='120' fill='%23CF142B'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2300247D'/%3E%3Crect x='0' y='70' width='180' height='40' fill='%23FFFFFF'/%3E%3Crect x='70' y='0' width='40' height='180' fill='%23FFFFFF'/%3E%3Crect x='0' y='78' width='180' height='24' fill='%23CF142B'/%3E%3Crect x='78' y='0' width='24' height='180' fill='%23CF142B'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230D2B6B'/%3E%3Crect x='0' y='46' width='120' height='28' fill='%23FFFFFF'/%3E%3Crect x='46' y='0' width='28' height='120' fill='%23FFFFFF'/%3E%3Crect x='0' y='52' width='120' height='16' fill='%23B91C1C'/%3E%3Crect x='52' y='0' width='16' height='120' fill='%23B91C1C'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230D2B6B'/%3E%3Crect x='0' y='70' width='180' height='40' fill='%23FFFFFF'/%3E%3Crect x='70' y='0' width='40' height='180' fill='%23FFFFFF'/%3E%3Crect x='0' y='78' width='180' height='24' fill='%23B91C1C'/%3E%3Crect x='78' y='0' width='24' height='180' fill='%23B91C1C'/%3E%3C/svg%3E">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      --shane-navy: #00247D;
-      --shane-navy-dark: #001A5C;
-      --shane-red: #CF142B;
-      --shane-red-light: #FFF1F2;
-      --shane-bg: #F4F6FA;
-      --line-green: #06C755;
-      --line-green-dark: #05A847;
+      --shane-navy: #0D2B6B;
+      --shane-navy-dark: #081E4D;
+      --shane-navy-soft: #EEF2F9;
+      --shane-red: #B91C1C;
+      --shane-red-light: #FEF2F2;
+      --shane-bg: #F5F6F8;
+      --line-green: #06B84F;
+      --line-green-dark: #059B42;
       --surface: #FFFFFF;
-      --text-main: #1E293B;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 6px 16px rgba(0, 36, 125, 0.09);
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --surface-subtle: #F8FAFC;
+      --text-main: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px rgba(13, 43, 107, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
       --radius-pill: 9999px;
     }
 
@@ -53,32 +62,49 @@
       color: var(--text-main);
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
     .hidden { display: none !important; }
 
-    /* 強調標籤樣式（與後台編輯器對應） */
-    .hl-yellow { background: #FEF08A; padding: 1px 5px; border-radius: 5px; font-weight: 700; color: #713F12; }
-    .hl-red { color: var(--shane-red); font-weight: 700; }
-    .hl-navy { background: #E0E7FF; color: var(--shane-navy); padding: 1px 6px; border-radius: 5px; font-weight: 700; }
+    /* 共用極簡 SVG 圖示尺寸 */
+    .ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+    .ico-xl { width: 28px; height: 28px; }
 
-    /* 頂部固定頁首 + 橫向滑動快捷分頁選單列 */
+    /* 強調標籤樣式（與後台編輯器對應，色調收斂更耐看） */
+    .hl-yellow { background: #FEF3C7; padding: 1px 6px; border-radius: 4px; font-weight: 600; color: #92400E; }
+    .hl-red { color: var(--shane-red); font-weight: 600; }
+    .hl-navy { background: var(--shane-navy-soft); color: var(--shane-navy); padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+
+    /* 頂部固定頁首與分頁選單 */
     .site-header {
       background: var(--surface);
       position: sticky;
       top: 0;
       z-index: 50;
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
 
     .header-top {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 16px;
-      height: 58px;
+      padding: 0 18px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,7 +114,7 @@
     .brand-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: transparent;
       border: 0;
       padding: 0;
@@ -97,14 +123,14 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: var(--shane-navy);
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .brand-logo::before {
@@ -125,33 +151,47 @@
         linear-gradient(to bottom, transparent 44%, var(--shane-red) 44%, var(--shane-red) 56%, transparent 56%);
     }
 
-    .brand-title { font-weight: 900; color: var(--shane-navy); font-size: 0.98rem; line-height: 1.2; }
-    .brand-subtitle { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+    .brand-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
 
     .header-line-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       background: var(--line-green);
       color: #fff;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.82rem;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-sm);
-      transition: background 0.2s ease;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.18s ease;
       flex-shrink: 0;
     }
     .header-line-btn:hover { background: var(--line-green-dark); }
 
-    .sticky-nav-wrap { background: #F8FAFC; border-top: 1px solid #F1F5F9; }
+    /* 清爽底線分頁列 */
+    .sticky-nav-wrap {
+      background: var(--surface);
+      border-top: 1px solid #F3F4F6;
+    }
     .sticky-nav {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 8px 12px;
+      padding: 0 14px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: stretch;
+      gap: 4px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -161,267 +201,887 @@
     .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 700;
+      padding: 11px 14px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 0.16s ease, border-color 0.16s ease;
       flex-shrink: 0;
     }
-    .nav-pill:hover { border-color: #CBD5E1; background: #EFF6FF; color: var(--shane-navy); }
+    .nav-pill:hover {
+      color: var(--shane-navy);
+    }
     .nav-pill.active {
-      background: var(--shane-navy);
-      border-color: var(--shane-navy);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(0, 36, 125, 0.22);
+      color: var(--shane-navy);
+      border-bottom-color: var(--shane-navy);
     }
 
-    /* 主容器、搜尋框與動畫 */
+    /* 主容器、搜尋框與淡入動畫 */
     .main-container {
       flex: 1;
       width: 100%;
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 20px 18px 56px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .fade-in { animation: fadeIn 0.22s ease-out; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .search-box { position: relative; width: 100%; }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; pointer-events: none; }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
     .search-input {
       width: 100%;
-      padding: 12px 40px 12px 42px;
+      padding: 12px 42px 12px 44px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-main);
-      font-size: 0.94rem;
-      box-shadow: var(--shadow-sm);
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-xs);
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .search-input:focus { border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(0, 36, 125, 0.12); }
+    .search-input::placeholder { color: #9CA3AF; }
+    .search-input:focus {
+      border-color: var(--shane-navy);
+      box-shadow: 0 0 0 3px rgba(13, 43, 107, 0.09);
+    }
     .clear-search-btn {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      background: transparent; border: 0; color: #94A3B8; font-size: 1.05rem; cursor: pointer; padding: 4px 8px;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #9CA3AF;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .clear-search-btn:hover { color: var(--text-main); background: #F3F4F6; }
+
+    /* 基礎卡片與公告橫幅 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 18px; }
     }
 
-    /* 卡片與橫幅 */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
     .banner {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-left: 5px solid var(--shane-red);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--shane-red);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .banner-title { color: var(--shane-red); font-weight: 900; font-size: 0.92rem; margin-bottom: 4px; }
-    .banner-text { color: #334155; font-size: 0.9rem; margin: 0; }
+    .banner-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--shane-red);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .banner-text {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin: 0;
+    }
 
-    /* 首頁照片輪播（毛玻璃按鈕 + 膠囊圓點） */
+    /* 首頁照片輪播 */
     .carousel-wrap {
       position: relative;
       width: 100%;
       overflow: hidden;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      background: #E2E8F0;
-      box-shadow: var(--shadow-sm);
+      background: #E5E7EB;
+      box-shadow: var(--shadow-xs);
       aspect-ratio: 16 / 9;
-      max-height: 380px;
+      max-height: 360px;
     }
-    .carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.45s ease; }
+    .carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .carousel-slide { position: relative; min-width: 100%; height: 100%; }
     .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .carousel-caption {
       position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 18px 16px 34px;
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.72));
-      color: #fff; font-size: 0.9rem; font-weight: 700;
+      padding: 24px 20px 36px;
+      background: linear-gradient(transparent, rgba(17, 24, 39, 0.72));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
     .carousel-nav-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
-      width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.78);
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      color: var(--shane-navy); cursor: pointer;
+      color: var(--text-main); cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      transition: background 0.18s ease, transform 0.18s ease;
     }
-    .carousel-nav-btn:hover { background: rgba(255, 255, 255, 0.96); transform: translateY(-50%) scale(1.08); box-shadow: 0 8px 20px rgba(0, 36, 125, 0.24); }
-    .carousel-nav-btn:active { transform: translateY(-50%) scale(0.95); }
-    .carousel-nav-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .carousel-nav-btn:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
+    .carousel-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
     .carousel-prev { left: 12px; }
     .carousel-next { right: 12px; }
     @media (max-width: 640px) {
-      .carousel-nav-btn { width: 34px; height: 34px; }
-      .carousel-nav-btn svg { width: 17px; height: 17px; }
+      .carousel-nav-btn { width: 32px; height: 32px; }
       .carousel-prev { left: 8px; }
       .carousel-next { right: 8px; }
     }
     .carousel-dots {
       position: absolute; left: 0; right: 0; bottom: 12px;
-      display: flex; justify-content: center; align-items: center; gap: 7px;
+      display: flex; justify-content: center; align-items: center; gap: 6px;
       padding: 4px 10px; width: fit-content; margin: 0 auto;
-      border-radius: 999px; background: rgba(15, 23, 42, 0.28);
+      border-radius: 999px; background: rgba(17, 24, 39, 0.32);
       backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     }
     .carousel-dot {
-      width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0;
-      background: rgba(255, 255, 255, 0.55); cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
+      width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0;
+      background: rgba(255, 255, 255, 0.5); cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
     }
-    .carousel-dot:hover { background: rgba(255, 255, 255, 0.85); }
-    .carousel-dot.active { width: 24px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
+    .carousel-dot.active { width: 22px; background: #fff; }
 
-    .holiday-notice-card {
-      background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 5px solid var(--shane-navy);
-      border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 16px; line-height: 1.65;
+    /* 首頁功能導覽區塊 */
+    .home-section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 2px 0 -6px;
     }
-    .holiday-notice-title { font-weight: 900; color: var(--shane-navy); margin-bottom: 4px; font-size: 0.96rem; }
 
-    /* 首頁選單大圖示卡片 */
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (min-width: 768px) { .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 520px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (min-width: 820px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+
     .menu-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 22px 14px; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+      position: relative;
     }
-    .menu-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
-    .menu-card:active { transform: scale(0.98); }
-    .menu-icon { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; }
-    .icon-indigo { background: #EEF2FF; }
-    .icon-green { background: #ECFDF5; }
-    .icon-red { background: var(--shane-red-light); }
-    .icon-sky { background: #F0F9FF; }
-    .icon-line { background: #F0FDF4; }
-    .icon-amber { background: #FFFBEB; }
-    .menu-title { font-weight: 900; color: var(--shane-navy); font-size: 0.98rem; }
-    .menu-desc { font-size: 0.78rem; color: var(--text-muted); }
+    .menu-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .menu-card:hover .menu-icon {
+      background: var(--shane-navy);
+      color: #FFFFFF;
+    }
+    .menu-card:hover .menu-arrow {
+      color: var(--shane-navy);
+      transform: translateX(2px);
+    }
+    .menu-card:active { transform: translateY(0); }
+
+    .menu-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .menu-icon.accent-line {
+      background: #ECFDF5;
+      color: #059669;
+    }
+    .menu-card:hover .menu-icon.accent-line {
+      background: var(--line-green);
+      color: #FFFFFF;
+    }
+
+    .menu-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .menu-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .menu-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+    .menu-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .menu-arrow {
+      color: #CBD5E1;
+      transition: color 0.18s ease, transform 0.18s ease;
+      flex-shrink: 0;
+    }
 
     /* 頁面標題列與按鈕 */
-    .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #F1F5F9; margin-bottom: 16px; }
-    .section-title { margin: 0; font-size: 1.18rem; font-weight: 900; color: var(--shane-navy); }
-    .section-subtitle { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; border: 0; cursor: pointer; transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease; }
-    .btn:active { transform: scale(0.97); }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #F3F4F6;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
     .btn-navy { background: var(--shane-navy); color: #fff; }
     .btn-navy:hover { background: var(--shane-navy-dark); }
-    .btn-red { background: var(--shane-red-light); color: var(--shane-red); border: 1px solid #FECDD3; }
+    .btn-red { background: var(--shane-red-light); color: var(--shane-red); border-color: #FECACA; }
+    .btn-red:hover { background: #FEE2E2; }
     .btn-line { background: var(--line-green); color: #fff; }
     .btn-line:hover { background: var(--line-green-dark); }
-    .btn-android { background: #059669; color: #fff; }
-    .btn-ios { background: #1E293B; color: #fff; }
-    .btn-outline { background: #F8FAFC; color: var(--shane-navy); border: 1px solid var(--border); }
+    .btn-android { background: #0F766E; color: #fff; }
+    .btn-android:hover { background: #115E59; }
+    .btn-ios { background: #1F2937; color: #fff; }
+    .btn-ios:hover { background: #111827; }
+    .btn-outline { background: var(--surface); color: var(--text-main); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-subtle); border-color: var(--shane-navy); color: var(--shane-navy); }
 
     /* 圖片預留框 */
     .image-slot-wrap { margin: 12px 0 6px; }
-    .image-slot-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .image-placeholder-box { border: 2px dashed #94A3B8; background: #F8FAFC; border-radius: 12px; padding: 20px 16px; text-align: center; color: #475569; font-size: 0.86rem; line-height: 1.6; }
-    .image-placeholder-box strong { color: var(--shane-navy); display: block; margin-bottom: 4px; }
-    .image-placeholder-box code { background: #E2E8F0; padding: 2px 6px; border-radius: 6px; font-size: 0.82rem; color: var(--shane-red); font-weight: 700; }
+    .image-slot-img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    .image-placeholder-box {
+      border: 1.5px dashed #CBD5E1;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .image-placeholder-box strong { color: var(--text-main); display: block; margin-bottom: 4px; font-weight: 600; }
+    .image-placeholder-box code { background: #E5E7EB; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; color: var(--shane-navy); font-weight: 600; }
 
     /* FAQ 分類篩選標籤 */
     .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .cat-pill { padding: 6px 13px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+    .cat-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
     .cat-pill:hover { border-color: var(--shane-navy); color: var(--shane-navy); }
     .cat-pill.active { background: var(--shane-navy); border-color: var(--shane-navy); color: #fff; }
 
     /* 響應式 iframe 與預留框 */
-    .embed-box-16x9 { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border); background: #F8FAFC; }
+    .embed-box-16x9 { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-subtle); }
     .embed-box-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .embed-box-cal { width: 100%; min-height: 360px; border-radius: var(--radius-md); border: 1px solid var(--border); background: #F8FAFC; overflow: hidden; }
+    .embed-box-cal { width: 100%; min-height: 360px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-subtle); overflow: hidden; }
     .embed-box-cal iframe { width: 100%; height: 540px; border: 0; display: block; }
-    .empty-embed-notice { padding: 40px 20px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 220px; }
+    .empty-embed-notice { padding: 40px 20px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 220px; }
     .embed-box-16x9 .empty-embed-notice { position: absolute; inset: 0; min-height: 0; }
-    .empty-embed-notice strong { color: var(--shane-navy); }
+    .empty-embed-notice strong { color: var(--text-main); font-weight: 600; }
+    .empty-embed-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #EEF2F9; color: var(--shane-navy);
+      display: flex; align-items: center; justify-content: center;
+    }
 
-    /* 日曆切換與日期列 */
-    .mode-switch { display: inline-flex; background: #F1F5F9; padding: 4px; border-radius: 12px; gap: 4px; }
-    .mode-btn { padding: 6px 12px; border-radius: 8px; border: 0; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text-muted); background: transparent; }
-    .mode-btn.active { background: #fff; color: var(--shane-navy); box-shadow: var(--shadow-sm); }
-    .date-bar { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-md); padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.88rem; font-weight: 700; color: var(--shane-navy); margin-bottom: 14px; }
-    .pill-badge { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; background: rgba(0, 36, 125, 0.08); color: var(--shane-navy); }
-    .pill-red { background: var(--shane-red-light); color: var(--shane-red); border: 1px solid #FECDD3; }
+    /* 行事曆專區 */
+    .holiday-notice-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--shane-navy);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .holiday-notice-title {
+      font-weight: 700;
+      color: var(--shane-navy);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-switch { display: inline-flex; background: #F3F4F6; padding: 3px; border-radius: var(--radius-sm); gap: 3px; }
+    .mode-btn { padding: 6px 12px; border-radius: 6px; border: 0; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted); background: transparent; transition: all 0.15s ease; }
+    .mode-btn.active { background: #fff; color: var(--shane-navy); box-shadow: var(--shadow-xs); }
+
+    .date-bar {
+      background: var(--shane-navy-soft);
+      border: 1px solid #DBE4F3;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--shane-navy);
+      margin-bottom: 14px;
+    }
+    .date-bar-left { display: inline-flex; align-items: center; gap: 7px; }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+    }
+    .pill-red { background: var(--shane-red-light); color: var(--shane-red); border: 1px solid #FECACA; }
+    .pill-neutral { background: #F3F4F6; color: var(--text-secondary); }
 
     /* 手風琴 FAQ */
-    .faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .accordion-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-    .accordion-trigger { width: 100%; padding: 16px 18px; background: transparent; border: 0; text-align: left; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .accordion-trigger:hover { background: #F8FAFC; }
-    .accordion-q { font-weight: 700; color: var(--shane-navy); font-size: 0.96rem; margin-top: 5px; }
-    .accordion-arrow { color: #94A3B8; font-size: 0.9rem; transition: transform 0.25s ease; flex-shrink: 0; margin-top: 4px; }
-    .accordion-item.active .accordion-arrow { transform: rotate(180deg); }
-    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .accordion-item.active { border-color: #CBD5E1; }
+    .accordion-trigger {
+      width: 100%;
+      padding: 16px 18px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-subtle); }
+    .accordion-q { font-weight: 600; color: var(--text-main); font-size: 0.95rem; margin-top: 6px; line-height: 1.45; }
+    .accordion-arrow {
+      color: #9CA3AF;
+      transition: transform 0.22s ease, color 0.16s ease;
+      flex-shrink: 0;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+    }
+    .accordion-item.active .accordion-arrow { transform: rotate(180deg); color: var(--shane-navy); }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.32s ease; }
     .accordion-item.active .accordion-content { max-height: 2800px; }
-    .accordion-body { padding: 14px 18px 16px; border-top: 1px solid #F1F5F9; font-size: 0.92rem; color: #334155; line-height: 1.72; }
+    .accordion-body { padding: 14px 18px 18px; border-top: 1px solid #F3F4F6; font-size: 0.91rem; color: var(--text-secondary); line-height: 1.75; }
     .accordion-body ul { margin: 6px 0 0; padding-left: 18px; }
-    .accordion-body li { margin-bottom: 4px; }
+    .accordion-body li { margin-bottom: 5px; }
 
     /* 2027 國定假日表格 */
     .table-wrap { overflow-x: auto; }
-    .holiday-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; display: none; }
+    .holiday-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; display: none; }
     @media (min-width: 640px) { .holiday-table { display: table; } .holiday-mobile-list { display: none; } }
-    .holiday-table th, .holiday-table td { padding: 12px 14px; border-bottom: 1px solid #F1F5F9; text-align: left; }
-    .holiday-table th { background: #F8FAFC; color: var(--shane-navy); font-weight: 800; }
-    .holiday-mobile-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .holiday-table th, .holiday-table td { padding: 12px 14px; border-bottom: 1px solid #F3F4F6; text-align: left; }
+    .holiday-table th { background: var(--surface-subtle); color: var(--text-secondary); font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+    .holiday-mobile-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
 
     /* 網格與 SOLA 專區 */
     .grid-2, .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-    .sola-hero { background: linear-gradient(135deg, var(--shane-navy), var(--shane-navy-dark)); color: #fff; border-radius: var(--radius-lg); padding: 24px 20px; box-shadow: var(--shadow-md); }
-    .sola-hero h2 { margin: 8px 0 6px; font-size: 1.38rem; font-weight: 900; }
-    .sola-hero p { margin: 0; color: #DBEAFE; font-size: 0.92rem; }
-    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); }
-    .feature-title { font-weight: 900; color: var(--shane-navy); margin-bottom: 4px; font-size: 0.95rem; }
-    .feature-text { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
-    .step-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; }
-    .step-title { font-weight: 900; color: var(--shane-navy); margin-bottom: 8px; font-size: 0.95rem; }
+
+    .sola-hero {
+      background: linear-gradient(135deg, var(--shane-navy) 0%, var(--shane-navy-dark) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sola-hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #E0E7FF;
+    }
+    .sola-hero h2 { margin: 10px 0 6px; font-size: 1.32rem; font-weight: 700; letter-spacing: 0.01em; }
+    .sola-hero p { margin: 0; color: #CBD5E1; font-size: 0.9rem; max-width: 640px; }
+    .sola-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-hero-white {
+      background: #FFFFFF;
+      color: var(--shane-navy);
+      font-weight: 700;
+      padding: 10px 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .btn-hero-white:hover { background: #F1F5F9; }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+      padding: 10px 16px;
+    }
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .step-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--shane-navy);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-inline-link:hover { text-decoration: underline; }
+
+    /* 學號查詢專屬彈窗與數位登入小卡 */
+    .lookup-modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+    }
+    .lookup-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #F3F4F6;
+      margin-bottom: 16px;
+    }
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:hover { background: var(--surface-subtle); color: var(--text-main); }
+
+    .lookup-privacy-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cred-card {
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+    }
+    .cred-card-head {
+      background: var(--shane-navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cred-card-student { font-weight: 700; font-size: 0.96rem; }
+    .cred-card-class {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .cred-card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .cred-label { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 2px; }
+    .cred-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--shane-navy);
+      letter-spacing: 0.03em;
+    }
+    .cred-password-value { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+    .cred-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feature-check {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--shane-navy-soft); color: var(--shane-navy);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .feature-title { font-weight: 700; color: var(--text-main); margin-bottom: 3px; font-size: 0.93rem; }
+    .feature-text { margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; }
+
+    .step-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--shane-navy);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .step-title { font-weight: 700; color: var(--text-main); font-size: 0.94rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 
     /* 查詢表單 */
-    .lookup-card { border: 2px solid rgba(0, 36, 125, 0.16); }
-    .form-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--shane-navy); margin-bottom: 6px; }
-    .form-input { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: #F8FAFC; font-size: 0.92rem; outline: none; }
-    .form-input:focus { background: #fff; border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(0, 36, 125, 0.12); }
-    .lookup-result { margin-top: 14px; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 0.9rem; }
-    .lookup-result.info { background: #EFF6FF; border-color: #BFDBFE; color: var(--shane-navy); }
-    .lookup-result.error { background: var(--shane-red-light); border-color: #FECDD3; color: var(--shane-red); }
+    .lookup-card { border: 1px solid #CBD5E1; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.91rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .form-input:focus { border-color: var(--shane-navy); box-shadow: 0 0 0 3px rgba(13, 43, 107, 0.09); }
+    .lookup-result { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.89rem; }
+    .lookup-result.info { background: var(--shane-navy-soft); border-color: #CBD5E1; color: var(--shane-navy); }
+    .lookup-result.error { background: var(--shane-red-light); border-color: #FECACA; color: var(--shane-red); }
     .lookup-result.success { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
     .result-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
     @media (min-width: 640px) { .result-grid { grid-template-columns: repeat(2, 1fr); } }
-    .result-item { background: #fff; border: 1px solid #D1FAE5; border-radius: 10px; padding: 10px 12px; color: var(--text-main); }
+    .result-item { background: #fff; border: 1px solid #D1FAE5; border-radius: 8px; padding: 10px 12px; color: var(--text-main); }
     .result-account-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* 頁尾與友善提示視窗 */
-    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 16px; margin-top: auto; }
-    .footer-inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--text-muted); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #fff; border-radius: 22px; max-width: 380px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22); }
-    .modal-title { font-size: 1.08rem; font-weight: 900; color: var(--shane-navy); margin-bottom: 8px; }
-    .modal-desc { font-size: 0.9rem; color: #475569; margin: 0 0 18px; line-height: 1.6; }
+    /* LINE 與安裝卡片細節 */
+    .line-hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      color: var(--line-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .install-device-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--shane-navy);
+      font-size: 0.91rem;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* 載入平滑過渡（消除同步閃跳） */
+    .sync-target { transition: opacity 0.24s ease; }
+    body.is-syncing .sync-target { opacity: 0; pointer-events: none; }
+
+    /* 搜尋高亮、返回按鈕與相關快捷入口 */
+    mark.search-hl {
+      background: #FEF08A;
+      color: #111827;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .faq-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .faq-top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-quick-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .quick-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #CBD5E1;
+      background: var(--shane-navy-soft);
+      color: var(--shane-navy);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .quick-jump-btn:hover { background: var(--shane-navy); color: #fff; border-color: var(--shane-navy); }
+
+    /* 行事曆無內嵌時的精簡提示框 */
+    .embed-box-cal.is-empty { min-height: auto; }
+    .cal-empty-compact {
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .cal-empty-compact strong { color: var(--text-main); display: block; margin-bottom: 2px; font-size: 0.92rem; }
+
+    /* LINE 跳出瀏覽器前置提示卡片 */
+    .line-browser-tip {
+      background: var(--shane-navy-soft);
+      border: 1px solid #DBE4F3;
+      border-left: 4px solid var(--shane-navy);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .line-browser-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--shane-navy);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .line-browser-tip ul {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .line-browser-tip li { margin-bottom: 4px; }
+    .copy-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .copy-url-feedback {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #047857;
+    }
+
+    /* FAQ 破圖優雅替代提示 */
+    .img-fallback-note {
+      margin: 10px 0 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed #CBD5E1;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* LINE 休假留言溫馨提醒 */
+    .line-holiday-note {
+      max-width: 520px;
+      margin: 22px auto 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .line-holiday-note strong {
+      color: var(--shane-navy);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* 頁尾與提示視窗 */
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 18px; margin-top: auto; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(17, 24, 39, 0.48); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { background: #fff; border-radius: var(--radius-lg); max-width: 380px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18); }
+    .modal-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+    .modal-desc { font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 18px; line-height: 1.6; }
   </style>
 </head>
-<body>
+<body class="is-syncing">
 
   <header class="site-header">
     <div class="header-top">
@@ -434,38 +1094,115 @@
       </button>
 
       <a class="header-line-btn" data-href="officialLineUrl" href="#">
-        <span>💬</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>官方 LINE</span>
       </a>
     </div>
 
     <div class="sticky-nav-wrap">
-      <nav class="sticky-nav" aria-label="快捷分頁選單">
-        <button type="button" class="nav-pill" data-nav="home" onclick="navigateTo('home')">🏠 首頁</button>
-        <button type="button" class="nav-pill" data-nav="faq" onclick="navigateTo('faq')">❓ 常見FAQ</button>
-        <button type="button" class="nav-pill" data-nav="lost" onclick="navigateTo('lost')">🎒 失物招領</button>
-        <button type="button" class="nav-pill" data-nav="calendar" onclick="navigateTo('calendar')">📅 停課行事曆</button>
-        <button type="button" class="nav-pill" data-nav="sola" onclick="navigateTo('sola')">📱 SOLA說明</button>
-        <button type="button" class="nav-pill" data-nav="line" onclick="navigateTo('line')">💬 官方LINE</button>
-        <button type="button" class="nav-pill" data-nav="install" onclick="navigateTo('install')">📲 桌面教學</button>
+      <nav class="sticky-nav sync-target" aria-label="快捷分頁選單">
+        <button type="button" class="nav-pill" data-nav="home" onclick="navigateTo('home')">首頁</button>
+        <button type="button" class="nav-pill" data-nav="faq" onclick="navigateTo('faq')">常見 FAQ</button>
+        <button type="button" class="nav-pill" data-nav="calendar" onclick="navigateTo('calendar')">停課行事曆</button>
+        <button type="button" class="nav-pill" data-nav="sola" onclick="navigateTo('sola')">SOLA 說明與查學號</button>
+        <button type="button" class="nav-pill" data-nav="line" onclick="navigateTo('line')">官方 LINE</button>
+        <button type="button" class="nav-pill" data-nav="install" onclick="navigateTo('install')">加入桌面</button>
       </nav>
     </div>
   </header>
 
   <main class="main-container">
     <div class="search-box">
-      <span class="search-icon" aria-hidden="true">🔎</span>
+      <span class="search-icon" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
       <input type="text" id="globalSearch" class="search-input"
-             placeholder="快速搜尋 30 題 FAQ（例如：橘色背心、雨衣、集合點、紅色書包櫃、點心、月考、退費...）">
-      <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" onclick="clearSearch()" aria-label="清除搜尋">✕</button>
+             placeholder="搜尋常見問題（例如：橘色背心、雨衣、集合點、紅色書包櫃、點心、月考、退費）">
+      <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" onclick="clearSearch()" aria-label="清除搜尋">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
 
     <!-- 檢視 1：首頁 -->
-    <section id="view-home" class="fade-in" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="view-home" class="fade-in sync-target" style="display:flex; flex-direction:column; gap:18px;">
       <div class="banner">
-        <div class="banner-title" data-config="bannerTitle">📌 最新置頂提醒</div>
+        <div class="banner-header">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-config="bannerTitle">最新置頂提醒</span>
+        </div>
         <p class="banner-text" data-config="bannerText">2026 初級新班 8/31 開課；小一新生接送規定依各國小公告另行通知。</p>
       </div>
+
+      <div class="home-section-label">常用服務導覽</div>
+
+      <div class="menu-grid" id="homeMenuGrid">
+        <button type="button" class="menu-card" onclick="navigateTo('faq')">
+          <div class="menu-icon">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <span class="menu-title">常見 FAQ</span>
+              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="menu-desc">開課、接送、英語課與安親班 30 題</div>
+          </div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigateTo('sola')">
+          <div class="menu-icon">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <span class="menu-title">SOLA 說明與查學號</span>
+              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="menu-desc">線上查詢學生學號、下載與開通步驟</div>
+          </div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigateTo('calendar')">
+          <div class="menu-icon">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <span class="menu-title">停課行事曆</span>
+              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="menu-desc">放假順延原則與 2027 連假總覽</div>
+          </div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigateTo('line')">
+          <div class="menu-icon accent-line">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <span class="menu-title">官方 LINE 客服</span>
+              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="menu-desc">請假、接送異動與聯絡行政老師</div>
+          </div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="navigateTo('install')">
+          <div class="menu-icon">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <span class="menu-title">加入桌面教學</span>
+              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="menu-desc">新增手機或電腦捷徑，隨時一鍵開啟</div>
+          </div>
+        </button>
+      </div>
+
+      <div id="homeCarouselLabel" class="home-section-label hidden">校園花絮</div>
 
       <div id="homeCarousel" class="carousel-wrap hidden" aria-label="校園照片輪播">
         <div id="carouselTrack" class="carousel-track"></div>
@@ -477,72 +1214,30 @@
         </button>
         <div id="carouselDots" class="carousel-dots"></div>
       </div>
-
-      <div class="menu-grid" id="homeMenuGrid">
-        <button type="button" class="menu-card" onclick="navigateTo('faq')">
-          <div class="menu-icon icon-indigo">❓</div>
-          <div>
-            <div class="menu-title">常見 FAQ</div>
-            <div class="menu-desc">含開課與接送（5大類・30題）</div>
-          </div>
-        </button>
-
-        <button type="button" class="menu-card" onclick="navigateTo('lost')">
-          <div class="menu-icon icon-green">🎒</div>
-          <div>
-            <div class="menu-title">失物招領</div>
-            <div class="menu-desc">滑動簡報看圖認領</div>
-          </div>
-        </button>
-
-        <button type="button" class="menu-card" onclick="navigateTo('calendar')">
-          <div class="menu-icon icon-red">📅</div>
-          <div>
-            <div class="menu-title">停課行事曆</div>
-            <div class="menu-desc">放假順延說明與 2027 連假</div>
-          </div>
-        </button>
-
-        <button type="button" class="menu-card" onclick="navigateTo('sola')">
-          <div class="menu-icon icon-sky">📱</div>
-          <div>
-            <div class="menu-title">SOLA APP 說明</div>
-            <div class="menu-desc">開通教學與學號查詢</div>
-          </div>
-        </button>
-
-        <button type="button" class="menu-card" onclick="navigateTo('line')">
-          <div class="menu-icon icon-line">💬</div>
-          <div>
-            <div class="menu-title">官方 LINE 客服</div>
-            <div class="menu-desc">請假、音檔、聯絡老師</div>
-          </div>
-        </button>
-
-        <button type="button" class="menu-card" onclick="navigateTo('install')">
-          <div class="menu-icon icon-amber">📲</div>
-          <div>
-            <div class="menu-title">加入桌面教學</div>
-            <div class="menu-desc">新增手機／電腦桌面捷徑</div>
-          </div>
-        </button>
-      </div>
     </section>
 
     <!-- 檢視 2：常見 FAQ -->
     <section id="view-faq" class="hidden fade-in">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
-        <h2 id="faqHeading" class="section-title">❓ 常見 FAQ（5 大分類・共 30 題）</h2>
-        <span id="faqCountBadge" class="pill-badge">共 30 題</span>
+      <div class="faq-top-bar">
+        <div class="faq-top-left">
+          <h2 id="faqHeading" class="section-title">常見問題 FAQ</h2>
+          <span id="faqCountBadge" class="pill-badge">共 30 題</span>
+        </div>
+        <button type="button" id="searchReturnBtn" class="btn btn-outline hidden" style="padding:6px 12px; font-size:0.82rem;" onclick="clearSearch()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>結束搜尋並返回</span>
+        </button>
       </div>
 
+      <div id="searchQuickJumps" class="search-quick-jumps hidden"></div>
+
       <div id="faqCategoryTabs" class="category-tabs">
-        <button type="button" class="cat-pill active" data-cat="全部" onclick="setFaqCategory('全部')">全部（30題）</button>
-        <button type="button" class="cat-pill" data-cat="開課與接送" onclick="setFaqCategory('開課與接送')">🚌 開課與接送（7）</button>
-        <button type="button" class="cat-pill" data-cat="上課用品" onclick="setFaqCategory('上課用品')">🎒 上課用品（4）</button>
-        <button type="button" class="cat-pill" data-cat="英語課相關" onclick="setFaqCategory('英語課相關')">📘 英語課相關（8）</button>
-        <button type="button" class="cat-pill" data-cat="安親班相關" onclick="setFaqCategory('安親班相關')">🏫 安親班相關（9）</button>
-        <button type="button" class="cat-pill" data-cat="收費相關" onclick="setFaqCategory('收費相關')">💳 收費相關（2）</button>
+        <button type="button" class="cat-pill active" data-cat="全部" onclick="setFaqCategory('全部')">全部（30）</button>
+        <button type="button" class="cat-pill" data-cat="開課與接送" onclick="setFaqCategory('開課與接送')">開課與接送（7）</button>
+        <button type="button" class="cat-pill" data-cat="上課用品" onclick="setFaqCategory('上課用品')">上課用品（4）</button>
+        <button type="button" class="cat-pill" data-cat="英語課相關" onclick="setFaqCategory('英語課相關')">英語課相關（8）</button>
+        <button type="button" class="cat-pill" data-cat="安親班相關" onclick="setFaqCategory('安親班相關')">安親班相關（9）</button>
+        <button type="button" class="cat-pill" data-cat="收費相關" onclick="setFaqCategory('收費相關')">收費相關（2）</button>
       </div>
 
       <div id="faqList" class="faq-list"></div>
@@ -553,18 +1248,23 @@
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">🎒 失物招領專區（看圖認領）</h2>
-            <p class="section-subtitle">滑動簡報翻頁查看照片；若有找到孩子物品，請至櫃台或透過官方 LINE 認領。</p>
+            <h2 class="section-title">失物招領專區</h2>
+            <p class="section-subtitle">滑動簡報查看照片；若發現孩子遺失的物品，請至櫃台或透過官方 LINE 認領。</p>
           </div>
-          <a class="btn btn-line" data-href="officialLineUrl" href="#">💬 官方 LINE 認領</a>
+          <a class="btn btn-line" data-href="officialLineUrl" href="#">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>官方 LINE 認領</span>
+          </a>
         </div>
 
         <div class="embed-box-16x9">
           <iframe id="lostSlideIframe" title="失物招領簡報" allowfullscreen="true" loading="lazy" class="hidden"></iframe>
           <div id="lostSlideEmpty" class="empty-embed-notice">
-            <div style="font-size:2rem;">🖼️</div>
-            <strong>請於後台填入失物招領 Google 簡報網址</strong>
-            <div style="font-size:0.82rem;">欄位名稱：<code>lostFoundEmbedUrl</code></div>
+            <div class="empty-embed-icon">
+              <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <strong>失物招領照片整理中</strong>
+            <div style="font-size:0.84rem; max-width:400px;">目前尚無待認領清單或正在更新照片；若孩子有遺失物品，歡迎透過官方 LINE 或於接送時向櫃台詢問。</div>
           </div>
         </div>
       </div>
@@ -575,43 +1275,46 @@
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">📅 停課行事曆</h2>
-            <p class="section-subtitle">自動偵測今日日期顯示當月課務，並提供月曆／清單檢視切換。</p>
+            <h2 class="section-title">停課行事曆</h2>
+            <p class="section-subtitle">提供放假順延說明與年度連假總覽，方便提前規劃家庭行程。</p>
           </div>
-          <div class="mode-switch">
+          <div id="calModeSwitch" class="mode-switch hidden">
             <button type="button" id="calModeMonth" class="mode-btn active" onclick="switchCalendarMode('MONTH')">月曆檢視</button>
             <button type="button" id="calModeAgenda" class="mode-btn" onclick="switchCalendarMode('AGENDA')">清單議程</button>
           </div>
         </div>
 
         <div class="holiday-notice-card">
-          <div class="holiday-notice-title">📅 放假與課程順延說明</div>
-          <p style="margin:0; font-size:0.93rem; color:#1F2937;">
-            本校放假日期皆依照<strong>行政院人事行政總處</strong>公告辦理。遇國定假日或放假當日之課程皆會<strong>自動順延</strong>，不會影響孩子的學習進度與應上堂數，請家長放心！
+          <div class="holiday-notice-title">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>放假與課程順延說明</span>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+            本校放假日期皆依照<strong>行政院人事行政總處</strong>公告辦理。遇國定假日或放假當日之課程皆會<strong>自動順延</strong>，不會影響孩子的學習進度與應上堂數，請家長放心。
           </p>
         </div>
 
         <div class="date-bar">
-          <span id="todayDateDisplay">📅 載入今日日期中…</span>
-          <span class="pill-badge">自動顯示當月</span>
+          <span class="date-bar-left">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="todayDateDisplay">載入今日日期中…</span>
+          </span>
+          <span id="calDateBadge" class="pill-badge hidden" style="background:#FFFFFF;">自動顯示當月</span>
         </div>
 
-        <div class="embed-box-cal" style="margin-bottom:16px;">
+        <div id="calEmbedWrap" class="embed-box-cal hidden" style="margin-bottom:16px;">
           <iframe id="googleCalendarIframe" title="停課行事曆" loading="lazy" class="hidden"></iframe>
-          <div id="calendarEmpty" class="empty-embed-notice" style="min-height:340px;">
-            <div style="font-size:2rem;">📅</div>
-            <strong>請於後台填入停課行事曆 Google 日曆網址</strong>
-            <div style="font-size:0.82rem;">欄位名稱：<code>calendarEmbedUrl</code></div>
-          </div>
         </div>
 
-        <div class="accordion-item">
+        <div id="holidayAccordion" class="accordion-item active">
           <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
             <div>
-              <span class="pill-badge pill-red">點擊展開</span>
-              <div class="accordion-q">📋 2027 年國定假日與連假總覽表</div>
+              <span class="pill-badge pill-red">年度總覽</span>
+              <div class="accordion-q">2027 年國定假日與連假總覽表</div>
             </div>
-            <span class="accordion-arrow">▼</span>
+            <span class="accordion-arrow">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </button>
           <div class="accordion-content">
             <div class="accordion-body">
@@ -621,7 +1324,7 @@
                     <tr>
                       <th>假期名稱</th>
                       <th>放假日期（含週末）</th>
-                      <th>天數</th>
+                      <th>狀態／天數</th>
                       <th>備註</th>
                     </tr>
                   </thead>
@@ -636,110 +1339,141 @@
     </section>
 
     <!-- 檢視 5：SOLA APP 使用說明 -->
-    <section id="view-sola" class="hidden fade-in" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="view-sola" class="hidden fade-in" style="display:flex; flex-direction:column; gap:18px;">
       <div class="sola-hero">
-        <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#fff;">📱 數位學習工具</span>
-        <h2>SOLA－夏恩雲端學院 App</h2>
-        <p>專為夏恩孩子量身打造，整合課本、讀本音檔與口說作業，課後隨時隨地高效學習。</p>
+        <span class="sola-hero-tag">數位學習平台</span>
+        <h2>SOLA 夏恩雲端學院 App</h2>
+        <p>專為夏恩學員打造，整合課本、讀本音檔與口說作業，讓孩子課後隨時高效預習與複習。</p>
+        <div class="sola-hero-actions">
+          <button type="button" class="btn btn-hero-white" onclick="openSolaLookupModal()">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>查詢孩子的學號</span>
+          </button>
+          <button type="button" class="btn btn-hero-ghost" onclick="goToSolaSteps()">
+            <span>下載與開通步驟</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="solaStepsCard" class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h3 class="section-title" style="font-size:1.05rem;">下載與開通四步驟</h3>
+            <p class="section-subtitle">初次使用請先透過 MyET 開通課程，日後統一由 SOLA APP 登入即可。</p>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.82rem;" onclick="openSolaLookupModal()">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>查詢學號</span>
+          </button>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">01</span>
+            <span class="step-title">先下載 MyET APP 開通課程</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-android" data-href="myetAndroidUrl" href="#">Android 下載 MyET</a>
+            <a class="btn btn-ios" data-href="myetIosUrl" href="#">iPhone 下載 MyET</a>
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+            「<strong>選擇伺服器</strong>」&gt;「<strong>台灣各機關專屬伺服器</strong>」選擇「<strong style="color:var(--shane-red);">夏恩英語</strong>」。接著使用學號與家長電話登入，刮開隨同 STEP 教材發下之授權卡，輸入序號開通本期所有教材課程。
+          </p>
+          <button type="button" class="step-inline-link" onclick="openSolaLookupModal()">忘記孩子的學號？點此快速查詢 →</button>
+        </div>
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">02</span>
+            <span class="step-title">再下載 SOLA App</span>
+          </div>
+          <div class="btn-row" style="margin-bottom:0;">
+            <a class="btn btn-android" data-href="solaAndroidUrl" href="#">Android 下載 SOLA</a>
+            <a class="btn btn-ios" data-href="solaIosUrl" href="#">iPhone 下載 SOLA</a>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header" style="margin-bottom:6px;">
+            <span class="step-num">03</span>
+            <span class="step-title">登入 SOLA</span>
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">帳號為「學號」，密碼為「家長電話」。</p>
+          <button type="button" class="step-inline-link" onclick="openSolaLookupModal()">查詢登入學號 →</button>
+        </div>
+        <div class="step-card" style="background:var(--shane-navy-soft); border-color:#DBE4F3; margin-bottom:0;">
+          <div class="step-header" style="margin-bottom:0;">
+            <span class="step-num">04</span>
+            <span class="step-title" style="color:var(--shane-navy);">日後僅需由 SOLA APP 單一入口即可使用所有功能</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size:1.05rem; margin-bottom:14px;">教學影片與專屬客服</h3>
+        <div class="grid-3">
+          <a class="btn btn-red" data-href="solaIntroVideoUrl" href="#">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>1 分鐘介紹 SOLA</span>
+          </a>
+          <a class="btn btn-outline" data-href="solaGuideVideoUrl" href="#">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>2 分鐘操作教學</span>
+          </a>
+          <a class="btn btn-line" data-href="solaLineUrl" href="#">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>SOLA LINE 客服</span>
+          </a>
+        </div>
       </div>
 
       <div class="grid-2">
         <div class="feature-card">
-          <div class="feature-title">✅ 有效率的學習系統</div>
-          <p class="feature-text">整合課本、讀本教材音檔與電子書，讓孩子隨時預習、複習，學習不中斷。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-title">✅ 強化聽說表達力</div>
-          <p class="feature-text">STEP 系列搭配 ShaneMyET 口說練習，提升發音準確度與口語流暢度。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-title">✅ 養成自主學習習慣</div>
-          <p class="feature-text">每日練習與趣味挑戰，培養孩子持續學習的動力。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-title">✅ 全面素養提升</div>
-          <p class="feature-text">透過素養閱讀拓展字彙與理解力，培養跨領域思考力。</p>
-        </div>
-      </div>
-
-      <div class="card lookup-card">
-        <div class="section-header" style="margin-bottom:14px;">
+          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div>
-            <h3 class="section-title" style="font-size:1.08rem;">🔑 查詢孩子的 SOLA / MyET 學號</h3>
-            <p class="section-subtitle">帳號為「學號」，密碼為「家長電話」。請輸入學生姓名與家長電話進行驗證。</p>
-          </div>
-          <span class="pill-badge">隱私驗證查詢</span>
-        </div>
-
-        <form onsubmit="handleSolaLookup(event)">
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label for="lookupName" class="form-label">學生姓名</label>
-              <input type="text" id="lookupName" class="form-input" placeholder="例如：王小明" required>
-            </div>
-            <div>
-              <label for="lookupPhone" class="form-label">家長電話（完整號碼，如 0912345678）</label>
-              <input type="tel" id="lookupPhone" class="form-input" placeholder="例如：0912345678" required>
-            </div>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <button type="submit" id="lookupSubmitBtn" class="btn btn-navy">🔍 立即查詢</button>
-            <span style="font-size:0.78rem; color:var(--text-muted);">本查詢僅核對單筆資料，不會留存紀錄於本機瀏覽器。</span>
-          </div>
-        </form>
-
-        <div id="lookupResult" class="lookup-result hidden"></div>
-      </div>
-
-      <div class="card">
-        <h3 class="section-title" style="font-size:1.08rem; margin-bottom:14px;">🚀 四步驟下載與開通教學</h3>
-        <div class="step-card">
-          <div class="step-title">1️⃣ 先下載 MyET APP 開通課程</div>
-          <div class="btn-row">
-            <a class="btn btn-android" data-href="myetAndroidUrl" href="#">🤖 Android 下載 MyET</a>
-            <a class="btn btn-ios" data-href="myetIosUrl" href="#">🍎 iPhone 下載 MyET</a>
-          </div>
-          <p style="margin:0; font-size:0.86rem; color:#334155;">
-            「<strong>選擇伺服器</strong>」&gt;「<strong>台灣各機關專屬伺服器</strong>」選擇「<strong style="color:var(--shane-red);">夏恩英語</strong>」。接著使用學號與家長電話登入，刮開授權卡輸入序號開通課程。
-          </p>
-        </div>
-        <div class="step-card">
-          <div class="step-title">2️⃣ 再下載 SOLA App</div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-android" data-href="solaAndroidUrl" href="#">🤖 Android 下載 SOLA</a>
-            <a class="btn btn-ios" data-href="solaIosUrl" href="#">🍎 iPhone 下載 SOLA</a>
+            <div class="feature-title">有效率的學習系統</div>
+            <p class="feature-text">整合課本、讀本教材音檔與電子書，隨時預習複習，學習不中斷。</p>
           </div>
         </div>
-        <div class="step-card">
-          <div class="step-title" style="margin-bottom:4px;">3️⃣ 登入 SOLA</div>
-          <p style="margin:0; font-size:0.86rem; color:#334155;">帳號為「學號」，密碼為「家長電話」。</p>
+        <div class="feature-card">
+          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="feature-title">強化聽說表達力</div>
+            <p class="feature-text">STEP 系列搭配 ShaneMyET 口說練習，提升發音準確度與口語流暢度。</p>
+          </div>
         </div>
-        <div class="step-card" style="background:#FFFBEB; border-color:#FDE68A; margin-bottom:0;">
-          <div class="step-title" style="margin-bottom:0;">4️⃣ 日後僅由 SOLA APP 入口即可使用所有功能</div>
+        <div class="feature-card">
+          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="feature-title">養成自主學習習慣</div>
+            <p class="feature-text">每日練習與進度追蹤，協助孩子建立穩定持續的課後學習節奏。</p>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h3 class="section-title" style="font-size:1.08rem; margin-bottom:14px;">🎬 教學影片與專屬客服</h3>
-        <div class="grid-3">
-          <a class="btn btn-red" data-href="solaIntroVideoUrl" href="#">📌 1分鐘介紹 SOLA APP</a>
-          <a class="btn btn-outline" data-href="solaGuideVideoUrl" href="#">📌 2分鐘操作教學影片</a>
-          <a class="btn btn-line" data-href="solaLineUrl" href="#">📌 SOLA APP Line 客服</a>
+        <div class="feature-card">
+          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="feature-title">全面素養提升</div>
+            <p class="feature-text">透過素養閱讀拓展字彙量與理解力，培養跨領域英語思考能力。</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 檢視 6：官方 LINE 客服 -->
     <section id="view-line" class="hidden fade-in">
-      <div class="card" style="text-align:center; padding:32px 20px;">
-        <div style="font-size:3rem; margin-bottom:10px;">💬</div>
+      <div class="card" style="text-align:center; padding:36px 24px;">
+        <div class="line-hero-icon">
+          <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
         <h2 class="section-title" style="margin-bottom:8px;">夏恩竹北縣府校｜官方 LINE 客服</h2>
-        <p style="color:var(--text-muted); max-width:520px; margin:0 auto 20px; font-size:0.93rem;">
-          如需<strong>臨時請假、接送變動通知、失物認領、補課安排</strong>或詢問任何課務問題，歡迎點擊下方按鈕透過官方 LINE 與行政老師聯繫。
+        <p style="color:var(--text-muted); max-width:520px; margin:0 auto 22px; font-size:0.92rem;">
+          如需<strong>臨時請假、接送變動通知、補課安排</strong>或詢問任何課務問題，請透過官方 LINE 與行政老師聯繫。
         </p>
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-          <a class="btn btn-line" style="padding:12px 24px; font-size:0.96rem;" data-href="officialLineUrl" href="#">💬 前往官方 LINE 客服</a>
-          <a class="btn btn-outline" style="padding:12px 20px; font-size:0.92rem;" data-href="solaLineUrl" href="#">📱 SOLA APP 專屬客服</a>
+          <a class="btn btn-line" style="padding:11px 22px; font-size:0.93rem;" data-href="officialLineUrl" href="#">前往官方 LINE 客服</a>
+          <a class="btn btn-outline" style="padding:11px 20px; font-size:0.9rem;" data-href="solaLineUrl" href="#">SOLA APP 專屬客服</a>
+        </div>
+        <div class="line-holiday-note">
+          <strong>休假或非上班時間怎麼聯繫？</strong>
+          若是請假或接送異動，請直接於官方 LINE 留言「孩子姓名、班級、日期與事由」，老師將於上班日開門後優先處理並回覆確認；若是查詢 SOLA 學號或放假規定，可先使用本網頁即時查詢。
         </div>
       </div>
     </section>
@@ -749,33 +1483,61 @@
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">📲 如何新增到手機／電腦桌面？</h2>
-            <p class="section-subtitle">將本頁加入桌面捷徑後，家長就能像專屬 App 一樣一鍵秒開查詢！</p>
+            <h2 class="section-title">新增至手機或電腦桌面</h2>
+            <p class="section-subtitle">建立桌面捷徑後，即可像專屬 App 一樣隨時一鍵開啟查詢。</p>
           </div>
         </div>
+
+        <div class="line-browser-tip">
+          <div class="line-browser-tip-title">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>從 LINE 點開本頁？請先切換至 Safari 或 Chrome</span>
+          </div>
+          <ul>
+            <li>LINE 內建瀏覽器無法直接新增桌面捷徑，請先點選畫面<strong>右下角（或右上角）的「分享／⋮」圖示</strong>，選擇<strong>「以預設瀏覽器開啟」</strong>（iPhone 為 Safari，Android 為 Chrome）。</li>
+            <li>若找不到切換按鈕，可直接點下方按鈕複製網址，再貼到 Safari 或 Chrome 網址列開啟。</li>
+          </ul>
+          <div class="copy-url-row">
+            <button type="button" class="btn btn-navy" style="padding:8px 14px; font-size:0.84rem;" onclick="copyCurrentUrl()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>一鍵複製本頁網址</span>
+            </button>
+            <span id="copyUrlFeedback" class="copy-url-feedback hidden"></span>
+          </div>
+        </div>
+
         <div class="grid-3">
           <div class="step-card" style="margin-bottom:0;">
-            <div class="step-title">🍎 iPhone（Safari）</div>
-            <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155;">
+            <div class="install-device-head">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>iPhone（Safari）</span>
+            </div>
+            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
               <li>使用 <strong>Safari 瀏覽器</strong> 打開本網頁。</li>
-              <li>點底部中間的 <strong>「分享」圖示</strong>。</li>
-              <li>選擇 <strong>「加入主畫面」</strong>，按新增即可完成！</li>
+              <li>點選底部中間的 <strong>「分享」圖示</strong>。</li>
+              <li>選擇 <strong>「加入主畫面」</strong>，按下新增即可完成。</li>
             </ol>
           </div>
           <div class="step-card" style="margin-bottom:0;">
-            <div class="step-title">🤖 Android（Chrome）</div>
-            <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155;">
+            <div class="install-device-head">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Android（Chrome）</span>
+            </div>
+            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
               <li>使用 <strong>Chrome 瀏覽器</strong> 打開本網頁。</li>
-              <li>點右上角的 <strong>「⋮」選單圖示</strong>。</li>
-              <li>選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong>！</li>
+              <li>點選右上角的 <strong>「⋮」選單圖示</strong>。</li>
+              <li>選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong>。</li>
             </ol>
           </div>
           <div class="step-card" style="margin-bottom:0;">
-            <div class="step-title">💻 電腦（Chrome / Edge）</div>
-            <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155;">
-              <li>用 Chrome 或 Edge 打開本網頁。</li>
-              <li>點右上角 <strong>「⋮」→「儲存並分享」→「建立捷徑」</strong>。</li>
-              <li>勾選「在視窗中開啟」按建立即可！</li>
+            <div class="install-device-head">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>電腦（Chrome / Edge）</span>
+            </div>
+            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
+              <li><strong>Chrome：</strong>點右上角「⋮」→「儲存並分享」→「建立捷徑」。</li>
+              <li><strong>Edge：</strong>點右上角「⋯」→「應用程式」→「將此網站安裝為應用程式」。</li>
+              <li>確認建立後，桌面即會出現專屬捷徑。</li>
             </ol>
           </div>
         </div>
@@ -786,83 +1548,141 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>© 2026–2027 <strong style="color:var(--shane-navy);" data-config="schoolName">夏恩英語竹北縣府校</strong>｜新生與家長隨身小幫手</div>
-      <div>建議加入手機桌面，查詢最方便</div>
+      <div>建議新增至手機桌面，方便隨時查閱</div>
     </div>
   </footer>
 
-  <div id="noticeModal" class="modal-backdrop hidden">
+  <div id="noticeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeNoticeModal()">
     <div class="modal-card fade-in">
       <div class="modal-title" id="modalTitle">提示</div>
-      <p class="modal-desc" id="modalDesc">尚未設定連結。</p>
+      <p class="modal-desc" id="modalDesc">此項連結目前正在更新維護中。</p>
       <button type="button" class="btn btn-navy" style="width:100%;" onclick="closeNoticeModal()">我知道了</button>
+    </div>
+  </div>
+
+  <!-- SOLA / MyET 學生學號專屬查詢視窗（方案 A） -->
+  <div id="solaLookupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="solaModalTitle" onclick="if(event.target===this) closeSolaLookupModal()">
+    <div class="lookup-modal-card fade-in">
+      <div class="lookup-modal-head">
+        <div>
+          <div class="modal-title" id="solaModalTitle" style="margin-bottom:3px;">查詢 SOLA / MyET 學生學號</div>
+          <div style="font-size:0.83rem; color:var(--text-muted);">輸入學生姓名與校內留存的家長電話即可核對</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeSolaLookupModal()" aria-label="關閉查詢視窗">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="solaLookupForm" onsubmit="handleSolaLookup(event)">
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:14px;">
+          <div>
+            <label for="lookupName" class="form-label">學生姓名</label>
+            <input type="text" id="lookupName" class="form-input" placeholder="例如：王小明" autocomplete="off" required>
+          </div>
+          <div>
+            <label for="lookupPhone" class="form-label">家長電話（完整號碼，如 0912345678）</label>
+            <input type="tel" id="lookupPhone" class="form-input" inputmode="tel" placeholder="例如：0912345678" autocomplete="off" required>
+          </div>
+        </div>
+
+        <button type="submit" id="lookupSubmitBtn" class="btn btn-navy" style="width:100%; padding:11px 16px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>查詢學號</span>
+        </button>
+
+        <div class="lookup-privacy-note">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>僅單筆精準核對姓名與電話，系統不會在您的裝置留存紀錄。</span>
+        </div>
+      </form>
+
+      <div id="lookupResult" class="hidden" style="margin-top:16px;"></div>
     </div>
   </div>
 
   <script>
     const SITE_CONFIG = {
       schoolName: "夏恩英語竹北縣府校",
-      bannerTitle: "📌 最新置頂提醒",
+      bannerTitle: "最新置頂提醒",
       bannerText: "2026 初級新班 8/31 開課；小一新生接送規定依各國小公告另行通知。",
       homeMenuCards: "",
-      homeCarousel: JSON.stringify([
-        { url: "https://placehold.co/1200x675/00247D/FFFFFF?text=Shane+English+Activity+1", caption: "2026 新生歡迎活動花絮（示範照片 1）" },
-        { url: "https://placehold.co/1200x675/CF142B/FFFFFF?text=Shane+English+Activity+2", caption: "外師互動英語課實景（示範照片 2）" },
-        { url: "https://placehold.co/1200x675/06C755/FFFFFF?text=Shane+English+Activity+3", caption: "課後安親與點心時光（示範照片 3）" }
-      ]),
+      homeCarousel: "",
       officialLineUrl: "#",
-      solaLineUrl: "#",
+      solaLineUrl: "https://lin.ee/tu79FhL",
       solaLookupApiUrl: "",
       lostAndFoundSlideUrl: "",
       calendarBaseUrl: "",
       pickupMapImageUrl: "",
       scheduleImageUrl: "",
-      myetAndroidUrl: "#",
-      myetIosUrl: "#",
-      solaAndroidUrl: "#",
-      solaIosUrl: "#",
-      solaIntroVideoUrl: "#",
-      solaGuideVideoUrl: "#"
+      myetAndroidUrl: "https://play.google.com/store/apps/details?id=com.llabs.myet2&pcampaignid=web_share",
+      myetIosUrl: "https://apps.apple.com/tw/app/myet-my-english-tutor/id777547370",
+      solaAndroidUrl: "https://play.google.com/store/apps/details?id=tw.com.shane.sola&pcampaignid=web_share",
+      solaIosUrl: "https://apps.apple.com/tw/app/sola-%E5%A4%8F%E6%81%A9%E9%9B%B2%E7%AB%AF%E5%AD%B8%E9%99%A2/id6742176932",
+      solaIntroVideoUrl: "https://youtu.be/M2ObIC2SsDw?si=TvZzehE5CeoxUU5G",
+      solaGuideVideoUrl: "https://youtube.com/shorts/ITV-Ath1Ic8?si=JOmlEe3H8btZTgEj"
     };
+
+    /* 去除後台資料開頭可能夾帶的裝飾性 Emoji，維持整體成熟俐落風格 */
+    function stripLeadingEmoji(text) {
+      return String(text || "")
+        .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\s]+/gu, "")
+        .trim();
+    }
+
+    /* 依頁面目標對應極簡單色 SVG 圖示 */
+    function getSectionIconSvg(target) {
+      const icons = {
+        faq: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        lost: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        calendar: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        sola: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+        lookup: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        line: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        install: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        external: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+      };
+      return icons[target] || icons.external;
+    }
 
     function renderImageSlot(configKey, altText, titleText) {
       const url = (SITE_CONFIG[configKey] || "").trim();
       if (url) {
         return `<div class="image-slot-wrap"><img src="${escapeHtml(url)}" alt="${escapeHtml(altText)}" class="image-slot-img" loading="lazy"></div>`;
       }
-      return `<div class="image-slot-wrap"><div class="image-placeholder-box"><strong>🖼️ ${titleText}</strong>請於 <code>SITE_CONFIG.${configKey}</code> 填入圖片網址或檔名即可自動顯示</div></div>`;
+      return `<p style="margin:6px 0 0; font-size:0.85rem; color:var(--text-muted);">（詳細圖表請以開學通知單、聯絡簿或官方 LINE 公告為準）</p>`;
     }
 
     const FAQ_DATA = [
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "英語課/安親班什麼時候開課？夏恩哪一天開始會去國小接我的孩子？", a: "<ul><li>安親班：自國小開學日當天開始接送。</li><li>2026初級新班: ESL 班 / 兒童英語班：8/31 開課，有登記路隊/交通車者，當日起即開始接送。</li><li>其他級別英語課插班生：有登記路隊/交通車者，依上課時間，開課當日起即開始接送。</li></ul>" },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "孩子要去哪裡等夏恩老師？", a: () => `<ul><li>夏恩各校常態集合點如下表。</li></ul>${renderImageSlot("pickupMapImageUrl", "各校常態集合點對照表", "各校常態集合點圖片預留區")}<ul><li>各國小針對小一新生在開學前幾天的接送另有規定，我們將依各校公告規定後另行發出通知。</li><li>若一時找不到老師，請勿驚慌，務必在集合地點等候，不要自行離開。</li></ul>` },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "孩子如何辨識夏恩老師？", a: "老師會穿著印有英國旗圖案的背心(<span class='hl-red'>竹仁國小為橘色背心</span>)，並攜帶英國旗封面的點名簿。" },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "孩子請假沒去國小上課，要通知夏恩嗎？", a: "請務必通知我們，否則老師和同學會一直等候。" },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "接到孩子後會通知家長嗎？", a: "<ul><li>接送時間老師忙著找學生、集合、整隊，無法逐一通知。</li><li>若名單上有登記卻沒接到孩子，我們一定會聯繫家長。</li></ul>" },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "下雨天的注意事項？", a: "<ul><li>請視天候狀況為孩子準備雨具，夏恩備用傘有限，也無法要求有雨具的孩子與沒有雨具的孩子共享。</li><li>新竹風大，低年級學生力氣小，撐傘容易開花且遮蔽視線造成行進間危險。<span class='hl-red'>光明及博愛走路隊的低年級學生請使用雨衣代替雨傘。</span></li></ul>" },
-      { category: "🚌 開課與接送", catKey: "開課與接送", q: "今天臨時有事，我可以請親友去夏恩接小孩嗎？", a: "若非平常來接送孩子的親友，請務必事先通知我們，以確保孩子安全交接。" },
-      { category: "🎒 上課用品", catKey: "上課用品", q: "第一天需要準備什麼？", a: "書寫用具、水壺、口罩。請在孩子書包常備數個口罩以備不時之需。" },
-      { category: "🎒 上課用品", catKey: "上課用品", q: "課本要每天帶回家嗎？", a: "<ul><li>ESL 班與安親班學生整包英語袋可留在夏恩，只要帶<span class='hl-yellow'>聯絡簿</span>回家給家長簽名。</li><li>或每天早上家長可將英語袋投入夏恩門口<span class='hl-red'>紅色書包櫃</span>，以減輕孩子攜帶的重量。</li></ul>" },
-      { category: "🎒 上課用品", catKey: "上課用品", q: "孩子東西常常不見怎麼辦？", a: "請為孩子個人物品貼上姓名貼或標記姓名，遺失時可至失物招領區尋找。" },
-      { category: "🎒 上課用品", catKey: "上課用品", q: "孩子東西沒帶回家，好像忘在夏恩？", a: "<ul><li>為養成孩子自我負責的態度，若孩子沒帶到物品希望能讓他承擔自然後果。</li><li>若家長/老師總是幫忙尋找善後，孩子很難改善忘東忘西的狀況。</li><li>讓孩子稍稍體會沒有該物品的不便，隔天自行來校尋找。</li><li>若當天欲返校尋找，希望能帶孩子自己來找。</li></ul>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "我如何知道孩子的英語學習狀況？", a: "<ul><li>外師及助教每次上課都會在聯絡簿紀錄孩子的上課狀況，請您協助每日簽名藉此了解孩子當天上課情形。</li><li>助教會與您定期訪談，向您報告孩子的學習狀況。</li><li>每期最後一堂課為家長觀摩日，您可進班觀摩孩子上課狀況。</li></ul>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "在家要怎麼幫助孩子練習？", a: "<ul><li>聯絡簿前幾頁有在家練習的建議方法，請您抽空閱讀。</li><li>請協助孩子每次課後使用 SOLA APP 練習口說。</li><li>SOLA APP 使用說明會隨帳密另行通知。</li></ul>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "有英語作業嗎？", a: "<ul><li>每次上課皆會派發作業，ESL班學員由助教統一帶著孩子一起完成。</li><li>非ESL班學員請於下次上課前自行完成作業，若在家寫作業有困難可以來校詢問助教。</li></ul>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "哪裡可以聽教材音檔？", a: "<p style=\"margin:0 0 10px;\">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p><a class=\"btn btn-line\" style=\"padding:8px 14px; font-size:0.84rem;\" data-href=\"officialLineUrl\" href=\"#\">💬 加入官方 LINE「夏恩英語竹北縣府校」</a>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "孩子什麼時候開始背單字？", a: "從第二級開始，每次上課會考約 5-6 個單字。" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "英語課有事或生病請假怎麼辦？", a: "我們會聯絡家長，另行安排助教補課。" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "遇到颱風天或其他原因停英語課會補課嗎？", a: "<ul><li>遇颱風天停課，採取課程暫停而非補課的方式，該期往後順延才結束。</li><li>如遇外師生病找不到代課老師時，亦採如上方式辦理。</li></ul>" },
-      { category: "📘 英語課相關", catKey: "英語課相關", q: "寒暑假有上課嗎？如果要出國或回阿嬤家怎麼辦?", a: "<p style=\"margin:0 0 8px;\">寒暑假照常上課。夏恩英語總公司規定：連續請假三堂(6小時)以上且於該期期初提出申請可退費，臨時請假無法退費。</p><p style=\"margin:0 0 6px;\"><strong>本校彈性做法如下：</strong>每學期末調查寒暑假連續請假三堂(6小時)以上需求：</p><ul><li><strong>⭕️ 選擇退費：</strong>依實際缺課堂數折抵下一期學費；若下一期不續上則改採補課。退費期間請家長協助補進度與完成作業。</li><li><strong>⭕️ 選擇補課：</strong>安排助教補課。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "孩子在夏恩的作息？", a: () => `<p style="margin:0;">低年級孩子從國小回來後，會先短暫午休再去上英語課，英語課後進安親班寫作業；除週二國小上全天班，放學後直接進安親班寫作業。</p>${renderImageSlot("scheduleImageUrl", "孩子在夏恩的作息示意圖", "孩子在夏恩的作息示意圖預留區")}` },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "孩子點心吃不完怎麼辦？", a: "為避免浪費，老師會請孩子把沒吃完的點心帶回家。" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "點心可以挑口味嗎？", a: "<ul><li>安親班每日附點心，因為是團體訂餐，無法依個人口味客製。</li><li>每月點心菜單不會重複，請鼓勵孩子嘗試不同食物。</li><li>點心會避免海鮮堅果類食品，如有特殊過敏原須避開請告知我們。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "孩子作業幾點會完成？幾點能接？", a: "<ul><li>每位孩子的作業量與書寫速度不同。</li><li>家長可觀察幾週後再決定接送時間，或用 LINE 詢問作業進度以估算來接的時間。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "孩子作業還沒寫完，但我沒辦法等候怎麼辦？", a: "<ul><li>請先用 LINE 通知我們要直接接孩子回家。</li><li>若作業未完成，老師會在聯絡簿註記未完成的作業，請家長協助督促完成。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "如何知道孩子當天作業完成情況？", a: "<ul><li>安親老師會在聯絡簿上註記「已完成 / 未完成 / 未帶作業」等狀況。</li><li>請家長每日簽名確認。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "測驗卷如何安排？", a: "<ul><li>有訂購測驗卷的學生，老師會排每週進度給孩子；週五尚未完成則週末帶回，週一再帶回給老師批改。</li><li>評量與自修進度需由家長自行安排與批改。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "國小月考前會幫孩子複習嗎？", a: "<ul><li>月考前我們會安排複習課。</li><li>複習課自由參加，請留意我們發出的參加調查訊息自由報名。</li></ul>" },
-      { category: "🏫 安親班相關", catKey: "安親班相關", q: "孩子什麼時候吃點心？", a: "點心時間安排在英語課後，約下午 4 點左右。" },
-      { category: "💳 收費相關", catKey: "收費相關", q: "什麼時候繳學費？", a: "<ul><li><strong>英語課：</strong>每一期（約三個月）收費一次，第一次於開課日貼聯絡簿發下，其餘於期末貼聯絡簿發下。</li><li><strong>安親班：</strong>一個學期（不含寒暑假）收費一次，於每學期初貼在聯絡簿發下。</li><li>請收到收費單再來繳費。</li></ul>" },
-      { category: "💳 收費相關", catKey: "收費相關", q: "請問有什麼收費方式？", a: "請至櫃台以<span class='hl-navy'>現金繳費</span>。" }
+      { category: "開課與接送", catKey: "開課與接送", q: "英語課/安親班什麼時候開課？夏恩哪一天開始會去國小接我的孩子？", a: "<ul><li>安親班：自國小開學日當天開始接送。</li><li>2026初級新班：ESL 班 / 兒童英語班 8/31 開課，有登記路隊/交通車者，當日起即開始接送。</li><li>其他級別英語課插班生：有登記路隊/交通車者，依上課時間，開課當日起即開始接送。</li></ul>" },
+      { category: "開課與接送", catKey: "開課與接送", q: "孩子要去哪裡等夏恩老師？", a: () => `<ul><li>夏恩各校常態集合點如下表。</li></ul>${renderImageSlot("pickupMapImageUrl", "各校常態集合點對照表", "各校常態集合點圖片預留區")}<ul><li>各國小針對小一新生在開學前幾天的接送另有規定，我們將依各校公告規定後另行發出通知。</li><li>若一時找不到老師，請勿驚慌，務必在集合地點等候，不要自行離開。</li></ul>` },
+      { category: "開課與接送", catKey: "開課與接送", q: "孩子如何辨識夏恩老師？", a: "老師會穿著印有英國旗圖案的背心（<span class='hl-red'>竹仁國小為橘色背心</span>），並攜帶英國旗封面的點名簿。" },
+      { category: "開課與接送", catKey: "開課與接送", q: "孩子請假沒去國小上課，要通知夏恩嗎？", a: "請務必通知我們，否則老師和同學會一直等候。" },
+      { category: "開課與接送", catKey: "開課與接送", q: "接到孩子後會通知家長嗎？", a: "<ul><li>接送時間老師忙著找學生、集合、整隊，無法逐一通知。</li><li>若名單上有登記卻沒接到孩子，我們一定會聯繫家長。</li></ul>" },
+      { category: "開課與接送", catKey: "開課與接送", q: "下雨天的注意事項？", a: "<ul><li>請視天候狀況為孩子準備雨具，夏恩備用傘有限，也無法要求有雨具的孩子與沒有雨具的孩子共享。</li><li>新竹風大，低年級學生力氣小，撐傘容易開花且遮蔽視線造成行進間危險。<span class='hl-red'>光明及博愛走路隊的低年級學生請使用雨衣代替雨傘。</span></li></ul>" },
+      { category: "開課與接送", catKey: "開課與接送", q: "今天臨時有事，我可以請親友去夏恩接小孩嗎？", a: "若非平常來接送孩子的親友，請務必事先通知我們，以確保孩子安全交接。" },
+      { category: "上課用品", catKey: "上課用品", q: "第一天需要準備什麼？", a: "書寫用具、水壺、口罩。請在孩子書包常備數個口罩以備不時之需。" },
+      { category: "上課用品", catKey: "上課用品", q: "課本要每天帶回家嗎？", a: "<ul><li>ESL 班與安親班學生整包英語袋可留在夏恩，只要帶<span class='hl-yellow'>聯絡簿</span>回家給家長簽名。</li><li>或每天早上家長可將英語袋投入夏恩門口<span class='hl-red'>紅色書包櫃</span>，以減輕孩子攜帶的重量。</li></ul>" },
+      { category: "上課用品", catKey: "上課用品", q: "孩子東西常常不見怎麼辦？", a: "請為孩子個人物品貼上姓名貼或標記姓名，遺失時可至失物招領區尋找。" },
+      { category: "上課用品", catKey: "上課用品", q: "孩子東西沒帶回家，好像忘在夏恩？", a: "<ul><li>為養成孩子自我負責的態度，若孩子沒帶到物品希望能讓他承擔自然後果。</li><li>若家長/老師總是幫忙尋找善後，孩子很難改善忘東忘西的狀況。</li><li>讓孩子稍稍體會沒有該物品的不便，隔天自行來校尋找。</li><li>若當天欲返校尋找，希望能帶孩子自己來找。</li></ul>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "我如何知道孩子的英語學習狀況？", a: "<ul><li>外師及助教每次上課都會在聯絡簿紀錄孩子的上課狀況，請您協助每日簽名藉此了解孩子當天上課情形。</li><li>助教會與您定期訪談，向您報告孩子的學習狀況。</li><li>每期最後一堂課為家長觀摩日，您可進班觀摩孩子上課狀況。</li></ul>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "在家要怎麼幫助孩子練習？", a: "<ul><li>聯絡簿前幾頁有在家練習的建議方法，請您抽空閱讀。</li><li>請協助孩子每次課後使用 SOLA APP 練習口說。</li><li>SOLA APP 使用說明會隨帳密另行通知。</li></ul>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "有英語作業嗎？", a: "<ul><li>每次上課皆會派發作業，ESL班學員由助教統一帶著孩子一起完成。</li><li>非ESL班學員請於下次上課前自行完成作業，若在家寫作業有困難可以來校詢問助教。</li></ul>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "哪裡可以聽教材音檔？", a: "<p style=\"margin:0 0 10px;\">請加官方 LINE「夏恩英語竹北縣府校」，從功能選單點「SOLA APP」→「我的課程」或「夏恩專屬」找到教材封面即可聆聽。</p><a class=\"btn btn-line\" style=\"padding:7px 14px; font-size:0.84rem;\" data-href=\"officialLineUrl\" href=\"#\">加入官方 LINE「夏恩英語竹北縣府校」</a>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "孩子什麼時候開始背單字？", a: "從第二級開始，每次上課會考約 5-6 個單字。" },
+      { category: "英語課相關", catKey: "英語課相關", q: "英語課有事或生病請假怎麼辦？", a: "我們會聯絡家長，另行安排助教補課。" },
+      { category: "英語課相關", catKey: "英語課相關", q: "遇到颱風天或其他原因停英語課會補課嗎？", a: "<ul><li>遇颱風天停課，採取課程暫停而非補課的方式，該期往後順延才結束。</li><li>如遇外師生病找不到代課老師時，亦採如上方式辦理。</li></ul>" },
+      { category: "英語課相關", catKey: "英語課相關", q: "寒暑假有上課嗎？如果要出國或回阿嬤家怎麼辦？", a: "<p style=\"margin:0 0 8px;\">寒暑假照常上課。夏恩英語總公司規定：連續請假三堂（6 小時）以上且於該期期初提出申請可退費，臨時請假無法退費。</p><p style=\"margin:0 0 6px;\"><strong>本校彈性做法如下：</strong>每學期末調查寒暑假連續請假三堂（6 小時）以上需求：</p><ul><li><strong>選擇退費：</strong>依實際缺課堂數折抵下一期學費；若下一期不續上則改採補課。退費期間請家長協助補進度與完成作業。</li><li><strong>選擇補課：</strong>安排助教補課。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "孩子在夏恩的作息？", a: () => `<p style="margin:0;">低年級孩子從國小回來後，會先短暫午休再去上英語課，英語課後進安親班寫作業；除週二國小上全天班，放學後直接進安親班寫作業。</p>${renderImageSlot("scheduleImageUrl", "孩子在夏恩的作息示意圖", "孩子在夏恩的作息示意圖預留區")}` },
+      { category: "安親班相關", catKey: "安親班相關", q: "孩子點心吃不完怎麼辦？", a: "為避免浪費，老師會請孩子把沒吃完的點心帶回家。" },
+      { category: "安親班相關", catKey: "安親班相關", q: "點心可以挑口味嗎？", a: "<ul><li>安親班每日附點心，因為是團體訂餐，無法依個人口味客製。</li><li>每月點心菜單不會重複，請鼓勵孩子嘗試不同食物。</li><li>點心會避免海鮮堅果類食品，如有特殊過敏原須避開請告知我們。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "孩子作業幾點會完成？幾點能接？", a: "<ul><li>每位孩子的作業量與書寫速度不同。</li><li>家長可觀察幾週後再決定接送時間，或用 LINE 詢問作業進度以估算來接的時間。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "孩子作業還沒寫完，但我沒辦法等候怎麼辦？", a: "<ul><li>請先用 LINE 通知我們要直接接孩子回家。</li><li>若作業未完成，老師會在聯絡簿註記未完成的作業，請家長協助督促完成。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "如何知道孩子當天作業完成情況？", a: "<ul><li>安親老師會在聯絡簿上註記「已完成 / 未完成 / 未帶作業」等狀況。</li><li>請家長每日簽名確認。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "測驗卷如何安排？", a: "<ul><li>有訂購測驗卷的學生，老師會排每週進度給孩子；週五尚未完成則週末帶回，週一再帶回給老師批改。</li><li>評量與自修進度需由家長自行安排與批改。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "國小月考前會幫孩子複習嗎？", a: "<ul><li>月考前我們會安排複習課。</li><li>複習課自由參加，請留意我們發出的參加調查訊息自由報名。</li></ul>" },
+      { category: "安親班相關", catKey: "安親班相關", q: "孩子什麼時候吃點心？", a: "點心時間安排在英語課後，約下午 4 點左右。" },
+      { category: "收費相關", catKey: "收費相關", q: "什麼時候繳學費？", a: "<ul><li><strong>英語課：</strong>每一期（約三個月）收費一次，第一次於開課日貼聯絡簿發下，其餘於期末貼聯絡簿發下。</li><li><strong>安親班：</strong>一個學期（不含寒暑假）收費一次，於每學期初貼在聯絡簿發下。</li><li>請收到收費單再來繳費。</li></ul>" },
+      { category: "收費相關", catKey: "收費相關", q: "請問有什麼收費方式？", a: "請至櫃台以<span class='hl-navy'>現金繳費</span>。" }
     ];
 
     const HOLIDAYS_2027 = [
@@ -892,10 +1712,24 @@
       return typeof item.a === "function" ? item.a() : item.a;
     }
 
+    /* 對家長友善的未設定連結提示文案 */
+    function getFriendlyLinkMessage(key) {
+      const labels = {
+        officialLineUrl: "官方 LINE 客服連結目前正在更新維護中，如需聯繫請直接洽詢夏恩英語竹北縣府校櫃台，造成不便敬請見諒。",
+        solaLineUrl: "SOLA 專屬客服連結目前正在更新維護中，如需協助請先洽詢校內行政老師。",
+        myetAndroidUrl: "MyET（Android）下載連結正在更新中，您可直接至 Google Play 搜尋「MyET」下載安裝。",
+        myetIosUrl: "MyET（iPhone）下載連結正在更新中，您可直接至 App Store 搜尋「MyET」下載安裝。",
+        solaAndroidUrl: "SOLA（Android）下載連結正在更新中，您可直接至 Google Play 搜尋「SOLA」下載安裝。",
+        solaIosUrl: "SOLA（iPhone）下載連結正在更新中，您可直接至 App Store 搜尋「SOLA」下載安裝。",
+        solaIntroVideoUrl: "SOLA 介紹影片連結目前正在更新中，歡迎稍後再查看或洽詢櫃台老師。",
+        solaGuideVideoUrl: "SOLA 操作教學影片連結目前正在更新中，歡迎稍後再查看或洽詢櫃台老師。"
+      };
+      return labels[key] || "此項連結目前正在更新維護中，如需協助請直接洽詢校內行政老師。";
+    }
+
+    /* 修正重複綁定問題：即使 Supabase 稍後載入正式網址也能正常覆寫連結 */
     function bindDataHrefLinks(root = document) {
       root.querySelectorAll("[data-href]").forEach((el) => {
-        if (el.dataset.bound === "1") return;
-        el.dataset.bound = "1";
         const key = el.getAttribute("data-href");
         const url = (SITE_CONFIG[key] || "").trim();
         if (url && url !== "#") {
@@ -904,9 +1738,17 @@
           el.setAttribute("rel", "noopener noreferrer");
         } else {
           el.setAttribute("href", "#");
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+        }
+        if (el.dataset.bound !== "1") {
+          el.dataset.bound = "1";
           el.addEventListener("click", (e) => {
-            e.preventDefault();
-            openNoticeModal("尚未設定連結", `請於後台設定「${key}」正式網址後即可啟用。`);
+            const currentHref = el.getAttribute("href");
+            if (!currentHref || currentHref === "#") {
+              e.preventDefault();
+              openNoticeModal("連結更新中", getFriendlyLinkMessage(key));
+            }
           });
         }
       });
@@ -915,7 +1757,9 @@
     function applySiteConfig() {
       document.querySelectorAll("[data-config]").forEach((el) => {
         const key = el.getAttribute("data-config");
-        if (SITE_CONFIG[key]) el.textContent = SITE_CONFIG[key];
+        if (SITE_CONFIG[key]) {
+          el.textContent = key === "bannerTitle" ? stripLeadingEmoji(SITE_CONFIG[key]) || "最新置頂提醒" : SITE_CONFIG[key];
+        }
       });
       bindDataHrefLinks(document);
 
@@ -939,7 +1783,91 @@
       document.getElementById("noticeModal").classList.add("hidden");
     }
 
-    function navigateTo(view) {
+    let pendingOpenLookupModal = false;
+
+    function updateUrlHash(hashName) {
+      try {
+        const clean = String(hashName || "").replace(/^#/, "").trim();
+        const nextUrl = clean && clean !== "home"
+          ? `${window.location.pathname}${window.location.search}#${clean}`
+          : `${window.location.pathname}${window.location.search}`;
+        if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
+          history.replaceState(null, "", nextUrl);
+        }
+      } catch (e) { /* 略過不支援 history API 的環境 */ }
+    }
+
+    function applyRouteFromUrl(triggerModalNow = false) {
+      const params = new URLSearchParams(window.location.search);
+      const rawHash = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+      const rawTab = (params.get("tab") || "").trim().toLowerCase();
+      const route = rawHash || rawTab;
+      const qParam = (params.get("q") || "").trim();
+      const catParam = (params.get("cat") || "").trim();
+
+      const validViews = ["home", "faq", "lost", "calendar", "sola", "line", "install"];
+
+      if (qParam) {
+        searchKeyword = qParam;
+        const input = document.getElementById("globalSearch");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        if (input) input.value = qParam;
+        if (clearBtn) clearBtn.classList.remove("hidden");
+      }
+
+      if (catParam) {
+        currentFaqCategory = catParam;
+      }
+
+      if (route === "lookup" || route === "sola-lookup") {
+        currentView = "sola";
+        pendingOpenLookupModal = true;
+        if (triggerModalNow) {
+          renderView();
+          openSolaLookupModal();
+          pendingOpenLookupModal = false;
+        }
+        return;
+      }
+
+      if (triggerModalNow) {
+        document.getElementById("solaLookupModal")?.classList.add("hidden");
+      }
+
+      if (route === "lost" && !(SITE_CONFIG.lostAndFoundSlideUrl || "").trim()) {
+        currentView = "home";
+        return;
+      }
+
+      if (validViews.includes(route)) {
+        currentView = route;
+      } else if (route === "" && !qParam) {
+        currentView = "home";
+      }
+    }
+
+    function navigateTo(view, options = {}) {
+      const shouldUpdateHash = options.updateHash !== false;
+      const shouldScroll = options.scroll !== false;
+
+      if (view === "lookup" || view === "sola-lookup") {
+        currentView = "sola";
+        if (searchKeyword) {
+          document.getElementById("globalSearch").value = "";
+          searchKeyword = "";
+          document.getElementById("clearSearchBtn").classList.add("hidden");
+        }
+        renderView();
+        openSolaLookupModal();
+        if (shouldUpdateHash) updateUrlHash("lookup");
+        if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (view === "lost" && !(SITE_CONFIG.lostAndFoundSlideUrl || "").trim()) {
+        view = "home";
+      }
+
       currentView = view;
       if (searchKeyword) {
         document.getElementById("globalSearch").value = "";
@@ -947,7 +1875,8 @@
         document.getElementById("clearSearchBtn").classList.add("hidden");
       }
       renderView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (shouldUpdateHash) updateUrlHash(view);
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setFaqCategory(cat) {
@@ -971,21 +1900,106 @@
 
       const faqHeading = document.getElementById("faqHeading");
       const faqCategoryTabs = document.getElementById("faqCategoryTabs");
+      const searchReturnBtn = document.getElementById("searchReturnBtn");
+      const searchQuickJumps = document.getElementById("searchQuickJumps");
 
       if (searchKeyword) {
         document.getElementById("view-faq").classList.remove("hidden");
         faqCategoryTabs.classList.add("hidden");
-        faqHeading.textContent = `🔎 搜尋結果：「${searchKeyword}」`;
+        searchReturnBtn.classList.remove("hidden");
+        faqHeading.textContent = `搜尋結果：「${searchKeyword}」`;
+        renderSearchQuickJumps(searchKeyword);
         renderFaqList(true);
         return;
       }
 
+      searchReturnBtn.classList.add("hidden");
+      searchQuickJumps.classList.add("hidden");
       document.getElementById(`view-${currentView}`).classList.remove("hidden");
       if (currentView === "faq") {
         faqCategoryTabs.classList.remove("hidden");
-        faqHeading.textContent = `❓ 常見 FAQ（5 大分類・共 ${FAQ_DATA.length} 題）`;
+        document.querySelectorAll("#faqCategoryTabs .cat-pill").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-cat") === currentFaqCategory);
+        });
+        faqHeading.textContent = `常見問題 FAQ`;
         renderFaqList(false);
       }
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    /* 僅對文字節點加上關鍵字高亮，避免破壞 HTML 標籤或屬性 */
+    function highlightElementText(rootEl, keyword) {
+      if (!rootEl || !keyword) return;
+      const regex = new RegExp(`(${escapeRegExp(keyword)})`, "gi");
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && regex.test(node.nodeValue)) {
+          textNodes.push(node);
+        }
+        regex.lastIndex = 0;
+      }
+      textNodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(regex);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (part.toLowerCase() === keyword.toLowerCase()) {
+            const mark = document.createElement("mark");
+            mark.className = "search-hl";
+            mark.textContent = part;
+            frag.appendChild(mark);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    function renderSearchQuickJumps(keyword) {
+      const wrap = document.getElementById("searchQuickJumps");
+      if (!wrap) return;
+      const q = keyword.toLowerCase();
+      const visibleNavTargets = new Set(
+        Array.from(document.querySelectorAll(".nav-pill[data-nav]")).map((el) => el.getAttribute("data-nav"))
+      );
+      const rules = [
+        { target: "lookup", label: "直接查詢 SOLA 學號", keys: ["學號", "帳號", "密碼", "忘記"] },
+        { target: "sola", label: "前往 SOLA 說明與開通步驟", keys: ["sola", "myet", "音檔", "口說", "開通"] },
+        { target: "calendar", label: "前往停課行事曆", keys: ["停課", "行事曆", "放假", "連假", "假日", "颱風", "順延"] },
+        { target: "line", label: "前往官方 LINE 客服", keys: ["line", "請假", "客服", "聯絡", "通知"] },
+        { target: "install", label: "前往加入桌面教學", keys: ["桌面", "捷徑", "主畫面", "安裝", "safari", "chrome"] }
+      ];
+      if ((SITE_CONFIG.lostAndFoundSlideUrl || "").trim()) {
+        rules.push({ target: "lost", label: "前往失物招領", keys: ["失物", "招領", "遺失", "不見", "忘"] });
+      }
+      const matches = rules.filter((r) => (r.target === "lookup" || visibleNavTargets.has(r.target)) && r.keys.some((k) => q.includes(k) || k.includes(q)));
+      if (!matches.length) {
+        wrap.classList.add("hidden");
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `<span>相關功能入口：</span>` + matches.map((m) =>
+        `<button type="button" class="quick-jump-btn" onclick="navigateTo('${m.target}')">${escapeHtml(m.label)} →</button>`
+      ).join("");
+      wrap.classList.remove("hidden");
+    }
+
+    function attachFaqImageFallbacks(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const note = document.createElement("div");
+          note.className = "img-fallback-note";
+          note.textContent = "說明圖片整理中，相關細節請以校方最新公告或聯絡簿為準。";
+          img.replaceWith(note);
+        }, { once: true });
+      });
     }
 
     function renderFaqList(isSearch) {
@@ -1010,16 +2024,25 @@
         <div class="accordion-item ${isSearch ? "active" : ""}">
           <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
             <div>
-              <span class="pill-badge">${item.category}</span>
-              <div class="accordion-q">Q：${item.q}</div>
+              <span class="pill-badge">${escapeHtml(stripLeadingEmoji(item.category))}</span>
+              <div class="accordion-q">${escapeHtml(item.q)}</div>
             </div>
-            <span class="accordion-arrow">▼</span>
+            <span class="accordion-arrow">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </button>
           <div class="accordion-content">
             <div class="accordion-body">${resolveAnswerHtml(item)}</div>
           </div>
         </div>
       `).join("");
+
+      if (isSearch && searchKeyword) {
+        listEl.querySelectorAll(".accordion-q, .accordion-body").forEach((el) => {
+          highlightElementText(el, searchKeyword);
+        });
+      }
+      attachFaqImageFallbacks(listEl);
       bindDataHrefLinks(listEl);
     }
 
@@ -1029,18 +2052,30 @@
 
     function renderTodayDate() {
       const now = new Date();
-      document.getElementById("todayDateDisplay").textContent = `📅 今日日期：${now.getFullYear()}年${String(now.getMonth() + 1).padStart(2, "0")}月${String(now.getDate()).padStart(2, "0")}日，以下顯示本月日曆`;
+      const hasCal = Boolean((SITE_CONFIG.calendarBaseUrl || "").trim());
+      document.getElementById("todayDateDisplay").textContent = hasCal
+        ? `今日日期：${now.getFullYear()} 年 ${String(now.getMonth() + 1).padStart(2, "0")} 月 ${String(now.getDate()).padStart(2, "0")} 日，以下顯示本月日曆`
+        : `今日日期：${now.getFullYear()} 年 ${String(now.getMonth() + 1).padStart(2, "0")} 月 ${String(now.getDate()).padStart(2, "0")} 日`;
     }
 
     function updateGoogleCalendarIframe() {
       const iframe = document.getElementById("googleCalendarIframe");
-      const emptyEl = document.getElementById("calendarEmpty");
+      const embedWrap = document.getElementById("calEmbedWrap");
+      const modeSwitch = document.getElementById("calModeSwitch");
+      const dateBadge = document.getElementById("calDateBadge");
+      const holidayAccordion = document.getElementById("holidayAccordion");
       const base = (SITE_CONFIG.calendarBaseUrl || "").trim();
+
       if (!base) {
         iframe.classList.add("hidden");
-        emptyEl.classList.remove("hidden");
+        if (embedWrap) embedWrap.classList.add("hidden");
+        if (modeSwitch) modeSwitch.classList.add("hidden");
+        if (dateBadge) dateBadge.classList.add("hidden");
+        if (holidayAccordion) holidayAccordion.classList.add("active");
+        renderTodayDate();
         return;
       }
+
       try {
         const url = new URL(base);
         url.searchParams.set("mode", currentCalendarMode);
@@ -1052,7 +2087,11 @@
         iframe.src = base;
       }
       iframe.classList.remove("hidden");
-      emptyEl.classList.add("hidden");
+      if (embedWrap) embedWrap.classList.remove("hidden");
+      if (modeSwitch) modeSwitch.classList.remove("hidden");
+      if (dateBadge) dateBadge.classList.remove("hidden");
+      if (holidayAccordion) holidayAccordion.classList.remove("active");
+      renderTodayDate();
     }
 
     function switchCalendarMode(mode) {
@@ -1065,7 +2104,7 @@
     function renderHolidays() {
       document.getElementById("holidayTableBody").innerHTML = HOLIDAYS_2027.map((h) => `
         <tr>
-          <td style="font-weight:700; color:var(--shane-navy);">${escapeHtml(h.name)}</td>
+          <td style="font-weight:600; color:var(--text-main);">${escapeHtml(h.name)}</td>
           <td>${escapeHtml(h.date)}</td>
           <td><span class="pill-badge ${h.days === "7 天" || h.days === "停課" ? "pill-red" : ""}">${escapeHtml(h.days)}</span></td>
           <td style="color:var(--text-muted);">${escapeHtml(h.note)}</td>
@@ -1075,69 +2114,166 @@
       document.getElementById("holidayMobileList").innerHTML = HOLIDAYS_2027.map((h) => `
         <div class="holiday-mobile-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--shane-navy);">${escapeHtml(h.name)}</strong>
+            <strong style="color:var(--text-main);">${escapeHtml(h.name)}</strong>
             <span class="pill-badge ${h.days === "7 天" || h.days === "停課" ? "pill-red" : ""}">${escapeHtml(h.days)}</span>
           </div>
-          <div style="font-size:0.86rem;">🗓️ ${escapeHtml(h.date)}</div>
+          <div style="font-size:0.86rem; color:var(--text-secondary);">日期：${escapeHtml(h.date)}</div>
           ${h.note && h.note !== "—" ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">備註：${escapeHtml(h.note)}</div>` : ""}
         </div>
       `).join("");
     }
 
+    function openSolaLookupModal() {
+      const modal = document.getElementById("solaLookupModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      const nameInput = document.getElementById("lookupName");
+      if (nameInput) setTimeout(() => nameInput.focus(), 60);
+    }
+
+    function closeSolaLookupModal() {
+      const modal = document.getElementById("solaLookupModal");
+      if (modal) modal.classList.add("hidden");
+      const currentHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (currentHash === "lookup" || currentHash === "sola-lookup") {
+        updateUrlHash(currentView || "sola");
+      }
+    }
+
+    function resetSolaLookup() {
+      const form = document.getElementById("solaLookupForm");
+      const resultEl = document.getElementById("lookupResult");
+      if (form) form.reset();
+      if (resultEl) {
+        resultEl.innerHTML = "";
+        resultEl.className = "hidden";
+      }
+      const nameInput = document.getElementById("lookupName");
+      if (nameInput) nameInput.focus();
+    }
+
+    function goToSolaSteps() {
+      closeSolaLookupModal();
+      const target = document.getElementById("solaStepsCard");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function maskPhoneDisplay(phone) {
+      const digits = String(phone || "").replace(/[^0-9]/g, "");
+      if (digits.length >= 8) {
+        return `${digits.slice(0, 4)}••••${digits.slice(-2)}`;
+      }
+      return "您留存的家長電話";
+    }
+
+    function renderSolaSuccessCard(studentName, className, account, passwordHint) {
+      const resultEl = document.getElementById("lookupResult");
+      resultEl.className = "fade-in";
+      resultEl.innerHTML = `
+        <div class="cred-card">
+          <div class="cred-card-head">
+            <span class="cred-card-student">${escapeHtml(studentName)}</span>
+            <span class="cred-card-class">${escapeHtml(className || "夏恩學員")}</span>
+          </div>
+          <div class="cred-card-body">
+            <div class="cred-row">
+              <div>
+                <div class="cred-label">SOLA / MyET 登入帳號（學號）</div>
+                <div id="foundAccountText" class="cred-value">${escapeHtml(account)}</div>
+              </div>
+              <button type="button" class="btn btn-navy" style="padding:7px 12px; font-size:0.8rem;" onclick="copyFoundAccount()">複製學號</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <div class="cred-label">登入密碼</div>
+                <div class="cred-password-value">${escapeHtml(passwordHint)}</div>
+              </div>
+            </div>
+            <div id="copyFeedback" class="hidden" style="font-size:0.82rem; font-weight:600; color:#047857;"></div>
+            <div class="cred-card-actions">
+              <button type="button" class="btn btn-navy" style="flex:1; padding:8px 12px; font-size:0.82rem;" onclick="goToSolaSteps()">前往開通步驟 01</button>
+              <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="resetSolaLookup()">清除結果</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     async function handleSolaLookup(event) {
       event.preventDefault();
       const name = document.getElementById("lookupName").value.trim();
-      const phone = document.getElementById("lookupPhone").value.replace(/[\s\-()]/g, "").trim();
+      const phone = document.getElementById("lookupPhone").value.replace(/[^0-9]/g, "").trim();
       const resultEl = document.getElementById("lookupResult");
       const btn = document.getElementById("lookupSubmitBtn");
 
-      if (!SITE_CONFIG.solaLookupApiUrl || SITE_CONFIG.solaLookupApiUrl.trim() === "") {
-        resultEl.className = "lookup-result info fade-in";
-        resultEl.textContent = "請主任先於 SITE_CONFIG 填入 Apps Script API 網址";
-        resultEl.classList.remove("hidden");
+      if (!name || phone.length < 8) {
+        resultEl.className = "lookup-result error fade-in";
+        resultEl.textContent = "請輸入完整的學生姓名與家長電話（至少 8 碼數字）。";
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "查詢中…";
+      btn.textContent = "核對資料中…";
       resultEl.className = "lookup-result info fade-in";
-      resultEl.textContent = "正在核對資料，請稍候…";
-      resultEl.classList.remove("hidden");
+      resultEl.textContent = "正在安全核對資料，請稍候…";
 
       try {
-        const endpoint = `${SITE_CONFIG.solaLookupApiUrl.trim()}?name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}`;
-        const response = await fetch(endpoint);
-        const payload = await response.json();
+        // 優先使用 Supabase 安全單筆核對 RPC（lookup_sola_student）
+        if (sbClient) {
+          const { data, error } = await sbClient.rpc("lookup_sola_student", {
+            p_name: name,
+            p_phone: phone
+          });
 
-        if (payload && payload.ok && payload.data) {
-          const studentName = escapeHtml(payload.data.name || name);
-          const className = escapeHtml(payload.data.className || "—");
-          const account = String(payload.data.account || "");
-          const passwordHint = escapeHtml(payload.data.passwordHint || `密碼為您留存的家長電話（${phone}）`);
-          resultEl.className = "lookup-result success fade-in";
-          resultEl.innerHTML = `
-            <div style="font-weight:900;">✅ 查詢成功！</div>
-            <div class="result-grid">
-              <div class="result-item">學生姓名：<strong style="color:var(--shane-navy);">${studentName}</strong></div>
-              <div class="result-item">班級：<strong style="color:var(--shane-navy);">${className}</strong></div>
-              <div class="result-item result-account-row">
-                <div>帳號（學號）：<strong id="foundAccountText" style="color:var(--shane-red); font-family:monospace; font-size:1.05rem;">${escapeHtml(account)}</strong></div>
-                <button type="button" class="btn btn-navy" style="padding:6px 12px; font-size:0.78rem;" onclick="copyFoundAccount()">📋 複製學號</button>
-              </div>
-            </div>
-            <div style="font-size:0.82rem;">${passwordHint}</div>
-            <div id="copyFeedback" class="hidden" style="font-size:0.8rem; font-weight:700; margin-top:6px;"></div>
-          `;
-        } else {
-          resultEl.className = "lookup-result error fade-in";
-          resultEl.textContent = (payload && payload.message) || "查無相符資料，請確認學生姓名與家長電話是否正確。";
+          if (!error) {
+            const row = Array.isArray(data) ? data[0] : data;
+            if (row && row.sola_account) {
+              const pwdHint = row.password_hint && row.password_hint.trim()
+                ? row.password_hint.trim()
+                : `家長留存電話（${maskPhoneDisplay(phone)}）`;
+              renderSolaSuccessCard(row.student_name || name, row.class_name || "夏恩學員", String(row.sola_account), pwdHint);
+              return;
+            }
+            resultEl.className = "lookup-result error fade-in";
+            resultEl.textContent = "查無相符資料，請確認學生姓名與留存的家長電話是否正確；若剛入學尚未建檔，請透過官方 LINE 聯繫老師。";
+            return;
+          }
+
+          // 若 Supabase 尚未建立 lookup_sola_student 函式，才往下嘗試備用 Apps Script API
+          const isMissingRpc = error.code === "PGRST202" || String(error.message || "").includes("lookup_sola_student");
+          if (!isMissingRpc) throw error;
         }
+
+        // 備用：若後台有填寫 Apps Script API 網址
+        if (SITE_CONFIG.solaLookupApiUrl && SITE_CONFIG.solaLookupApiUrl.trim() !== "") {
+          const endpoint = `${SITE_CONFIG.solaLookupApiUrl.trim()}?name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}`;
+          const response = await fetch(endpoint);
+          const payload = await response.json();
+
+          if (payload && payload.ok && payload.data) {
+            const pwdHint = payload.data.passwordHint || `家長留存電話（${maskPhoneDisplay(phone)}）`;
+            renderSolaSuccessCard(
+              payload.data.name || name,
+              payload.data.className || "夏恩學員",
+              String(payload.data.account || ""),
+              pwdHint
+            );
+          } else {
+            resultEl.className = "lookup-result error fade-in";
+            resultEl.textContent = (payload && payload.message) || "查無相符資料，請確認學生姓名與家長電話是否正確。";
+          }
+          return;
+        }
+
+        resultEl.className = "lookup-result info fade-in";
+        resultEl.textContent = "線上學號查詢資料庫正在建置中，如需查詢孩子的 SOLA / MyET 帳號，請透過官方 LINE 聯繫行政老師協助查詢。";
       } catch (err) {
+        console.warn("SOLA 學號查詢失敗", err);
         resultEl.className = "lookup-result error fade-in";
         resultEl.textContent = "查詢連線發生問題，請稍後再試或聯繫官方 LINE 協助。";
       } finally {
         btn.disabled = false;
-        btn.textContent = "🔍 立即查詢";
+        btn.innerHTML = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>查詢學號</span>';
       }
     }
 
@@ -1146,6 +2282,47 @@
       const feedbackEl = document.getElementById("copyFeedback");
       if (!accountEl) return;
       const text = accountEl.textContent.trim();
+      const showDone = (msg) => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = msg;
+        feedbackEl.classList.remove("hidden");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showDone(`已複製學號：${text}`),
+          () => fallbackCopyText(text, (ok) => showDone(ok ? `已複製學號：${text}` : "請手動長按複製學號"))
+        );
+      } else {
+        fallbackCopyText(text, (ok) => showDone(ok ? `已複製學號：${text}` : "請手動長按複製學號"));
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSolaLookupModal();
+        closeNoticeModal();
+      }
+    });
+
+    function copyCurrentUrl() {
+      const feedbackEl = document.getElementById("copyUrlFeedback");
+      const url = window.location.href;
+      const showDone = (msg) => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = msg;
+        feedbackEl.classList.remove("hidden");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          () => showDone("已複製網址！請開啟 Safari 或 Chrome 貼上瀏覽。"),
+          () => fallbackCopyText(url, (ok) => showDone(ok ? "已複製網址！請開啟 Safari 或 Chrome 貼上瀏覽。" : "請長按瀏覽器網址列手動複製網址。"))
+        );
+      } else {
+        fallbackCopyText(url, (ok) => showDone(ok ? "已複製網址！請開啟 Safari 或 Chrome 貼上瀏覽。" : "請長按瀏覽器網址列手動複製網址。"));
+      }
+    }
+
+    function fallbackCopyText(text, onResult) {
       const temp = document.createElement("textarea");
       temp.value = text;
       temp.setAttribute("readonly", "");
@@ -1154,10 +2331,10 @@
       document.body.appendChild(temp);
       temp.select();
       try {
-        document.execCommand("copy");
-        if (feedbackEl) { feedbackEl.textContent = `已複製學號：${text}`; feedbackEl.classList.remove("hidden"); }
+        const ok = document.execCommand("copy");
+        onResult(Boolean(ok));
       } catch (e) {
-        if (feedbackEl) { feedbackEl.textContent = "請手動長按複製學號"; feedbackEl.classList.remove("hidden"); }
+        onResult(false);
       } finally {
         document.body.removeChild(temp);
       }
@@ -1188,7 +2365,7 @@
       return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    /* Supabase 自動同步（已填入你的公開金鑰） */
+    /* Supabase 自動同步 */
     const SUPABASE_URL = "https://zmaimrvefyxmmtowmmpx.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_5DLXPA7ROMicL-s1U6oPpA_OqTr119C";
     const sbClient =
@@ -1221,10 +2398,10 @@
           HOLIDAYS_2027.length = 0;
           holRes.data.forEach((h) => {
             HOLIDAYS_2027.push({
-              name: h.label || "停課／放假",
+              name: stripLeadingEmoji(h.label) || "停課／放假",
               date: h.holiday_date || "",
               days: h.is_closed === false ? "照常" : "停課",
-              note: "依後台行事曆同步"
+              note: "—"
             });
           });
         }
@@ -1232,23 +2409,41 @@
         if (Array.isArray(faqRes.data) && faqRes.data.length > 0) {
           FAQ_DATA.length = 0;
           faqRes.data.forEach((item) => {
-            FAQ_DATA.push({ category: item.category, catKey: item.category, q: item.question, a: item.answer });
+            const cleanCat = stripLeadingEmoji(item.category);
+            FAQ_DATA.push({ category: cleanCat, catKey: cleanCat, q: item.question, a: item.answer });
           });
           const countMap = FAQ_DATA.reduce((acc, item) => { acc[item.catKey] = (acc[item.catKey] || 0) + 1; return acc; }, {});
           document.querySelectorAll("#faqCategoryTabs .cat-pill").forEach((btn) => {
             const cat = btn.getAttribute("data-cat");
-            if (cat === "全部") btn.textContent = `全部（${FAQ_DATA.length}題）`;
-            else if (countMap[cat] !== undefined) btn.textContent = `${btn.textContent.split("（")[0]}（${countMap[cat]}）`;
+            if (cat === "全部") btn.textContent = `全部（${FAQ_DATA.length}）`;
+            else btn.textContent = `${stripLeadingEmoji(btn.textContent.split("（")[0])}（${countMap[cat] || 0}）`;
           });
         }
       } catch (err) {
         console.warn("Supabase 內容同步略過，改用內建預設內容", err);
       } finally {
-        applySiteConfig();
-        initHomeCarousel(SITE_CONFIG.homeCarousel);
-        renderHomeMenuCards(SITE_CONFIG.homeMenuCards);
-        renderHolidays();
-        renderView();
+        renderAllDynamicContent();
+      }
+    }
+
+    let hasRevealedPage = false;
+    function renderAllDynamicContent() {
+      applySiteConfig();
+      initHomeCarousel(SITE_CONFIG.homeCarousel);
+      renderHomeMenuCards(SITE_CONFIG.homeMenuCards);
+      renderTodayDate();
+      renderHolidays();
+      if (currentView === "lost" && !(SITE_CONFIG.lostAndFoundSlideUrl || "").trim()) {
+        currentView = "home";
+      }
+      renderView();
+      if (!hasRevealedPage) {
+        hasRevealedPage = true;
+        document.body.classList.remove("is-syncing");
+      }
+      if (pendingOpenLookupModal) {
+        pendingOpenLookupModal = false;
+        openSolaLookupModal();
       }
     }
 
@@ -1258,38 +2453,52 @@
       if (!grid || !rawJson) return;
       let cards = [];
       try { cards = JSON.parse(rawJson); if (!Array.isArray(cards)) return; } catch (e) { return; }
-      const visibleCards = cards.filter((c) => c && c.visible !== false && c.title);
+      const hasLostSlide = Boolean((SITE_CONFIG.lostAndFoundSlideUrl || "").trim());
+      const visibleCards = cards.filter((c) => {
+        if (!c || c.visible === false || !c.title) return false;
+        const t = String(c.target || "").trim();
+        if (t === "lost" && !hasLostSlide) return false;
+        return true;
+      });
 
-      const internalViews = ["home", "faq", "lost", "calendar", "sola", "line", "install"];
+      const internalViews = ["home", "faq", "lost", "calendar", "sola", "lookup", "line", "install"];
+      const arrowSvg = '<svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
 
-      // 1. 更新首頁大卡片區塊
       if (!visibleCards.length) {
         grid.innerHTML = "";
       } else {
         grid.innerHTML = visibleCards.map((c) => {
-          const bg = escapeHtml(c.iconBg || "icon-indigo");
-          const icon = escapeHtml(c.icon || "⭐");
-          const title = escapeHtml(c.title || "");
+          const title = escapeHtml(stripLeadingEmoji(c.title || ""));
           const desc = escapeHtml(c.desc || "");
           const target = (c.target || "").trim();
+          const iconSvg = getSectionIconSvg(target);
+          const accentClass = target === "line" ? "accent-line" : "";
+          const innerHtml = `
+            <div class="menu-icon ${accentClass}">${iconSvg}</div>
+            <div class="menu-body">
+              <div class="menu-title-row">
+                <span class="menu-title">${title}</span>
+                ${arrowSvg}
+              </div>
+              <div class="menu-desc">${desc}</div>
+            </div>
+          `;
           if (internalViews.includes(target)) {
-            return `<button type="button" class="menu-card" onclick="navigateTo('${escapeHtml(target)}')"><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></button>`;
+            return `<button type="button" class="menu-card" onclick="navigateTo('${escapeHtml(target)}')">${innerHtml}</button>`;
           }
-          return `<a class="menu-card" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}><div class="menu-icon ${bg}">${icon}</div><div><div class="menu-title">${title}</div><div class="menu-desc">${desc}</div></div></a>`;
+          return `<a class="menu-card" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}>${innerHtml}</a>`;
         }).join("");
       }
 
-      // 2. 同步連動更新上方快捷選單列（保留「首頁」按鈕）
       if (stickyNav) {
-        const homeBtnHtml = `<button type="button" class="nav-pill" data-nav="home" onclick="navigateTo('home')">🏠 首頁</button>`;
+        const homeBtnHtml = `<button type="button" class="nav-pill" data-nav="home" onclick="navigateTo('home')">首頁</button>`;
         const dynamicPillsHtml = visibleCards.map((c) => {
-          const icon = escapeHtml(c.icon || "⭐");
-          const title = escapeHtml(c.title || "");
+          const title = escapeHtml(stripLeadingEmoji(c.title || ""));
           const target = (c.target || "").trim();
           if (internalViews.includes(target)) {
-            return `<button type="button" class="nav-pill" data-nav="${escapeHtml(target)}" onclick="navigateTo('${escapeHtml(target)}')">${icon} ${title}</button>`;
+            return `<button type="button" class="nav-pill" data-nav="${escapeHtml(target)}" onclick="navigateTo('${escapeHtml(target)}')">${title}</button>`;
           }
-          return `<a class="nav-pill" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}>${icon} ${title}</a>`;
+          return `<a class="nav-pill" href="${escapeHtml(target || "#")}" ${target ? 'target="_blank" rel="noopener noreferrer"' : ""}>${title}</a>`;
         }).join("");
         stickyNav.innerHTML = homeBtnHtml + dynamicPillsHtml;
       }
@@ -1297,12 +2506,18 @@
 
     function initHomeCarousel(rawJson) {
       const wrap = document.getElementById("homeCarousel");
+      const label = document.getElementById("homeCarouselLabel");
       const track = document.getElementById("carouselTrack");
       const dots = document.getElementById("carouselDots");
       if (!wrap || !track || !dots) return;
 
       try { carouselItems = rawJson ? JSON.parse(rawJson) : []; if (!Array.isArray(carouselItems)) carouselItems = []; } catch (e) { carouselItems = []; }
-      if (!carouselItems.length) { wrap.classList.add("hidden"); if (carouselTimer) clearInterval(carouselTimer); return; }
+      if (!carouselItems.length) {
+        wrap.classList.add("hidden");
+        if (label) label.classList.add("hidden");
+        if (carouselTimer) clearInterval(carouselTimer);
+        return;
+      }
 
       track.innerHTML = carouselItems.map((item) => `
         <div class="carousel-slide">
@@ -1314,6 +2529,7 @@
 
       carouselIndex = 0;
       wrap.classList.remove("hidden");
+      if (label) label.classList.remove("hidden");
       updateCarouselUI();
       if (carouselTimer) clearInterval(carouselTimer);
       if (carouselItems.length > 1) carouselTimer = setInterval(() => stepCarousel(1), 4500);
@@ -1329,14 +2545,22 @@
     function stepCarousel(dir) { if (!carouselItems.length) return; carouselIndex = (carouselIndex + dir + carouselItems.length) % carouselItems.length; updateCarouselUI(); }
     function goCarousel(idx) { carouselIndex = idx; updateCarouselUI(); }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      applySiteConfig();
-      initHomeCarousel(SITE_CONFIG.homeCarousel);
-      renderHomeMenuCards(SITE_CONFIG.homeMenuCards);
-      renderTodayDate();
-      renderHolidays();
+    window.addEventListener("hashchange", () => {
+      applyRouteFromUrl(true);
       renderView();
-      loadContentFromSupabase();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyRouteFromUrl(false);
+      if (!sbClient) {
+        renderAllDynamicContent();
+        return;
+      }
+      /* 最多等待 1.5 秒同步，避免網路慢時長時間空白，同步完成立即平滑呈現 */
+      const fallbackTimer = setTimeout(() => {
+        if (!hasRevealedPage) renderAllDynamicContent();
+      }, 1500);
+      loadContentFromSupabase().finally(() => clearTimeout(fallbackTimer));
     });
   </script>
 </body>
