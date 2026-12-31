@@ -939,6 +939,105 @@
     }
     .embed-mini-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+    /* 學號名單管理與數位登入卡預覽 */
+    .student-item-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .student-item-card.is-editing {
+      border-color: var(--shane-navy);
+      background: #F8FAFF;
+      box-shadow: 0 0 0 2px rgba(13, 43, 107, 0.08);
+    }
+    .student-item-card.is-inactive { opacity: 0.72; }
+    .student-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--shane-navy);
+      background: var(--shane-navy-soft);
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.84rem;
+    }
+    .student-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat-mini-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-mini-num { font-size: 1.15rem; font-weight: 700; color: var(--shane-navy); line-height: 1.2; }
+    .stat-mini-label { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .mock-cred-card {
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+    }
+    .mock-cred-head {
+      background: var(--shane-navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mock-cred-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mock-cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .mock-cred-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px; }
+    .mock-cred-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--shane-navy);
+    }
+
+    .import-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px dashed #CBD5E1;
+    }
+
     /* 修改紀錄列表 */
     .audit-item {
       display: flex;
@@ -1082,6 +1181,10 @@
           <span>停課行事曆</span>
           <span id="count-holidays" class="tab-count">0</span>
           <span id="dirty-holidays" class="dirty-dot hidden" title="有未儲存變更"></span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="students" onclick="switchTab('students')">
+          <span>學號名單</span>
+          <span id="count-students" class="tab-count">0</span>
         </button>
         <button type="button" class="tab-btn" data-tab="carousel" onclick="switchTab('carousel')">
           <span>首頁輪播</span>
@@ -1380,7 +1483,193 @@
         </div>
       </section>
 
-      <!-- ================= 分頁 4：首頁輪播照片 ================= -->
+      <!-- ================= 分頁 4：SOLA 學號名單維護 ================= -->
+      <section id="panel-students" class="tab-panel hidden">
+        <div id="studentsTableMissingBanner" class="card hidden" style="margin-bottom:16px; border-left:4px solid var(--shane-red);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+            <h2 class="card-title" style="color:var(--shane-red); margin:0;">尚未於 Supabase 建立學號資料表</h2>
+            <button type="button" class="btn btn-soft btn-sm" onclick="loadAllData(true)">重新檢查資料表</button>
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+            偵測到資料庫中還沒有 <code>sola_students</code> 資料表。若您剛在 Supabase SQL Editor 執行完 <code>supabase_sola_students.sql</code>，請點右側「重新檢查資料表」或直接儲存即可。
+          </p>
+        </div>
+
+        <div class="split-workspace" data-mobile-mode="edit">
+          <div class="editor-pane editor-pane-stack">
+            <!-- 單筆新增／編輯學生卡片 -->
+            <div id="studentEditorCard" class="card">
+              <div class="card-header">
+                <div>
+                  <h2 id="studentFormHeading" class="card-title">新增學生學號</h2>
+                  <p class="card-subtitle">新增或修改孩子的 SOLA / MyET 登入學號，家長在前台輸入「姓名＋電話」即可立即核對。</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetStudentForm()">清空表單</button>
+              </div>
+
+              <div id="studentEditingBanner" class="editing-banner hidden">
+                <span id="studentEditingLabel">正在編輯既有學生資料</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetStudentForm()">取消編輯（改回新增）</button>
+              </div>
+
+              <input id="stuId" type="hidden" value="">
+
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div>
+                  <label class="form-label" for="stuName">學生姓名 *</label>
+                  <input id="stuName" class="form-input" type="text" placeholder="例如：王小明" oninput="updateStudentPreview()">
+                </div>
+                <div>
+                  <label class="form-label" for="stuPhone">家長電話（核對用）*</label>
+                  <input id="stuPhone" class="form-input" type="tel" inputmode="tel" placeholder="例如：0912345678" oninput="updateStudentPreview()">
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-bottom:14px;">
+                <div>
+                  <label class="form-label" for="stuAccount">SOLA / MyET 學號 *</label>
+                  <input id="stuAccount" class="form-input" type="text" placeholder="例如：SH2026001" oninput="updateStudentPreview()">
+                </div>
+                <div>
+                  <label class="form-label" for="stuClass">班級名稱</label>
+                  <input id="stuClass" class="form-input" type="text" placeholder="例如：ESL 1A" oninput="updateStudentPreview()">
+                </div>
+                <div>
+                  <label class="form-label" for="stuActive">查詢狀態</label>
+                  <select id="stuActive" class="form-select" onchange="updateStudentPreview()">
+                    <option value="true">啟用查詢</option>
+                    <option value="false">停用（離班／暫停）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="stuPwdHint">自訂密碼提示（選填）</label>
+                <input id="stuPwdHint" class="form-input" type="text" placeholder="留空則前台預設顯示「家長留存電話（0912••••78）」" oninput="updateStudentPreview()">
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+                <button id="btnSaveStudent" type="button" class="btn btn-navy" onclick="saveStudent()">💾 儲存學生資料</button>
+                <button type="button" class="btn btn-outline" onclick="resetStudentForm()">清空重填</button>
+              </div>
+            </div>
+
+            <!-- 批次匯入 / 匯出卡片 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">批次匯入與匯出名單</h2>
+                  <p class="card-subtitle">可直接從 Excel 複製貼上多筆學生資料，或上傳 CSV 檔一次建檔。</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="downloadStudentCsvTemplate()">下載 CSV 範本</button>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="exportStudentsCsv()">匯出目前名單</button>
+                </div>
+              </div>
+
+              <div class="import-box">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                  <label class="form-label" for="stuBatchInput" style="margin:0;">欄位順序：<code>學生姓名</code>、<code>家長電話</code>、<code>班級</code>、<code>學號</code>（每行一筆，可用 Tab 或逗號分隔）</label>
+                  <div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('stuCsvFileInput').click()">選擇 CSV 檔案</button>
+                    <input id="stuCsvFileInput" type="file" accept=".csv,.txt,text/csv" class="hidden" onchange="handleStudentCsvFile(event)">
+                  </div>
+                </div>
+                <textarea id="stuBatchInput" class="form-textarea" style="min-height:92px; font-size:0.84rem;" placeholder="王小明,0912345678,ESL 1A,SH2026001&#10;陳小美,0922333444,兒童英語 2B,SH2026002" oninput="updateBatchParseSummary()"></textarea>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;">
+                  <span id="stuBatchSummary" class="hint-text" style="margin:0;">貼上 Excel 表格內容或選擇 CSV 檔後，會顯示可匯入筆數。</span>
+                  <button id="btnBatchImportStudents" type="button" class="btn btn-navy btn-sm" onclick="importStudentsBatch()">批次匯入名單</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 現有學生學號列表 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">已建檔學生名單</h2>
+                  <p class="card-subtitle">支援依姓名、電話、學號或班級快速篩選；離班學生建議點「停用」保留紀錄。</p>
+                </div>
+                <span id="studentListSummary" class="pill-badge">共 0 位</span>
+              </div>
+
+              <div class="filter-bar">
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                  <select id="stuFilterStatus" class="form-select" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderAdminStudentList()">
+                    <option value="all">全部狀態</option>
+                    <option value="active">僅啟用中</option>
+                    <option value="inactive">僅已停用</option>
+                  </select>
+                  <select id="stuFilterClass" class="form-select" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderAdminStudentList()">
+                    <option value="all">全部班級</option>
+                  </select>
+                </div>
+                <div class="search-inline">
+                  <svg class="ico ico-sm search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="stuSearchInput" class="form-input" type="text" placeholder="搜尋姓名、電話、學號或班級…" oninput="renderAdminStudentList()">
+                </div>
+              </div>
+
+              <div id="adminStudentList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- 右側即時預覽：家長查詢成功的數位登入小卡 -->
+          <div class="preview-pane preview-sticky">
+            <div class="preview-shell">
+              <div class="preview-shell-head">
+                <span class="preview-shell-title">前台「數位登入小卡」預覽</span>
+                <span id="previewStuStatusBadge" class="live-pill">啟用查詢中</span>
+              </div>
+              <div class="preview-canvas">
+                <div class="student-stats-row">
+                  <div class="stat-mini-box">
+                    <div id="statStuTotal" class="stat-mini-num">0</div>
+                    <div class="stat-mini-label">總學生數</div>
+                  </div>
+                  <div class="stat-mini-box">
+                    <div id="statStuActive" class="stat-mini-num" style="color:var(--ok-green);">0</div>
+                    <div class="stat-mini-label">啟用查詢</div>
+                  </div>
+                  <div class="stat-mini-box">
+                    <div id="statStuClasses" class="stat-mini-num">0</div>
+                    <div class="stat-mini-label">涵蓋班級</div>
+                  </div>
+                </div>
+
+                <div class="mock-section-label" style="margin-top:4px;">家長輸入正確姓名與電話後看到的畫面</div>
+                <div class="mock-cred-card">
+                  <div class="mock-cred-head">
+                    <span id="previewStuName" style="font-weight:700; font-size:0.95rem;">王小明</span>
+                    <span id="previewStuClass" class="pill-badge" style="background:rgba(255,255,255,0.18); color:#fff; border-radius:999px;">夏恩學員</span>
+                  </div>
+                  <div class="mock-cred-body">
+                    <div class="mock-cred-row">
+                      <div>
+                        <div class="mock-cred-label">SOLA / MyET 登入帳號（學號）</div>
+                        <div id="previewStuAccount" class="mock-cred-val">SH2026001</div>
+                      </div>
+                      <span class="btn btn-navy btn-sm" style="pointer-events:none;">複製學號</span>
+                    </div>
+                    <div class="mock-cred-row">
+                      <div>
+                        <div class="mock-cred-label">登入密碼</div>
+                        <div id="previewStuPwd" style="font-size:0.86rem; font-weight:600; color:var(--text-main);">家長留存電話（0912••••78）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hint-text" style="margin:0;">
+                  安全提醒：前台僅透過安全核對函式比對單筆資料，不會公開任何其他學生的姓名或電話。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 分頁 5：首頁輪播照片 ================= -->
       <section id="panel-carousel" class="tab-panel hidden">
         <div class="split-workspace" data-mobile-mode="edit">
           <div class="editor-pane">
@@ -1454,7 +1743,7 @@
               <div class="card-header">
                 <div>
                   <h2 class="card-title">全站連結與外部嵌入設定</h2>
-                  <p class="card-subtitle">設定官方 LINE 連結、Google 行事曆與失物招領簡報的嵌入網址（平常設定好後較少變動）。</p>
+                  <p class="card-subtitle">設定官方 LINE 連結與 Google 行事曆嵌入網址（平常設定好後較少變動）。</p>
                 </div>
                 <button type="button" class="btn btn-line" onclick="saveLinksConfig()">💾 儲存連結設定</button>
               </div>
@@ -1477,12 +1766,19 @@
                 <input id="calendarEmbedUrl" class="form-input" type="url" placeholder="https://calendar.google.com/calendar/embed?..." oninput="onLinksInput()">
                 <div class="hint-text">留空時，前台行事曆頁會隱藏互動月曆，僅呈現「放假順延說明」與「年度連假總覽表」。</div>
               </div>
+            </div>
 
-              <div class="form-group">
-                <label class="form-label" for="lostFoundEmbedUrl">失物招領簡報嵌入網址</label>
-                <input id="lostFoundEmbedUrl" class="form-input" type="url" placeholder="https://docs.google.com/presentation/d/.../embed" oninput="onLinksInput()">
-                <div class="hint-text">請貼上 Google 簡報「發布到網路 → 嵌入」所取得的網址。</div>
+            <!-- LINE 圖文選單與休假自動回覆直達連結 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">LINE 圖文選單與休假自動回覆直達連結</h2>
+                  <p class="card-subtitle">點選複製後，可直接貼到 LINE 官方帳號的「圖文選單」或「非營業時間自動回覆」，讓家長一鍵直達對應功能。</p>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" onclick="copyHolidayAutoReplyTemplate()">📋 複製休假自動回覆範本</button>
               </div>
+
+              <div id="deepLinksList" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
           </div>
 
@@ -1553,9 +1849,9 @@
 
     const INTERNAL_TARGET_OPTIONS = [
       { value: "faq", label: "常見 FAQ（站內頁面）" },
-      { value: "lost", label: "失物招領（站內頁面）" },
+      { value: "sola", label: "SOLA 說明與查學號（站內頁面）" },
+      { value: "lookup", label: "直接開啟 SOLA 學號查詢（站內彈窗）" },
       { value: "calendar", label: "停課行事曆（站內頁面）" },
-      { value: "sola", label: "SOLA APP 說明（站內頁面）" },
       { value: "line", label: "官方 LINE 客服（站內頁面）" },
       { value: "install", label: "加入桌面教學（站內頁面）" },
       { value: "__external__", label: "自訂外部網址（https://...）" }
@@ -1563,9 +1859,8 @@
 
     const DEFAULT_MENU_CARDS = [
       { icon: "❓", iconBg: "icon-indigo", title: "常見 FAQ", desc: "開課、接送、英語課與安親班", target: "faq", visible: true },
-      { icon: "🎒", iconBg: "icon-green", title: "失物招領", desc: "瀏覽遺失物照片與櫃台認領", target: "lost", visible: true },
+      { icon: "📱", iconBg: "icon-sky", title: "SOLA 說明與查學號", desc: "線上查詢學生學號、下載與開通步驟", target: "sola", visible: true },
       { icon: "📅", iconBg: "icon-red", title: "停課行事曆", desc: "放假順延原則與 2027 連假總覽", target: "calendar", visible: true },
-      { icon: "📱", iconBg: "icon-sky", title: "SOLA APP 說明", desc: "下載開通步驟與學生學號查詢", target: "sola", visible: true },
       { icon: "💬", iconBg: "icon-line", title: "官方 LINE 客服", desc: "請假、接送異動與聯絡行政老師", target: "line", visible: true },
       { icon: "📲", iconBg: "icon-amber", title: "加入桌面教學", desc: "新增手機或電腦捷徑，隨時一鍵開啟", target: "install", visible: true }
     ];
@@ -1594,6 +1889,8 @@
     let isHtmlMode = false;
 
     let holidayItems = [];
+    let adminStudents = [];
+    let studentsTableMissing = false;
     let carouselItems = [];
     let previewCarouselIdx = 0;
     let menuCards = [];
@@ -1630,6 +1927,7 @@
         lost: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
         calendar: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
         sola: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+        lookup: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
         line: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
         install: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
         external: '<svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
@@ -1811,15 +2109,38 @@
       if (reloadBtn) reloadBtn.disabled = true;
 
       try {
-        const [cfgRes, holRes, faqRes] = await Promise.all([
+        const [cfgRes, holRes, faqRes, stuRes] = await Promise.all([
           sb.from("site_config").select("key, value"),
           sb.from("holidays").select("id, holiday_date, label, is_closed, sort_order").order("sort_order", { ascending: true }).order("id", { ascending: true }),
-          sb.from("faqs").select("id, sort_order, category, question, answer, is_visible").order("sort_order", { ascending: true }).order("id", { ascending: true })
+          sb.from("faqs").select("id, sort_order, category, question, answer, is_visible").order("sort_order", { ascending: true }).order("id", { ascending: true }),
+          sb.from("sola_students").select("id, student_name, parent_phone, class_name, sola_account, password_hint, is_active, updated_at").order("class_name", { ascending: true }).order("student_name", { ascending: true })
         ]);
 
         if (cfgRes.error) throw new Error(`讀取網站設定失敗：${cfgRes.error.message}`);
         if (holRes.error) throw new Error(`讀取停課行事曆失敗：${holRes.error.message}`);
         if (faqRes.error) throw new Error(`讀取 FAQ 失敗：${faqRes.error.message}`);
+
+        // 學號名單資料表若尚未建立或尚未授予權限，不阻斷其他分頁載入
+        if (stuRes.error) {
+          const msg = String(stuRes.error.message || "");
+          const isPermissionDenied = stuRes.error.code === "42501" || msg.toLowerCase().includes("permission denied");
+          const isMissing = stuRes.error.code === "42P01" || stuRes.error.code === "PGRST205" || msg.includes("does not exist") || msg.includes("schema cache");
+          studentsTableMissing = isMissing || isPermissionDenied;
+          adminStudents = [];
+          const bannerEl = document.getElementById("studentsTableMissingBanner");
+          if (bannerEl && isPermissionDenied) {
+            bannerEl.querySelector("h2").textContent = "尚缺資料表讀寫權限（42501）";
+            bannerEl.querySelector("p").innerHTML = "資料表 <code>sola_students</code> 已存在，但尚未授予登入管理者 <code>authenticated</code> 讀寫權限。請至 Supabase <strong>SQL Editor</strong> 補跑新版 <code>supabase_sola_students.sql</code>（含 GRANT 指令）後，點右側「重新檢查資料表」即可！";
+          } else if (bannerEl && isMissing) {
+            bannerEl.querySelector("h2").textContent = "尚未於 Supabase 建立學號資料表";
+            bannerEl.querySelector("p").innerHTML = "偵測到資料庫中還沒有 <code>sola_students</code> 資料表。若您剛在 Supabase SQL Editor 執行完 <code>supabase_sola_students.sql</code>，請點右側「重新檢查資料表」或直接儲存即可。";
+          } else if (!studentsTableMissing) {
+            showToast(`讀取學號名單失敗：${msg}`, "error");
+          }
+        } else {
+          studentsTableMissing = false;
+          adminStudents = stuRes.data || [];
+        }
 
         const cfg = {};
         (cfgRes.data || []).forEach((r) => { cfg[r.key] = r.value; });
@@ -1833,8 +2154,8 @@
         // 2. 外部連結
         document.getElementById("officialLineUrl").value = cfg.officialLineUrl || "";
         document.getElementById("calendarEmbedUrl").value = cfg.calendarEmbedUrl || "";
-        document.getElementById("lostFoundEmbedUrl").value = cfg.lostFoundEmbedUrl || "";
         updateLinksPreview();
+        renderDeepLinksHelper();
         setDirty("links", false);
 
         // 3. 首頁輪播
@@ -1877,8 +2198,15 @@
         renderAdminFaqList();
         updateFaqLivePreview();
 
+        // 7. SOLA 學號名單
+        document.getElementById("studentsTableMissingBanner")?.classList.toggle("hidden", !studentsTableMissing);
+        document.getElementById("count-students").textContent = String(adminStudents.length);
+        renderStudentClassFilter();
+        renderAdminStudentList();
+        updateStudentPreview();
+
         if (showNotify) {
-          showToast(`已同步最新資料（${adminFaqs.length} 題 FAQ、${holidayItems.length} 筆行事曆）`, "success");
+          showToast(`已同步最新資料（${adminFaqs.length} 題 FAQ、${adminStudents.length} 筆學號、${holidayItems.length} 筆行事曆）`, "success");
         }
       } catch (err) {
         showToast(err.message || "讀取資料發生問題", "error");
@@ -2433,7 +2761,343 @@
       showToast(rows.length ? `停課行事曆已更新（共 ${rows.length} 筆）！` : "已恢復使用內建 2027 預設行事曆", "success");
     }
 
-    /* ---------------- 4. 首頁輪播照片 ---------------- */
+    /* ---------------- 4. SOLA 學號名單維護 ---------------- */
+    function maskPhoneShort(phone) {
+      const digits = String(phone || "").replace(/[^0-9]/g, "");
+      if (digits.length >= 8) return `${digits.slice(0, 4)}••••${digits.slice(-2)}`;
+      return digits || "0912••••78";
+    }
+
+    function updateStudentPreview() {
+      const name = document.getElementById("stuName")?.value.trim() || "王小明";
+      const phone = document.getElementById("stuPhone")?.value.trim() || "0912345678";
+      const cls = document.getElementById("stuClass")?.value.trim() || "夏恩學員";
+      const acc = document.getElementById("stuAccount")?.value.trim() || "SH2026001";
+      const active = document.getElementById("stuActive")?.value !== "false";
+      const customHint = document.getElementById("stuPwdHint")?.value.trim() || "";
+
+      document.getElementById("previewStuName").textContent = name;
+      document.getElementById("previewStuClass").textContent = cls;
+      document.getElementById("previewStuAccount").textContent = acc;
+      document.getElementById("previewStuPwd").textContent = customHint || `家長留存電話（${maskPhoneShort(phone)}）`;
+
+      const badge = document.getElementById("previewStuStatusBadge");
+      if (badge) {
+        badge.textContent = active ? "啟用查詢中" : "已停用（前台查無資料）";
+        badge.style.background = active ? "var(--ok-bg)" : "#F3F4F6";
+        badge.style.color = active ? "var(--ok-green)" : "var(--text-muted)";
+      }
+
+      const activeCount = adminStudents.filter((s) => s.is_active !== false).length;
+      const classSet = new Set(adminStudents.map((s) => String(s.class_name || "").trim()).filter(Boolean));
+      document.getElementById("statStuTotal").textContent = String(adminStudents.length);
+      document.getElementById("statStuActive").textContent = String(activeCount);
+      document.getElementById("statStuClasses").textContent = String(classSet.size);
+    }
+
+    function resetStudentForm() {
+      document.getElementById("stuId").value = "";
+      document.getElementById("stuName").value = "";
+      document.getElementById("stuPhone").value = "";
+      document.getElementById("stuClass").value = "";
+      document.getElementById("stuAccount").value = "";
+      document.getElementById("stuActive").value = "true";
+      document.getElementById("stuPwdHint").value = "";
+      document.getElementById("studentFormHeading").textContent = "新增學生學號";
+      document.getElementById("btnSaveStudent").textContent = "💾 儲存學生資料";
+      document.getElementById("studentEditingBanner").classList.add("hidden");
+      renderAdminStudentList();
+      updateStudentPreview();
+    }
+
+    function editStudent(id) {
+      const item = adminStudents.find((s) => s.id === id);
+      if (!item) return;
+      document.getElementById("stuId").value = String(item.id);
+      document.getElementById("stuName").value = item.student_name || "";
+      document.getElementById("stuPhone").value = item.parent_phone || "";
+      document.getElementById("stuClass").value = item.class_name || "";
+      document.getElementById("stuAccount").value = item.sola_account || "";
+      document.getElementById("stuActive").value = item.is_active === false ? "false" : "true";
+      document.getElementById("stuPwdHint").value = item.password_hint || "";
+      document.getElementById("studentFormHeading").textContent = "編輯學生學號";
+      document.getElementById("btnSaveStudent").textContent = "💾 儲存修改";
+      document.getElementById("studentEditingLabel").textContent = `✏️ 正在編輯：「${item.student_name}」（${item.sola_account}）`;
+      document.getElementById("studentEditingBanner").classList.remove("hidden");
+      renderAdminStudentList();
+      updateStudentPreview();
+      setMobileMode("edit");
+      document.getElementById("studentEditorCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function saveStudent() {
+      if (!sb) return;
+      const idVal = document.getElementById("stuId").value;
+      const student_name = document.getElementById("stuName").value.trim();
+      const parent_phone = document.getElementById("stuPhone").value.replace(/[^0-9]/g, "").trim();
+      const class_name = document.getElementById("stuClass").value.trim();
+      const sola_account = document.getElementById("stuAccount").value.trim();
+      const password_hint = document.getElementById("stuPwdHint").value.trim();
+      const is_active = document.getElementById("stuActive").value === "true";
+
+      if (!student_name || !sola_account || parent_phone.length < 8) {
+        return showToast("請完整填寫「學生姓名」、「家長電話（至少 8 碼數字）」與「學號」", "error");
+      }
+
+      const payload = {
+        student_name,
+        parent_phone,
+        class_name,
+        sola_account,
+        password_hint,
+        is_active,
+        updated_at: new Date().toISOString()
+      };
+
+      const btn = document.getElementById("btnSaveStudent");
+      btn.disabled = true;
+      const { error } = idVal
+        ? await sb.from("sola_students").update(payload).eq("id", Number(idVal))
+        : await sb.from("sola_students").insert(payload);
+      btn.disabled = false;
+
+      if (error) {
+        const msg = String(error.message || "");
+        if (error.code === "42P01" || error.code === "PGRST205" || msg.includes("schema cache")) {
+          return showToast("Supabase 尚未同步到新資料表，請先點右上角「重新同步」或等 5 秒後再試一次", "error");
+        }
+        return showToast(`儲存學生資料失敗：${msg}`, "error");
+      }
+      studentsTableMissing = false;
+      document.getElementById("studentsTableMissingBanner")?.classList.add("hidden");
+      await writeAudit(idVal ? "update_sola_student" : "create_sola_student", {
+        student_name,
+        class_name,
+        sola_account
+      });
+      showToast(idVal ? `已更新「${student_name}」的學號資料` : `已新增「${student_name}」的學號資料`, "success");
+      resetStudentForm();
+      await loadAllData(false);
+    }
+
+    async function toggleStudentActive(id, nextActive) {
+      if (!sb) return;
+      const item = adminStudents.find((s) => s.id === id);
+      const { error } = await sb.from("sola_students").update({
+        is_active: nextActive,
+        updated_at: new Date().toISOString()
+      }).eq("id", id);
+      if (error) return showToast(`切換狀態失敗：${error.message}`, "error");
+      await writeAudit("toggle_sola_student", {
+        student_name: item?.student_name || "",
+        is_active: nextActive
+      });
+      showToast(nextActive ? `已重新啟用「${item?.student_name || ""}」查詢` : `已停用「${item?.student_name || ""}」查詢`, "success");
+      await loadAllData(false);
+    }
+
+    async function deleteStudent(id) {
+      if (!sb) return;
+      const item = adminStudents.find((s) => s.id === id);
+      const ok = await askConfirm(
+        "確定要永久刪除這筆學生資料？",
+        `「${item?.student_name || ""}（${item?.sola_account || ""}）」刪除後無法復原；若學生離班，建議改按「停用」。`,
+        "確定刪除",
+        true
+      );
+      if (!ok) return;
+
+      const { error } = await sb.from("sola_students").delete().eq("id", id);
+      if (error) return showToast(`刪除失敗：${error.message}`, "error");
+      if (String(document.getElementById("stuId").value) === String(id)) {
+        resetStudentForm();
+      }
+      await writeAudit("delete_sola_student", {
+        student_name: item?.student_name || "",
+        sola_account: item?.sola_account || ""
+      });
+      showToast("已刪除該筆學生資料", "success");
+      await loadAllData(false);
+    }
+
+    function renderStudentClassFilter() {
+      const sel = document.getElementById("stuFilterClass");
+      if (!sel) return;
+      const prev = sel.value || "all";
+      const classes = Array.from(new Set(adminStudents.map((s) => String(s.class_name || "").trim()).filter(Boolean))).sort();
+      sel.innerHTML = `<option value="all">全部班級（${classes.length}）</option>` +
+        classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      sel.value = classes.includes(prev) ? prev : "all";
+    }
+
+    function renderAdminStudentList() {
+      const box = document.getElementById("adminStudentList");
+      const summary = document.getElementById("studentListSummary");
+      if (!box) return;
+
+      const statusFilter = document.getElementById("stuFilterStatus")?.value || "all";
+      const classFilter = document.getElementById("stuFilterClass")?.value || "all";
+      const kw = (document.getElementById("stuSearchInput")?.value || "").trim().toLowerCase();
+      const editingId = document.getElementById("stuId").value;
+
+      const filtered = adminStudents.filter((s) => {
+        if (statusFilter === "active" && s.is_active === false) return false;
+        if (statusFilter === "inactive" && s.is_active !== false) return false;
+        if (classFilter !== "all" && String(s.class_name || "").trim() !== classFilter) return false;
+        if (!kw) return true;
+        return (
+          String(s.student_name || "").toLowerCase().includes(kw) ||
+          String(s.parent_phone || "").toLowerCase().includes(kw) ||
+          String(s.sola_account || "").toLowerCase().includes(kw) ||
+          String(s.class_name || "").toLowerCase().includes(kw)
+        );
+      });
+
+      summary.textContent = kw || statusFilter !== "all" || classFilter !== "all"
+        ? `篩選結果 ${filtered.length} / 共 ${adminStudents.length} 位`
+        : `共 ${adminStudents.length} 位`;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-preview-box">${adminStudents.length ? "找不到符合篩選條件的學生資料。" : "目前尚未建立任何學生學號，請由上方新增或批次匯入。"}</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map((s) => {
+        const isActive = s.is_active !== false;
+        return `
+          <div class="student-item-card ${String(s.id) === editingId ? "is-editing" : ""} ${!isActive ? "is-inactive" : ""}">
+            <div style="flex:1; min-width:210px;">
+              <div class="faq-item-meta">
+                <strong style="font-size:0.94rem; color:var(--text-main);">${escapeHtml(s.student_name)}</strong>
+                ${s.class_name ? `<span class="pill-badge">${escapeHtml(s.class_name)}</span>` : ""}
+                <span class="pill-badge ${isActive ? "pill-green" : "pill-gray"}">${isActive ? "啟用中" : "已停用"}</span>
+              </div>
+              <div class="student-meta-line">
+                <span>學號：<span class="mono-code">${escapeHtml(s.sola_account)}</span></span>
+                <span>家長電話：${escapeHtml(s.parent_phone)}</span>
+              </div>
+            </div>
+            <div class="faq-item-actions">
+              <button type="button" class="btn btn-soft btn-sm" onclick="editStudent(${s.id})">編輯</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleStudentActive(${s.id}, ${!isActive})">${isActive ? "停用" : "啟用"}</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteStudent(${s.id})">刪除</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function parseBatchStudentRows(rawText) {
+      const lines = String(rawText || "").replace(/^\uFEFF/, "").split(/\r?\n/);
+      const valid = [];
+      let skipped = 0;
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const cols = trimmed.includes("\t")
+          ? trimmed.split("\t").map((c) => c.trim().replace(/^"|"$/g, ""))
+          : trimmed.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+        // 自動略過標題列
+        if (idx === 0 && (cols[0].includes("姓名") || cols[0].toLowerCase().includes("student_name"))) return;
+        const student_name = (cols[0] || "").trim();
+        const parent_phone = (cols[1] || "").replace(/[^0-9]/g, "").trim();
+        const class_name = (cols[2] || "").trim();
+        const sola_account = (cols[3] || "").trim();
+        const password_hint = (cols[4] || "").trim();
+        if (student_name && parent_phone.length >= 8 && sola_account) {
+          valid.push({ student_name, parent_phone, class_name, sola_account, password_hint, is_active: true });
+        } else {
+          skipped++;
+        }
+      });
+      return { valid, skipped };
+    }
+
+    function updateBatchParseSummary() {
+      const el = document.getElementById("stuBatchSummary");
+      const raw = document.getElementById("stuBatchInput")?.value || "";
+      if (!raw.trim()) {
+        el.textContent = "貼上 Excel 表格內容或選擇 CSV 檔後，會顯示可匯入筆數。";
+        return;
+      }
+      const { valid, skipped } = parseBatchStudentRows(raw);
+      el.textContent = `解析完成：可匯入 ${valid.length} 筆${skipped ? `（略過格式不完整 ${skipped} 行）` : ""}`;
+    }
+
+    function handleStudentCsvFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("stuBatchInput").value = String(reader.result || "");
+        updateBatchParseSummary();
+        showToast(`已載入檔案「${file.name}」，請確認筆數後按「批次匯入名單」`, "info");
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    async function importStudentsBatch() {
+      if (!sb) return;
+      const raw = document.getElementById("stuBatchInput")?.value || "";
+      const { valid, skipped } = parseBatchStudentRows(raw);
+      if (!valid.length) {
+        return showToast("沒有可匯入的有效資料，請確認每行包含「姓名、家長電話(8碼以上)、班級、學號」", "error");
+      }
+
+      const ok = await askConfirm(
+        `確定批次匯入 ${valid.length} 筆學生資料？`,
+        `將新增 ${valid.length} 筆學號資料至資料庫${skipped ? `（略過 ${skipped} 筆不完整資料）` : ""}。`,
+        "開始匯入",
+        false
+      );
+      if (!ok) return;
+
+      const btn = document.getElementById("btnBatchImportStudents");
+      btn.disabled = true;
+      btn.textContent = "匯入中…";
+      const { error } = await sb.from("sola_students").insert(valid);
+      btn.disabled = false;
+      btn.textContent = "批次匯入名單";
+
+      if (error) return showToast(`批次匯入失敗：${error.message}`, "error");
+      studentsTableMissing = false;
+      document.getElementById("studentsTableMissingBanner")?.classList.add("hidden");
+      document.getElementById("stuBatchInput").value = "";
+      updateBatchParseSummary();
+      await writeAudit("import_sola_students", { count: valid.length });
+      showToast(`已成功匯入 ${valid.length} 筆學生學號！`, "success");
+      await loadAllData(false);
+    }
+
+    function downloadStudentCsvTemplate() {
+      const csv = "\uFEFF學生姓名,家長電話,班級,學號,自訂密碼提示\n王小明,0912345678,ESL 1A,SH2026001,\n陳小美,0922333444,兒童英語 2B,SH2026002,\n";
+      triggerCsvDownload(csv, "sola_students_template.csv");
+    }
+
+    function exportStudentsCsv() {
+      if (!adminStudents.length) return showToast("目前沒有可匯出的學生名單", "info");
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = "學生姓名,家長電話,班級,學號,狀態,自訂密碼提示";
+      const rows = adminStudents.map((s) =>
+        [s.student_name, s.parent_phone, s.class_name, s.sola_account, s.is_active === false ? "停用" : "啟用", s.password_hint].map(esc).join(",")
+      );
+      triggerCsvDownload("\uFEFF" + [header, ...rows].join("\n"), `sola_students_${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    function triggerCsvDownload(content, filename) {
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------------- 5. 首頁輪播照片 ---------------- */
     function renderCarouselAdmin() {
       const box = document.getElementById("carouselAdminList");
       document.getElementById("count-carousel").textContent = String(carouselItems.length);
@@ -2584,7 +3248,7 @@
 
     /* ---------------- 5. 首頁選單卡片與外部連結 ---------------- */
     function isInternalTarget(target) {
-      return ["faq", "lost", "calendar", "sola", "line", "install"].includes(String(target || "").trim());
+      return ["faq", "lost", "calendar", "sola", "lookup", "line", "install"].includes(String(target || "").trim());
     }
 
     function renderMenuCardsAdmin() {
@@ -2596,6 +3260,9 @@
         const isInternal = isInternalTarget(target);
         const selectVal = isInternal ? target : "__external__";
         const isVisible = c.visible !== false;
+        const targetOptions = target === "lost"
+          ? [{ value: "lost", label: "失物招領（舊版已停用）" }, ...INTERNAL_TARGET_OPTIONS]
+          : INTERNAL_TARGET_OPTIONS;
 
         return `
           <div class="item-box" style="${!isVisible ? "opacity:0.72;" : ""}">
@@ -2627,7 +3294,7 @@
               <div>
                 <label class="form-label">點擊後前往</label>
                 <select class="form-select" onchange="onMenuTargetSelect(${idx}, this.value)">
-                  ${INTERNAL_TARGET_OPTIONS.map((opt) => `<option value="${opt.value}" ${selectVal === opt.value ? "selected" : ""}>${opt.label}</option>`).join("")}
+                  ${targetOptions.map((opt) => `<option value="${opt.value}" ${selectVal === opt.value ? "selected" : ""}>${opt.label}</option>`).join("")}
                 </select>
               </div>
               <div class="${isInternal ? "hidden" : ""}">
@@ -2757,20 +3424,92 @@
       if (!box) return;
       const lineUrl = document.getElementById("officialLineUrl").value.trim();
       const calUrl = document.getElementById("calendarEmbedUrl").value.trim();
-      const lostUrl = document.getElementById("lostFoundEmbedUrl").value.trim();
 
       const pill = (ok) => `<span class="pill-badge ${ok ? "pill-green" : "pill-gray"}">${ok ? "已設定" : "未設定"}</span>`;
       box.innerHTML = `
         <div class="item-box" style="background:var(--surface);">
           <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">官方 LINE 連結</span>${pill(!!lineUrl)}</div>
           <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">Google 行事曆嵌入</span>${pill(!!calUrl)}</div>
-          <div class="item-box-head"><span style="font-weight:600; font-size:0.84rem;">失物招領簡報嵌入</span>${pill(!!lostUrl)}</div>
         </div>
-        ${lostUrl && /^https?:\/\//i.test(lostUrl) ? `
-          <div class="mock-section-label">失物招領簡報即時預覽</div>
-          <div class="embed-mini-16x9"><iframe src="${escapeHtml(lostUrl)}" title="失物招領預覽" loading="lazy"></iframe></div>
-        ` : ""}
       `;
+    }
+
+    function getFrontendBaseUrl() {
+      try {
+        const url = new URL("./index.html", window.location.href);
+        url.search = "";
+        url.hash = "";
+        return url.href;
+      } catch (e) {
+        return "./index.html";
+      }
+    }
+
+    function copyAdminText(text, successMsg) {
+      const done = (ok) => showToast(ok ? successMsg : "複製失敗，請手動選取網址複製", ok ? "success" : "error");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => done(true), () => fallbackCopyAdminText(text, done));
+      } else {
+        fallbackCopyAdminText(text, done);
+      }
+    }
+
+    function fallbackCopyAdminText(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { cb(Boolean(document.execCommand("copy"))); } catch (e) { cb(false); }
+      finally { document.body.removeChild(ta); }
+    }
+
+    function renderDeepLinksHelper() {
+      const box = document.getElementById("deepLinksList");
+      if (!box) return;
+      const base = getFrontendBaseUrl();
+      const items = [
+        { label: "首頁（新生家長小幫手）", desc: "新生報名時發送的總入口", url: base },
+        { label: "直接查詢 SOLA 學號", desc: "點開直接彈出學號核對視窗（適合 LINE 圖文選單）", url: `${base}#lookup` },
+        { label: "常見問題 FAQ", desc: "開課、接送、用品、安親與收費 30 題", url: `${base}#faq` },
+        { label: "停課行事曆", desc: "放假順延說明與年度連假總覽", url: `${base}#calendar` },
+        { label: "SOLA 下載與開通教學", desc: "MyET 與 SOLA 四步驟安裝開通說明", url: `${base}#sola` }
+      ];
+      box.innerHTML = items.map((item, idx) => `
+        <div class="item-box" style="background:var(--surface); padding:10px 12px;">
+          <div class="item-box-head">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; font-size:0.86rem; color:var(--text-main);">${escapeHtml(item.label)}</div>
+              <div style="font-size:0.77rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(item.desc)}</div>
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.76rem; color:var(--shane-navy); margin-top:4px; word-break:break-all;">${escapeHtml(item.url)}</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyDeepLinkByIdx(${idx})">複製連結</button>
+          </div>
+        </div>
+      `).join("");
+      window.__ADMIN_DEEP_LINKS = items;
+    }
+
+    function copyDeepLinkByIdx(idx) {
+      const item = (window.__ADMIN_DEEP_LINKS || [])[idx];
+      if (!item) return;
+      copyAdminText(item.url, `已複製「${item.label}」直達連結！`);
+    }
+
+    function copyHolidayAutoReplyTemplate() {
+      const base = getFrontendBaseUrl();
+      const template = [
+        "您好，目前為休假／非上班時間，老師將於上班日依序回覆。",
+        "若是「請假或接送異動」，請直接留言（孩子姓名、班級與日期），我們上班日開門會優先處理確認。",
+        "",
+        "若是急需查詢以下資訊，可直接點擊即時查閱：",
+        `・查詢 SOLA / MyET 學號：${base}#lookup`,
+        `・今年停課行事曆：${base}#calendar`,
+        `・新生與家長常見 FAQ：${base}#faq`
+      ].join("\n");
+      copyAdminText(template, "已複製休假自動回覆文案範本，可直接貼到 LINE 官方帳號！");
     }
 
     async function saveLinksConfig() {
@@ -2778,8 +3517,7 @@
       const now = new Date().toISOString();
       const rows = [
         { key: "officialLineUrl", value: document.getElementById("officialLineUrl").value.trim(), updated_at: now },
-        { key: "calendarEmbedUrl", value: document.getElementById("calendarEmbedUrl").value.trim(), updated_at: now },
-        { key: "lostFoundEmbedUrl", value: document.getElementById("lostFoundEmbedUrl").value.trim(), updated_at: now }
+        { key: "calendarEmbedUrl", value: document.getElementById("calendarEmbedUrl").value.trim(), updated_at: now }
       ];
       const { error } = await sb.from("site_config").upsert(rows, { onConflict: "key" });
       if (error) return showToast(`連結儲存失敗：${error.message}`, "error");
@@ -2801,13 +3539,22 @@
         update_faq: "修改常見 FAQ",
         delete_faq: "刪除常見 FAQ",
         toggle_faq: "切換 FAQ 顯示狀態",
-        reorder_faq: "調整 FAQ 順序"
+        reorder_faq: "調整 FAQ 順序",
+        create_sola_student: "新增 SOLA 學生學號",
+        update_sola_student: "修改 SOLA 學生學號",
+        toggle_sola_student: "切換 SOLA 學號查詢狀態",
+        delete_sola_student: "刪除 SOLA 學生學號",
+        import_sola_students: "批次匯入 SOLA 學生學號"
       };
       return map[action] || action || "系統操作";
     }
 
     function formatAuditDetail(action, detail) {
       if (!detail || typeof detail !== "object") return "";
+      if (detail.student_name) {
+        if (action === "toggle_sola_student") return `學生「${detail.student_name}」→ ${detail.is_active ? "啟用查詢" : "停用查詢"}`;
+        return `學生「${detail.student_name}」${detail.sola_account ? `（學號 ${detail.sola_account}）` : ""}`;
+      }
       if (detail.question) {
         if (action === "toggle_faq") return `題目「${detail.question}」→ ${detail.is_visible ? "上架顯示" : "設為隱藏"}`;
         if (action === "reorder_faq") return `題目「${detail.question}」${detail.direction || ""}`;
