@@ -246,14 +246,28 @@
     /* 中小螢幕與手機自動折成緊湊兩層（標題＋LINE 在上、橫向分頁列在下），確保文字絕不裁切 */
     .mobile-nav-bar {
       display: none;
+      position: relative;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding: 4px 12px 6px;
     }
+    .mobile-nav-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      background: linear-gradient(to right, rgba(11, 35, 88, 0), var(--navy) 82%);
+      pointer-events: none;
+    }
+    .mobile-nav-bar .header-nav {
+      padding-right: 26px;
+    }
     @media (max-width: 1080px) {
-      .header-inner { min-height: 56px; padding: 0 16px; gap: 10px; }
+      .header-inner { min-height: 54px; padding: 0 16px; gap: 10px; }
       .header-inner .header-nav { display: none; }
       .mobile-nav-bar { display: block; }
-      .mobile-nav-bar .nav-link { min-height: 40px; padding: 8px 12px; }
+      .mobile-nav-bar .nav-link { min-height: 38px; padding: 7px 11px; }
       .brand-btn { min-width: 0; }
       .brand-title { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
     }
@@ -276,7 +290,7 @@
       gap: 16px;
     }
     @media (max-width: 640px) {
-      .masthead-inner { padding: 20px 16px 24px; gap: 14px; }
+      .masthead-inner { padding: 16px 16px 20px; gap: 12px; }
     }
 
     .masthead-copy {
@@ -372,7 +386,7 @@
       gap: 28px;
     }
     @media (max-width: 640px) {
-      .main-container { padding: 20px 16px 52px; gap: 22px; }
+      .main-container { padding: 16px 16px 48px; gap: 16px; }
     }
 
     .fade-in { animation: fadeIn 180ms var(--ease-out); }
@@ -381,13 +395,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 置頂公告條（乾淨細線，無多餘紅框感） */
+    /* 置頂公告條（桌機單行並排、手機改為緊湊上下堆疊） */
     .notice-strip {
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-left: 4px solid var(--crimson);
       border-radius: var(--radius-sm);
-      padding: 16px 20px;
+      padding: 15px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -405,6 +419,23 @@
       font-size: var(--text-body);
       flex: 1;
       min-width: 220px;
+    }
+    @media (max-width: 680px) {
+      .notice-strip {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 15px;
+      }
+      .notice-title {
+        font-size: var(--text-sm);
+        line-height: 1.35;
+      }
+      .notice-text {
+        min-width: 0;
+        line-height: 1.55;
+      }
+      #view-home { gap: 16px !important; }
     }
 
     /* 服務導覽清單（無盒中盒、無裝飾圓角標籤、無例行箭頭） */
