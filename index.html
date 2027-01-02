@@ -26,24 +26,24 @@
     :root {
       --shane-navy: #0D2B6B;
       --shane-navy-dark: #081E4D;
-      --shane-navy-soft: #EEF2F9;
-      --shane-red: #B91C1C;
-      --shane-red-light: #FEF2F2;
-      --shane-bg: #F5F6F8;
+      --shane-navy-soft: #EDF1F8;
+      --shane-red: #B4232C;
+      --shane-red-light: #FDF2F2;
+      --shane-bg: #F6F5F0;
       --line-green: #06B84F;
       --line-green-dark: #059B42;
       --surface: #FFFFFF;
-      --surface-subtle: #F8FAFC;
-      --text-main: #111827;
-      --text-secondary: #374151;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --surface-subtle: #FAF9F5;
+      --text-main: #161B26;
+      --text-secondary: #3E4656;
+      --text-muted: #646C7C;
+      --border: #E5E3DC;
+      --border-strong: #D2CFC6;
+      --shadow-xs: 0 1px 2px rgba(22, 27, 38, 0.04);
+      --shadow-sm: 0 2px 8px rgba(22, 27, 38, 0.05);
       --shadow-md: 0 8px 20px rgba(13, 43, 107, 0.08);
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
       --radius-pill: 9999px;
     }
@@ -61,12 +61,17 @@
       background-color: var(--shane-bg);
       color: var(--text-main);
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--shane-navy);
+      outline-offset: 2px;
+    }
     .hidden { display: none !important; }
 
     /* 共用極簡 SVG 圖示尺寸 */
@@ -180,10 +185,10 @@
     }
     .header-line-btn:hover { background: var(--line-green-dark); }
 
-    /* 清爽底線分頁列 */
+    /* 清爽底線分頁列（接近 16px 自然字距） */
     .sticky-nav-wrap {
       background: var(--surface);
-      border-top: 1px solid #F3F4F6;
+      border-top: 1px solid var(--border);
     }
     .sticky-nav {
       max-width: 960px;
@@ -191,7 +196,7 @@
       padding: 0 14px;
       display: flex;
       align-items: stretch;
-      gap: 4px;
+      gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -203,13 +208,14 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 0;
       border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.95rem;
       font-weight: 600;
+      letter-spacing: 0;
       cursor: pointer;
       transition: color 0.16s ease, border-color 0.16s ease;
       flex-shrink: 0;
@@ -228,10 +234,30 @@
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 18px 56px;
+      padding: 24px 18px 64px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
+    }
+
+    .home-opening {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 2px 2px;
+    }
+    .home-opening h1 {
+      margin: 0;
+      font-size: clamp(1.38rem, 2.6vw, 1.72rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .home-opening p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
     }
 
     .fade-in { animation: fadeIn 0.2s ease-out; }
@@ -381,14 +407,12 @@
     }
     .carousel-dot.active { width: 22px; background: #fff; }
 
-    /* 首頁功能導覽區塊 */
-    .home-section-label {
-      font-size: 0.8rem;
+    /* 首頁功能導覽區塊（去眉標、去箭頭、留白分層） */
+    .home-section-heading {
+      margin: 8px 0 -6px;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 2px 0 -6px;
+      color: var(--text-main);
     }
 
     .menu-grid {
@@ -396,62 +420,39 @@
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 520px) {
+    @media (min-width: 560px) {
       .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    }
-    @media (min-width: 820px) {
-      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     }
 
     .menu-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-xs);
+      padding: 20px 22px;
       display: flex;
       align-items: flex-start;
       gap: 14px;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
-      position: relative;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
     .menu-card:hover {
-      border-color: #CBD5E1;
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
+      border-color: var(--shane-navy);
+      box-shadow: var(--shadow-sm);
     }
-    .menu-card:hover .menu-icon {
-      background: var(--shane-navy);
-      color: #FFFFFF;
-    }
-    .menu-card:hover .menu-arrow {
-      color: var(--shane-navy);
-      transform: translateX(2px);
-    }
-    .menu-card:active { transform: translateY(0); }
+    .menu-card:active { background: var(--surface-subtle); }
 
     .menu-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--shane-navy-soft);
+      width: 24px;
+      height: 24px;
       color: var(--shane-navy);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background 0.18s ease, color 0.18s ease;
+      margin-top: 2px;
     }
-    .menu-icon.accent-line {
-      background: #ECFDF5;
-      color: #059669;
-    }
-    .menu-card:hover .menu-icon.accent-line {
-      background: var(--line-green);
-      color: #FFFFFF;
-    }
+    .menu-icon.accent-line { color: var(--line-green-dark); }
 
     .menu-body {
       flex: 1;
@@ -460,25 +461,19 @@
     .menu-title-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .menu-title {
       font-weight: 700;
       color: var(--text-main);
-      font-size: 0.96rem;
+      font-size: 1.02rem;
       line-height: 1.35;
     }
     .menu-desc {
-      font-size: 0.81rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.45;
-    }
-    .menu-arrow {
-      color: #CBD5E1;
-      transition: color 0.18s ease, transform 0.18s ease;
-      flex-shrink: 0;
+      line-height: 1.5;
     }
 
     /* 頁面標題列與按鈕 */
@@ -1072,6 +1067,68 @@
       font-size: 0.88rem;
     }
 
+    /* SOLA 與安裝頁的留白分隔排版（去 01/02 徽章與巢狀小卡片） */
+    .editorial-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .editorial-step {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+    .editorial-step:first-child { border-top: 0; padding-top: 4px; }
+    .editorial-step:last-child { padding-bottom: 4px; }
+    .editorial-step-n {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--shane-navy);
+      line-height: 1.45;
+    }
+    .editorial-step-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .device-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .device-guide-col {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+    .device-guide-col:first-child { border-top: 0; padding-top: 4px; }
+    @media (min-width: 720px) {
+      .device-guide-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .device-guide-col {
+        padding: 4px 0 0;
+        border-top: 0;
+        border-left: 1px solid var(--border);
+        padding-left: 20px;
+      }
+      .device-guide-col:first-child { border-left: 0; padding-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* 頁尾與提示視窗 */
     .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 18px; margin-top: auto; }
     .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
@@ -1124,7 +1181,12 @@
     </div>
 
     <!-- 檢視 1：首頁 -->
-    <section id="view-home" class="fade-in sync-target" style="display:flex; flex-direction:column; gap:18px;">
+    <section id="view-home" class="fade-in sync-target" style="display:flex; flex-direction:column; gap:20px;">
+      <div class="home-opening">
+        <h1>新生與家長實用指南</h1>
+        <p>查閱開課接送、停課行事曆、SOLA 學號與常見問答。</p>
+      </div>
+
       <div class="banner">
         <div class="banner-header">
           <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -1133,19 +1195,14 @@
         <p class="banner-text" data-config="bannerText">2026 初級新班 8/31 開課；小一新生接送規定依各國小公告另行通知。</p>
       </div>
 
-      <div class="home-section-label">常用服務導覽</div>
-
       <div class="menu-grid" id="homeMenuGrid">
         <button type="button" class="menu-card" onclick="navigateTo('faq')">
           <div class="menu-icon">
             <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div class="menu-body">
-            <div class="menu-title-row">
-              <span class="menu-title">常見 FAQ</span>
-              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-            <div class="menu-desc">開課、接送、英語課與安親班 30 題</div>
+            <div class="menu-title-row"><span class="menu-title">常見 FAQ</span></div>
+            <div class="menu-desc">開課接送、上課用品、英語課、安親與繳費規定</div>
           </div>
         </button>
 
@@ -1154,11 +1211,8 @@
             <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           </div>
           <div class="menu-body">
-            <div class="menu-title-row">
-              <span class="menu-title">SOLA 說明與查學號</span>
-              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-            <div class="menu-desc">線上查詢學生學號、下載與開通步驟</div>
+            <div class="menu-title-row"><span class="menu-title">SOLA 說明與查學號</span></div>
+            <div class="menu-desc">查詢孩子學號、下載 MyET 與 SOLA 開通步驟</div>
           </div>
         </button>
 
@@ -1167,11 +1221,8 @@
             <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
           <div class="menu-body">
-            <div class="menu-title-row">
-              <span class="menu-title">停課行事曆</span>
-              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-            <div class="menu-desc">放假順延原則與 2027 連假總覽</div>
+            <div class="menu-title-row"><span class="menu-title">停課行事曆</span></div>
+            <div class="menu-desc">放假順延原則與 2027 年國定假日總覽</div>
           </div>
         </button>
 
@@ -1180,11 +1231,8 @@
             <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
           <div class="menu-body">
-            <div class="menu-title-row">
-              <span class="menu-title">官方 LINE 客服</span>
-              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-            <div class="menu-desc">請假、接送異動與聯絡行政老師</div>
+            <div class="menu-title-row"><span class="menu-title">官方 LINE 客服</span></div>
+            <div class="menu-desc">臨時請假、接送異動與聯繫行政老師</div>
           </div>
         </button>
 
@@ -1193,16 +1241,13 @@
             <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </div>
           <div class="menu-body">
-            <div class="menu-title-row">
-              <span class="menu-title">加入桌面教學</span>
-              <svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-            <div class="menu-desc">新增手機或電腦捷徑，隨時一鍵開啟</div>
+            <div class="menu-title-row"><span class="menu-title">加入桌面教學</span></div>
+            <div class="menu-desc">將網頁新增至手機或電腦桌面捷徑</div>
           </div>
         </button>
       </div>
 
-      <div id="homeCarouselLabel" class="home-section-label hidden">校園花絮</div>
+      <h2 id="homeCarouselLabel" class="home-section-heading hidden">校園花絮</h2>
 
       <div id="homeCarousel" class="carousel-wrap hidden" aria-label="校園照片輪播">
         <div id="carouselTrack" class="carousel-track"></div>
@@ -1223,9 +1268,9 @@
           <h2 id="faqHeading" class="section-title">常見問題 FAQ</h2>
           <span id="faqCountBadge" class="pill-badge">共 30 題</span>
         </div>
-        <button type="button" id="searchReturnBtn" class="btn btn-outline hidden" style="padding:6px 12px; font-size:0.82rem;" onclick="clearSearch()">
+        <button type="button" id="searchReturnBtn" class="btn btn-outline hidden" style="padding:6px 12px; font-size:0.84rem;" onclick="clearSearch()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          <span>結束搜尋並返回</span>
+          <span>返回原頁</span>
         </button>
       </div>
 
@@ -1307,10 +1352,9 @@
         </div>
 
         <div id="holidayAccordion" class="accordion-item active">
-          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
             <div>
-              <span class="pill-badge pill-red">年度總覽</span>
-              <div class="accordion-q">2027 年國定假日與連假總覽表</div>
+              <div class="accordion-q" style="margin-top:0;">2027 年國定假日與連假總覽表</div>
             </div>
             <span class="accordion-arrow">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1339,18 +1383,17 @@
     </section>
 
     <!-- 檢視 5：SOLA APP 使用說明 -->
-    <section id="view-sola" class="hidden fade-in" style="display:flex; flex-direction:column; gap:18px;">
+    <section id="view-sola" class="hidden fade-in" style="display:flex; flex-direction:column; gap:20px;">
       <div class="sola-hero">
-        <span class="sola-hero-tag">數位學習平台</span>
-        <h2>SOLA 夏恩雲端學院 App</h2>
-        <p>專為夏恩學員打造，整合課本、讀本音檔與口說作業，讓孩子課後隨時高效預習與複習。</p>
+        <h2 style="margin-top:0;">SOLA 夏恩雲端學院 App</h2>
+        <p>收錄課本與讀本音檔及 MyET 口說練習，供學員課後預習與複習。</p>
         <div class="sola-hero-actions">
-          <button type="button" class="btn btn-hero-white" onclick="openSolaLookupModal()">
+          <button type="button" class="btn btn-hero-white" onclick="openSolaLookupModal(this)">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>查詢孩子的學號</span>
+            <span>查詢學號</span>
           </button>
           <button type="button" class="btn btn-hero-ghost" onclick="goToSolaSteps()">
-            <span>下載與開通步驟</span>
+            <span>看開通步驟</span>
           </button>
         </div>
       </div>
@@ -1358,57 +1401,60 @@
       <div id="solaStepsCard" class="card">
         <div class="section-header" style="margin-bottom:14px;">
           <div>
-            <h3 class="section-title" style="font-size:1.05rem;">下載與開通四步驟</h3>
-            <p class="section-subtitle">初次使用請先透過 MyET 開通課程，日後統一由 SOLA APP 登入即可。</p>
+            <h3 class="section-title" style="font-size:1.08rem;">下載與開通四步驟</h3>
+            <p class="section-subtitle">初次使用請先透過 MyET 開通課程，日後統一由 SOLA 登入。</p>
           </div>
-          <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.82rem;" onclick="openSolaLookupModal()">
+          <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.84rem;" onclick="openSolaLookupModal(this)">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span>查詢學號</span>
           </button>
         </div>
 
-        <div class="step-card">
-          <div class="step-header">
-            <span class="step-num">01</span>
-            <span class="step-title">先下載 MyET APP 開通課程</span>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-android" data-href="myetAndroidUrl" href="#">Android 下載 MyET</a>
-            <a class="btn btn-ios" data-href="myetIosUrl" href="#">iPhone 下載 MyET</a>
-          </div>
-          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
-            「<strong>選擇伺服器</strong>」&gt;「<strong>台灣各機關專屬伺服器</strong>」選擇「<strong style="color:var(--shane-red);">夏恩英語</strong>」。接著使用學號與家長電話登入，刮開隨同 STEP 教材發下之授權卡，輸入序號開通本期所有教材課程。
-          </p>
-          <button type="button" class="step-inline-link" onclick="openSolaLookupModal()">忘記孩子的學號？點此快速查詢 →</button>
-        </div>
-        <div class="step-card">
-          <div class="step-header">
-            <span class="step-num">02</span>
-            <span class="step-title">再下載 SOLA App</span>
-          </div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-android" data-href="solaAndroidUrl" href="#">Android 下載 SOLA</a>
-            <a class="btn btn-ios" data-href="solaIosUrl" href="#">iPhone 下載 SOLA</a>
-          </div>
-        </div>
-        <div class="step-card">
-          <div class="step-header" style="margin-bottom:6px;">
-            <span class="step-num">03</span>
-            <span class="step-title">登入 SOLA</span>
-          </div>
-          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">帳號為「學號」，密碼為「家長電話」。</p>
-          <button type="button" class="step-inline-link" onclick="openSolaLookupModal()">查詢登入學號 →</button>
-        </div>
-        <div class="step-card" style="background:var(--shane-navy-soft); border-color:#DBE4F3; margin-bottom:0;">
-          <div class="step-header" style="margin-bottom:0;">
-            <span class="step-num">04</span>
-            <span class="step-title" style="color:var(--shane-navy);">日後僅需由 SOLA APP 單一入口即可使用所有功能</span>
-          </div>
-        </div>
+        <ol class="editorial-steps">
+          <li class="editorial-step">
+            <span class="editorial-step-n">1.</span>
+            <div>
+              <div class="editorial-step-title">先下載 MyET 開通課程</div>
+              <div class="btn-row">
+                <a class="btn btn-android" data-href="myetAndroidUrl" href="#">Android 下載 MyET</a>
+                <a class="btn btn-ios" data-href="myetIosUrl" href="#">iPhone 下載 MyET</a>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+                點「<strong>選擇伺服器</strong>」&gt;「<strong>台灣各機關專屬伺服器</strong>」選「<strong style="color:var(--shane-red);">夏恩英語</strong>」。使用學號與家長電話登入後，刮開 STEP 教材隨附授權卡並輸入序號開通本期課程。
+              </p>
+              <button type="button" class="step-inline-link" onclick="openSolaLookupModal(this)">查詢孩子的學號</button>
+            </div>
+          </li>
+          <li class="editorial-step">
+            <span class="editorial-step-n">2.</span>
+            <div>
+              <div class="editorial-step-title">下載 SOLA App</div>
+              <div class="btn-row" style="margin-bottom:0;">
+                <a class="btn btn-android" data-href="solaAndroidUrl" href="#">Android 下載 SOLA</a>
+                <a class="btn btn-ios" data-href="solaIosUrl" href="#">iPhone 下載 SOLA</a>
+              </div>
+            </div>
+          </li>
+          <li class="editorial-step">
+            <span class="editorial-step-n">3.</span>
+            <div>
+              <div class="editorial-step-title">登入 SOLA</div>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">帳號為學號，密碼為留存的家長電話。</p>
+              <button type="button" class="step-inline-link" onclick="openSolaLookupModal(this)">查詢登入學號</button>
+            </div>
+          </li>
+          <li class="editorial-step">
+            <span class="editorial-step-n">4.</span>
+            <div>
+              <div class="editorial-step-title" style="margin-bottom:0;">日後改由 SOLA 單一入口使用</div>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-secondary);">開通完成後，音檔、電子書與口說作業皆可在 SOLA 內直接開啟。</p>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div class="card">
-        <h3 class="section-title" style="font-size:1.05rem; margin-bottom:14px;">教學影片與專屬客服</h3>
+        <h3 class="section-title" style="font-size:1.08rem; margin-bottom:14px;">教學影片與專屬客服</h3>
         <div class="grid-3">
           <a class="btn btn-red" data-href="solaIntroVideoUrl" href="#">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -1422,37 +1468,6 @@
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>SOLA LINE 客服</span>
           </a>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="feature-card">
-          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div>
-            <div class="feature-title">有效率的學習系統</div>
-            <p class="feature-text">整合課本、讀本教材音檔與電子書，隨時預習複習，學習不中斷。</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div>
-            <div class="feature-title">強化聽說表達力</div>
-            <p class="feature-text">STEP 系列搭配 ShaneMyET 口說練習，提升發音準確度與口語流暢度。</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div>
-            <div class="feature-title">養成自主學習習慣</div>
-            <p class="feature-text">每日練習與進度追蹤，協助孩子建立穩定持續的課後學習節奏。</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-check"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div>
-            <div class="feature-title">全面素養提升</div>
-            <p class="feature-text">透過素養閱讀拓展字彙量與理解力，培養跨領域英語思考能力。</p>
-          </div>
         </div>
       </div>
     </section>
@@ -1484,60 +1499,60 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">新增至手機或電腦桌面</h2>
-            <p class="section-subtitle">建立桌面捷徑後，即可像專屬 App 一樣隨時一鍵開啟查詢。</p>
+            <p class="section-subtitle">將此網頁加到主畫面，之後點圖示即可開啟。</p>
           </div>
         </div>
 
         <div class="line-browser-tip">
           <div class="line-browser-tip-title">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>從 LINE 點開本頁？請先切換至 Safari 或 Chrome</span>
+            <span>從 LINE 開啟時，請先切換至 Safari 或 Chrome</span>
           </div>
           <ul>
-            <li>LINE 內建瀏覽器無法直接新增桌面捷徑，請先點選畫面<strong>右下角（或右上角）的「分享／⋮」圖示</strong>，選擇<strong>「以預設瀏覽器開啟」</strong>（iPhone 為 Safari，Android 為 Chrome）。</li>
-            <li>若找不到切換按鈕，可直接點下方按鈕複製網址，再貼到 Safari 或 Chrome 網址列開啟。</li>
+            <li>LINE 內建瀏覽器無法新增桌面捷徑。請點畫面<strong>右下角或右上角「分享／⋮」</strong>，選<strong>「以預設瀏覽器開啟」</strong>（iPhone 為 Safari，Android 為 Chrome）。</li>
+            <li>若找不到切換鍵，點下方複製網址再貼到瀏覽器開啟。</li>
           </ul>
           <div class="copy-url-row">
             <button type="button" class="btn btn-navy" style="padding:8px 14px; font-size:0.84rem;" onclick="copyCurrentUrl()">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>一鍵複製本頁網址</span>
+              <span>複製本頁網址</span>
             </button>
             <span id="copyUrlFeedback" class="copy-url-feedback hidden"></span>
           </div>
         </div>
 
-        <div class="grid-3">
-          <div class="step-card" style="margin-bottom:0;">
+        <div class="device-guide-grid">
+          <div class="device-guide-col">
             <div class="install-device-head">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <span>iPhone（Safari）</span>
             </div>
-            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
-              <li>使用 <strong>Safari 瀏覽器</strong> 打開本網頁。</li>
-              <li>點選底部中間的 <strong>「分享」圖示</strong>。</li>
-              <li>選擇 <strong>「加入主畫面」</strong>，按下新增即可完成。</li>
+            <ol style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-secondary);">
+              <li>以 <strong>Safari</strong> 打開本網頁。</li>
+              <li>點底部中央的<strong>「分享」</strong>圖示。</li>
+              <li>選擇<strong>「加入主畫面」</strong>並按新增。</li>
             </ol>
           </div>
-          <div class="step-card" style="margin-bottom:0;">
+          <div class="device-guide-col">
             <div class="install-device-head">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <span>Android（Chrome）</span>
             </div>
-            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
-              <li>使用 <strong>Chrome 瀏覽器</strong> 打開本網頁。</li>
-              <li>點選右上角的 <strong>「⋮」選單圖示</strong>。</li>
-              <li>選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong>。</li>
+            <ol style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-secondary);">
+              <li>以 <strong>Chrome</strong> 打開本網頁。</li>
+              <li>點右上角<strong>「⋮」</strong>選單。</li>
+              <li>選擇<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。</li>
             </ol>
           </div>
-          <div class="step-card" style="margin-bottom:0;">
+          <div class="device-guide-col">
             <div class="install-device-head">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               <span>電腦（Chrome / Edge）</span>
             </div>
-            <ol style="margin:0; padding-left:18px; font-size:0.86rem; color:var(--text-secondary);">
+            <ol style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-secondary);">
               <li><strong>Chrome：</strong>點右上角「⋮」→「儲存並分享」→「建立捷徑」。</li>
               <li><strong>Edge：</strong>點右上角「⋯」→「應用程式」→「將此網站安裝為應用程式」。</li>
-              <li>確認建立後，桌面即會出現專屬捷徑。</li>
+              <li>確認建立後桌面即出現捷徑。</li>
             </ol>
           </div>
         </div>
@@ -1773,14 +1788,26 @@
       updateGoogleCalendarIframe();
     }
 
-    function openNoticeModal(title, desc) {
+    let lastFocusedBeforeModal = null;
+    function getScrollBehavior() {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    }
+
+    function openNoticeModal(title, desc, triggerEl = null) {
+      lastFocusedBeforeModal = triggerEl || document.activeElement;
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("noticeModal").classList.remove("hidden");
+      const modal = document.getElementById("noticeModal");
+      modal.classList.remove("hidden");
+      modal.querySelector("button")?.focus();
     }
 
     function closeNoticeModal() {
       document.getElementById("noticeModal").classList.add("hidden");
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
+      }
     }
 
     let pendingOpenLookupModal = false;
@@ -1895,7 +1922,12 @@
         const target = btn.getAttribute("data-nav");
         const isActive = !searchKeyword && target === currentView;
         btn.classList.toggle("active", isActive);
-        if (isActive) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (isActive) {
+          btn.setAttribute("aria-current", "page");
+          btn.scrollIntoView({ behavior: getScrollBehavior(), inline: "center", block: "nearest" });
+        } else {
+          btn.removeAttribute("aria-current");
+        }
       });
 
       const faqHeading = document.getElementById("faqHeading");
@@ -2022,7 +2054,7 @@
 
       listEl.innerHTML = items.map((item) => `
         <div class="accordion-item ${isSearch ? "active" : ""}">
-          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+          <button type="button" class="accordion-trigger" aria-expanded="${isSearch ? "true" : "false"}" onclick="toggleAccordion(this)">
             <div>
               <span class="pill-badge">${escapeHtml(stripLeadingEmoji(item.category))}</span>
               <div class="accordion-q">${escapeHtml(item.q)}</div>
@@ -2047,7 +2079,9 @@
     }
 
     function toggleAccordion(btn) {
-      btn.closest(".accordion-item").classList.toggle("active");
+      const item = btn.closest(".accordion-item");
+      const expanded = item.classList.toggle("active");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
     }
 
     function renderTodayDate() {
@@ -2123,20 +2157,25 @@
       `).join("");
     }
 
-    function openSolaLookupModal() {
+    function openSolaLookupModal(triggerEl = null) {
       const modal = document.getElementById("solaLookupModal");
       if (!modal) return;
+      lastFocusedBeforeModal = triggerEl || document.activeElement;
       modal.classList.remove("hidden");
       const nameInput = document.getElementById("lookupName");
-      if (nameInput) setTimeout(() => nameInput.focus(), 60);
+      if (nameInput) setTimeout(() => nameInput.focus(), 40);
     }
 
-    function closeSolaLookupModal() {
+    function closeSolaLookupModal(restoreFocus = true) {
       const modal = document.getElementById("solaLookupModal");
       if (modal) modal.classList.add("hidden");
       const currentHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
       if (currentHash === "lookup" || currentHash === "sola-lookup") {
         updateUrlHash(currentView || "sola");
+      }
+      if (restoreFocus && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
       }
     }
 
@@ -2153,9 +2192,9 @@
     }
 
     function goToSolaSteps() {
-      closeSolaLookupModal();
+      closeSolaLookupModal(false);
       const target = document.getElementById("solaStepsCard");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target) target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
     }
 
     function maskPhoneDisplay(phone) {
@@ -2191,7 +2230,7 @@
             </div>
             <div id="copyFeedback" class="hidden" style="font-size:0.82rem; font-weight:600; color:#047857;"></div>
             <div class="cred-card-actions">
-              <button type="button" class="btn btn-navy" style="flex:1; padding:8px 12px; font-size:0.82rem;" onclick="goToSolaSteps()">前往開通步驟 01</button>
+              <button type="button" class="btn btn-navy" style="flex:1; padding:8px 12px; font-size:0.82rem;" onclick="goToSolaSteps()">看開通步驟</button>
               <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="resetSolaLookup()">清除結果</button>
             </div>
           </div>
@@ -2462,7 +2501,6 @@
       });
 
       const internalViews = ["home", "faq", "lost", "calendar", "sola", "lookup", "line", "install"];
-      const arrowSvg = '<svg class="ico ico-sm menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
 
       if (!visibleCards.length) {
         grid.innerHTML = "";
@@ -2478,7 +2516,6 @@
             <div class="menu-body">
               <div class="menu-title-row">
                 <span class="menu-title">${title}</span>
-                ${arrowSvg}
               </div>
               <div class="menu-desc">${desc}</div>
             </div>

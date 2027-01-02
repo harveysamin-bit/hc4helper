@@ -11,10 +11,10 @@
     :root {
       --shane-navy: #0D2B6B;
       --shane-navy-dark: #081E4D;
-      --shane-navy-soft: #EEF2F9;
-      --shane-red: #B91C1C;
-      --shane-red-light: #FEF2F2;
-      --shane-bg: #F5F6F8;
+      --shane-navy-soft: #EDF1F8;
+      --shane-red: #B4232C;
+      --shane-red-light: #FDF2F2;
+      --shane-bg: #F6F5F0;
       --line-green: #06B84F;
       --line-green-dark: #059B42;
       --ok-green: #047857;
@@ -23,17 +23,17 @@
       --warn-bg: #FFFBEB;
       --warn-border: #FDE68A;
       --surface: #FFFFFF;
-      --surface-subtle: #F8FAFC;
-      --text-main: #111827;
-      --text-secondary: #374151;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --surface-subtle: #FAF9F5;
+      --text-main: #161B26;
+      --text-secondary: #3E4656;
+      --text-muted: #646C7C;
+      --border: #E5E3DC;
+      --border-strong: #D2CFC6;
+      --shadow-xs: 0 1px 2px rgba(22, 27, 38, 0.04);
+      --shadow-sm: 0 2px 8px rgba(22, 27, 38, 0.05);
       --shadow-md: 0 10px 24px rgba(13, 43, 107, 0.1);
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
       --radius-pill: 9999px;
     }
@@ -54,7 +54,18 @@
 
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--shane-navy);
+      outline-offset: 2px;
+    }
     .hidden { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
     /* SVG 圖示 */
     .ico {
@@ -210,7 +221,7 @@
       border-bottom: 2.5px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.87rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -1241,8 +1252,8 @@
 
       <!-- 手機版 編輯 / 即時預覽 切換條 -->
       <div id="mobileModeBar" class="mobile-mode-bar">
-        <button type="button" class="mobile-mode-btn active" data-mode="edit" onclick="setMobileMode('edit')">✏️ 編輯內容</button>
-        <button type="button" class="mobile-mode-btn" data-mode="preview" onclick="setMobileMode('preview')">👁️ 即時預覽</button>
+        <button type="button" class="mobile-mode-btn active" data-mode="edit" onclick="setMobileMode('edit')">編輯內容</button>
+        <button type="button" class="mobile-mode-btn" data-mode="preview" onclick="setMobileMode('preview')">即時預覽</button>
       </div>
 
       <!-- ================= 分頁 1：置頂公告 ================= -->
@@ -1255,11 +1266,11 @@
                   <h2 class="card-title">置頂公告編輯</h2>
                   <p class="card-subtitle">顯示在家長打開首頁最上方的重要提醒，輸入文字時右側會即時預覽。</p>
                 </div>
-                <button type="button" class="btn btn-navy" onclick="saveBanner()">💾 儲存並發布公告</button>
+                <button type="button" class="btn btn-navy" onclick="saveBanner()">儲存並發布公告</button>
               </div>
 
               <div id="unsaved-banner" class="unsaved-bar hidden">
-                <span>⚠️ 公告內容已修改，尚未發布到前台</span>
+                <span>公告內容已修改，尚未發布到前台</span>
                 <button type="button" class="btn btn-navy btn-sm" onclick="saveBanner()">立即儲存</button>
               </div>
 
@@ -1367,7 +1378,7 @@
                   <button type="button" class="tool-btn" onclick="insertHighlight('hl-yellow')"><span class="hl-yellow">黃底重點</span></button>
                   <button type="button" class="tool-btn" onclick="insertHighlight('hl-red')"><span class="hl-red">紅字重點</span></button>
                   <button type="button" class="tool-btn" onclick="insertHighlight('hl-navy')"><span class="hl-navy">藍底重點</span></button>
-                  <button type="button" class="tool-btn" onclick="triggerFaqImageUpload()">📤 上傳圖片並插入</button>
+                  <button type="button" class="tool-btn" onclick="triggerFaqImageUpload()">上傳圖片並插入</button>
                   <input id="faqImageInput" type="file" accept="image/*" class="hidden" onchange="handleFaqImageUpload(event)">
                   <span class="tool-spacer"></span>
                   <button type="button" id="btnToggleHtmlMode" class="tool-btn" onclick="toggleHtmlMode()" title="進階：檢視或編輯原始格式">進階原始碼</button>
@@ -1378,7 +1389,7 @@
               </div>
 
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-                <button id="btnSaveFaq" type="button" class="btn btn-navy" onclick="saveFaq()">💾 儲存此題 FAQ</button>
+                <button id="btnSaveFaq" type="button" class="btn btn-navy" onclick="saveFaq()">儲存此題 FAQ</button>
                 <button type="button" class="btn btn-outline" onclick="resetFaqForm()">清空重填</button>
               </div>
             </div>
@@ -1440,30 +1451,30 @@
                   <h2 class="card-title">停課行事曆管理</h2>
                   <p class="card-subtitle">管理前台「停課行事曆」中的連假與停課清單。右側會即時呈現家長看到的表格。</p>
                 </div>
-                <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存停課行事曆</button>
+                <button type="button" class="btn btn-navy" onclick="saveHolidays()">儲存停課行事曆</button>
               </div>
 
               <div id="unsaved-holidays" class="unsaved-bar hidden">
-                <span>⚠️ 行事曆已修改，尚未同步到前台</span>
+                <span>行事曆已修改，尚未同步到前台</span>
                 <button type="button" class="btn btn-navy btn-sm" onclick="saveHolidays()">立即儲存</button>
               </div>
 
               <div id="holidayEmptyGuide" class="empty-preview-box hidden" style="margin-bottom:14px;">
                 <strong>目前尚未建立自訂停課資料</strong>
                 前台目前會自動顯示內建的「2027 年國定假日與連假總覽表」。<br>
-                你可以直接「一鍵載入 2027 預設表」來微調，或手動新增單筆停課日期。
+                你可以直接載入 2027 預設表來微調，或手動新增單筆停課日期。
                 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px;">
-                  <button type="button" class="btn btn-soft btn-sm" onclick="importDefault2027Holidays()">📥 一鍵載入 2027 預設連假表</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="addHolidayItem()">＋ 手動新增一筆</button>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="importDefault2027Holidays()">載入 2027 預設連假表</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="addHolidayItem()">新增一筆</button>
                 </div>
               </div>
 
               <div id="holidayList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
 
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-outline" onclick="addHolidayItem()">＋ 新增停課日期</button>
-                <button type="button" class="btn btn-soft" onclick="importDefault2027Holidays()">📥 帶入 2027 預設連假表</button>
-                <button type="button" class="btn btn-navy" onclick="saveHolidays()">💾 儲存並發布行事曆</button>
+                <button type="button" class="btn btn-outline" onclick="addHolidayItem()">新增停課日期</button>
+                <button type="button" class="btn btn-soft" onclick="importDefault2027Holidays()">帶入 2027 預設連假表</button>
+                <button type="button" class="btn btn-navy" onclick="saveHolidays()">儲存並發布行事曆</button>
               </div>
             </div>
           </div>
@@ -1549,7 +1560,7 @@
               </div>
 
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-                <button id="btnSaveStudent" type="button" class="btn btn-navy" onclick="saveStudent()">💾 儲存學生資料</button>
+                <button id="btnSaveStudent" type="button" class="btn btn-navy" onclick="saveStudent()">儲存學生資料</button>
                 <button type="button" class="btn btn-outline" onclick="resetStudentForm()">清空重填</button>
               </div>
             </div>
@@ -1679,16 +1690,16 @@
                   <h2 class="card-title">首頁校園花絮輪播</h2>
                   <p class="card-subtitle">上傳活動照片、填寫說明文字與調整順序，右側可即時試滑輪播效果。</p>
                 </div>
-                <button type="button" class="btn btn-navy" onclick="saveCarousel()">💾 儲存輪播設定</button>
+                <button type="button" class="btn btn-navy" onclick="saveCarousel()">儲存輪播設定</button>
               </div>
 
               <div id="unsaved-carousel" class="unsaved-bar hidden">
-                <span>⚠️ 輪播照片已變動，請按「儲存輪播設定」才會發布到前台</span>
+                <span>輪播照片已變動，儲存後才會發布到前台</span>
                 <button type="button" class="btn btn-navy btn-sm" onclick="saveCarousel()">立即儲存</button>
               </div>
 
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                <button type="button" class="btn btn-soft" onclick="triggerCarouselUpload()">📤 上傳新照片（建議橫式 16:9）</button>
+                <button type="button" class="btn btn-soft" onclick="triggerCarouselUpload()">上傳新照片（建議橫式 16:9）</button>
                 <input id="carouselImageInput" type="file" accept="image/*" class="hidden" onchange="handleCarouselUpload(event)">
               </div>
 
@@ -1722,19 +1733,19 @@
                   <h2 class="card-title">首頁功能卡片與導覽列</h2>
                   <p class="card-subtitle">控制首頁顯示哪些服務按鈕與排列順序；圖示會由系統依功能自動搭配，維持全站一致風格。</p>
                 </div>
-                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單</button>
+                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">儲存首頁選單</button>
               </div>
 
               <div id="unsaved-menu" class="unsaved-bar hidden">
-                <span>⚠️ 首頁選單已修改，尚未同步到前台</span>
+                <span>首頁選單已修改，尚未同步到前台</span>
                 <button type="button" class="btn btn-navy btn-sm" onclick="saveMenuCards()">立即儲存</button>
               </div>
 
               <div id="menuCardsAdminList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
 
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-outline" onclick="addMenuCard()">＋ 新增自訂連結卡片</button>
-                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">💾 儲存首頁選單</button>
+                <button type="button" class="btn btn-outline" onclick="addMenuCard()">新增自訂連結卡片</button>
+                <button type="button" class="btn btn-navy" onclick="saveMenuCards()">儲存首頁選單</button>
               </div>
             </div>
 
@@ -1745,11 +1756,11 @@
                   <h2 class="card-title">全站連結與外部嵌入設定</h2>
                   <p class="card-subtitle">設定官方 LINE 連結與 Google 行事曆嵌入網址（平常設定好後較少變動）。</p>
                 </div>
-                <button type="button" class="btn btn-line" onclick="saveLinksConfig()">💾 儲存連結設定</button>
+                <button type="button" class="btn btn-line" onclick="saveLinksConfig()">儲存連結設定</button>
               </div>
 
               <div id="unsaved-links" class="unsaved-bar hidden">
-                <span>⚠️ 連結設定已修改，尚未儲存</span>
+                <span>連結設定已修改，尚未儲存</span>
                 <button type="button" class="btn btn-line btn-sm" onclick="saveLinksConfig()">立即儲存</button>
               </div>
 
@@ -1775,7 +1786,7 @@
                   <h2 class="card-title">LINE 圖文選單與休假自動回覆直達連結</h2>
                   <p class="card-subtitle">點選複製後，可直接貼到 LINE 官方帳號的「圖文選單」或「非營業時間自動回覆」，讓家長一鍵直達對應功能。</p>
                 </div>
-                <button type="button" class="btn btn-soft btn-sm" onclick="copyHolidayAutoReplyTemplate()">📋 複製休假自動回覆範本</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="copyHolidayAutoReplyTemplate()">複製休假自動回覆範本</button>
               </div>
 
               <div id="deepLinksList" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -1811,7 +1822,7 @@
               <h2 class="card-title">最近修改紀錄</h2>
               <p class="card-subtitle">記錄最近 20 筆後台異動，方便校內多位老師協作時確認更新時間與內容。</p>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadAuditLogs(true)">🔄 重新整理紀錄</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadAuditLogs(true)">重新整理紀錄</button>
           </div>
           <div id="auditLogList" style="display:flex; flex-direction:column; gap:8px;">
             <div class="empty-preview-box">載入紀錄中…</div>
@@ -1935,13 +1946,14 @@
       return icons[target] || icons.external;
     }
 
+    let lastFocusedBeforeConfirm = null;
+
     function showToast(message, type = "info") {
       const stack = document.getElementById("toastStack");
       if (!stack) return;
       const el = document.createElement("div");
       el.className = `toast ${type}`;
-      const prefix = type === "success" ? "✅" : type === "error" ? "⚠️" : "ℹ️";
-      el.innerHTML = `<span>${prefix}</span><span>${escapeHtml(message)}</span>`;
+      el.textContent = message;
       stack.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
@@ -1953,23 +1965,36 @@
     function askConfirm(title, desc, confirmText = "確定", isDanger = true) {
       return new Promise((resolve) => {
         confirmResolver = resolve;
+        lastFocusedBeforeConfirm = document.activeElement;
         document.getElementById("confirmTitle").textContent = title;
         document.getElementById("confirmDesc").textContent = desc;
         const okBtn = document.getElementById("confirmOkBtn");
         okBtn.textContent = confirmText;
         okBtn.className = isDanger ? "btn btn-danger" : "btn btn-navy";
-        document.getElementById("confirmModal").classList.remove("hidden");
+        const modal = document.getElementById("confirmModal");
+        modal.classList.remove("hidden");
+        okBtn.focus();
       });
     }
 
     function closeConfirmModal(result) {
       document.getElementById("confirmModal").classList.add("hidden");
+      if (lastFocusedBeforeConfirm && typeof lastFocusedBeforeConfirm.focus === "function") {
+        lastFocusedBeforeConfirm.focus();
+        lastFocusedBeforeConfirm = null;
+      }
       if (confirmResolver) {
         const fn = confirmResolver;
         confirmResolver = null;
         fn(result);
       }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("confirmModal").classList.contains("hidden")) {
+        closeConfirmModal(false);
+      }
+    });
 
     function setDirty(key, isDirty) {
       dirtyFlags[key] = isDirty;
@@ -2385,7 +2410,7 @@
       document.getElementById("faqVisible").value = "true";
       document.getElementById("faqQ").value = "";
       document.getElementById("faqFormHeading").textContent = "新增一題常見問題";
-      document.getElementById("btnSaveFaq").textContent = "💾 儲存新增此題";
+      document.getElementById("btnSaveFaq").textContent = "儲存新增此題";
       document.getElementById("faqEditingBanner").classList.add("hidden");
       setFaqEditorHtml("");
       renderAdminFaqList();
@@ -2400,8 +2425,8 @@
       document.getElementById("faqVisible").value = item.is_visible ? "true" : "false";
       document.getElementById("faqQ").value = item.question;
       document.getElementById("faqFormHeading").textContent = "編輯常見問題";
-      document.getElementById("btnSaveFaq").textContent = "💾 儲存這題的修改";
-      document.getElementById("faqEditingLabel").textContent = `✏️ 正在編輯：「${item.question}」`;
+      document.getElementById("btnSaveFaq").textContent = "儲存這題的修改";
+      document.getElementById("faqEditingLabel").textContent = `正在編輯：「${item.question}」`;
       document.getElementById("faqEditingBanner").classList.remove("hidden");
       setFaqEditorHtml(item.answer);
       renderAdminFaqList();
@@ -2804,7 +2829,7 @@
       document.getElementById("stuActive").value = "true";
       document.getElementById("stuPwdHint").value = "";
       document.getElementById("studentFormHeading").textContent = "新增學生學號";
-      document.getElementById("btnSaveStudent").textContent = "💾 儲存學生資料";
+      document.getElementById("btnSaveStudent").textContent = "儲存學生資料";
       document.getElementById("studentEditingBanner").classList.add("hidden");
       renderAdminStudentList();
       updateStudentPreview();
@@ -2821,8 +2846,8 @@
       document.getElementById("stuActive").value = item.is_active === false ? "false" : "true";
       document.getElementById("stuPwdHint").value = item.password_hint || "";
       document.getElementById("studentFormHeading").textContent = "編輯學生學號";
-      document.getElementById("btnSaveStudent").textContent = "💾 儲存修改";
-      document.getElementById("studentEditingLabel").textContent = `✏️ 正在編輯：「${item.student_name}」（${item.sola_account}）`;
+      document.getElementById("btnSaveStudent").textContent = "儲存修改";
+      document.getElementById("studentEditingLabel").textContent = `正在編輯：「${item.student_name}」（${item.sola_account}）`;
       document.getElementById("studentEditingBanner").classList.remove("hidden");
       renderAdminStudentList();
       updateStudentPreview();
